@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TERRAFORM SYDNEY — v1 Landing Page Architecture &amp; Tech Stack Blueprint</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-sandstone: #F6F4EF;
+      --bg-surface: #ECE8DF;
+      --bg-basalt: #161816;
+      --ink-primary: #1C1E1C;
+      --ink-muted: #5C615B;
+      --brand-eucalyptus: #2F4238;
+      --accent-terracotta: #C46D45;
+      --line-subtle: rgba(28, 30, 28, 0.12);
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: var(--bg-sandstone);
+      color: var(--ink-primary);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+    }
+    .font-editorial {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+    .font-mono-tech {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+    }
+    .blueprint-grid {
+      background-image:
+        linear-gradient(to right, rgba(47, 66, 56, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(47, 66, 56, 0.06) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+    .blueprint-grid-dark {
+      background-image:
+        linear-gradient(to right, rgba(246, 244, 239, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(246, 244, 239, 0.06) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+    .wireframe-slot {
+      border: 1px dashed rgba(47, 66, 56, 0.35);
+      background: rgba(236, 232, 223, 0.45);
+    }
+    .wireframe-slot-dark {
+      border: 1px dashed rgba(246, 244, 239, 0.25);
+      background: rgba(246, 244, 239, 0.04);
+    }
+    .version-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.04em;
+    }
+    .mobile-frame {
+      max-width: 402px;
+      margin: 24px auto;
+      border: 6px solid #1C1E1C;
+      border-radius: 32px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.16);
+      overflow: hidden;
+    }
+    .range-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: ew-resize;
+    }
+    .range-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 9999px;
+      background: #C46D45;
+      border: 3px solid #F6F4EF;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#2F4238] selection:text-[#F6F4EF]">
+
+  <!-- v1 Developer Architecture Control Bar (Collapsible / Static Preview Bar) -->
+  <div class="sticky top-0 z-50 bg-[#161816] text-[#F6F4EF] border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <span class="inline-flex items-center px-2 py-0.5 rounded bg-[#C46D45] text-[11px] font-mono-tech font-medium text-white">v1 FRAMEWORK</span>
+        <span class="text-xs sm:text-sm font-medium text-[#F6F4EF]/90">澳洲高端园林落地页 · 架构骨架与技术栈收敛</span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <!-- Route Switcher -->
+        <div class="inline-flex rounded-lg bg-white/10 p-0.5 text-xs" role="tablist" aria-label="Page Views">
+          <button type="button" data-route="landing" class="route-btn px-2.5 py-1 rounded-md bg-[#F6F4EF] text-[#161816] font-medium transition">主落地页</button>
+          <button type="button" data-route="pricing" class="route-btn px-2.5 py-1 rounded-md text-[#F6F4EF]/80 hover:text-white transition">付费营销页 (v5)</button>
+          <button type="button" data-route="account" class="route-btn px-2.5 py-1 rounded-md text-[#F6F4EF]/80 hover:text-white transition">客户登录态 (v5)</button>
+        </div>
+
+        <!-- Viewport Preview Toggle -->
+        <button type="button" id="toggleViewportBtn" class="px-2.5 py-1 rounded-md border border-white/20 text-xs font-mono-tech text-[#F6F4EF]/90 hover:bg-white/10 transition">
+          视口: 桌面端
+        </button>
+
+        <!-- Tech Stack Spec Drawer Trigger -->
+        <button type="button" id="openStackBtn" class="px-2.5 py-1 rounded-md bg-[#2F4238] hover:bg-[#3A5245] text-xs font-medium text-[#F6F4EF] border border-white/15 transition">
+          技术栈收敛清单
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Canvas Wrapper (Supports Desktop / Mobile 390px Simulation) -->
+  <div id="viewportShell" class="transition-all duration-300">
+
+    <!-- ==================== ROUTE 1: MAIN LANDING PAGE SKELETON ==================== -->
+    <main id="view-landing" class="route-view">
+
+      <!-- 00. Header Navigation -->
+      <header class="border-b border-[#1C1E1C]/10 bg-[#F6F4EF]/95 backdrop-blur-sm">
+        <div class="max-w-7xl mx-auto px-5 py-4 flex items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded bg-[#2F4238] text-[#F6F4EF] flex items-center justify-center font-editorial text-lg font-semibold">T</div>
+            <div>
+              <div class="font-editorial text-xl leading-none tracking-tight font-semibold">TERRAFORM SYDNEY</div>
+              <div class="font-mono-tech text-[10px] text-[#5C615B] uppercase tracking-wider mt-0.5">Architectural Landscaping · NSW</div>
+            </div>
+          </div>
+
+          <nav class="hidden md:flex items-center gap-6 text-sm text-[#1C1E1C]/80">
+            <a href="#sec-hero" class="hover:text-[#2F4238] transition">3D Showcase</a>
+            <a href="#sec-gallery" class="hover:text-[#2F4238] transition">Projects</a>
+            <a href="#sec-exploded" class="hover:text-[#2F4238] transition">5-Layer Build</a>
+            <a href="#sec-ai" class="hover:text-[#2F4238] transition">AI Preview</a>
+            <button type="button" data-route-jump="pricing" class="hover:text-[#C46D45] transition font-medium">Packages</button>
+          </nav>
+
+          <div class="flex items-center gap-2.5">
+            <button type="button" data-route-jump="account" class="hidden sm:inline-flex px-3 py-1.5 text-xs font-mono-tech border border-[#1C1E1C]/20 rounded hover:border-[#2F4238] transition">
+              Client Login
+            </button>
+            <a href="#sec-booking" class="px-3.5 py-2 text-xs sm:text-sm font-medium rounded bg-[#C46D45] text-white hover:bg-[#B25E38] transition">
+              Book Site Measure
+            </a>
+          </div>
+        </div>
+      </header>
+
+      <!-- 01. HERO SECTION (v2 UI Shell -> v4 Three.js + GSAP + GLSL 3-Demo Core Showcase) -->
+      <section id="sec-hero" class="blueprint-grid border-b border-[#1C1E1C]/10">
+        <div class="max-w-7xl mx-auto px-5 py-10 lg:py-14">
+          <!-- Milestone & Geo Anchor Strip -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-5 mb-6 border-b border-[#1C1E1C]/10">
+            <span class="font-mono-tech text-[11px] text-[#2F4238] uppercase tracking-wider">
+              SYDNEY NORTHERN BEACHES &amp; EASTERN SUBURBS · Q1 2027 BUILD SLOTS: 2 REMAINING
+            </span>
+            <div class="flex items-center gap-2">
+              <span class="version-badge px-2 py-0.5 rounded bg-[#2F4238]/10 text-[#2F4238]">S01 · 首屏核心区</span>
+              <span class="version-badge px-2 py-0.5 rounded bg-[#C46D45]/15 text-[#C46D45]">v2 静态UI → v4 Three.js+GSAP+GLSL</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <!-- Left: UVP & Conversion CTA -->
+            <div class="lg:col-span-5 space-y-5">
+              <h1 class="font-editorial text-4xl sm:text-5xl lg:text-[56px] leading-[1.06] tracking-tight text-[#1C1E1C]">
+                Architectural Australian Landscapes.
+                <span class="italic text-[#2F4238] block mt-1">Visualised Before Groundbreak.</span>
+              </h1>
+              <p class="text-sm sm:text-base text-[#5C615B] leading-relaxed">
+                首屏核心定位：3 秒内以 3 个真实澳式庭院 3D + GLSL 光影交互案例建立建筑级信任，零后端静态秒开，直连 AI 庭院预览与上门测量转化。
+              </p>
+
+              <!-- 3-Demo Selector (v4 Three.js + GLSL Mount Slot) -->
+              <div class="space-y-2 pt-2">
+                <div class="font-mono-tech text-[11px] uppercase tracking-wider text-[#5C615B]">Select 3D Landscape Demo (v4 Core Slot)</div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-2" id="heroDemoTabs">
+                  <button type="button" data-demo="0" class="hero-demo-btn text-left p-3 rounded-lg border border-[#2F4238] bg-[#2F4238] text-[#F6F4EF] transition">
+                    <div class="flex items-center justify-between font-mono-tech text-[11px] opacity-80">
+                      <span>DEMO 01 · BONDI</span>
+                      <span>GLSL WATER + CAUSTICS</span>
+                    </div>
+                    <div class="font-medium text-sm mt-0.5">Coastal Sandstone Pool Pavilion</div>
+                  </button>
+                  <button type="button" data-demo="1" class="hero-demo-btn text-left p-3 rounded-lg border border-[#1C1E1C]/15 bg-white/60 hover:border-[#2F4238] text-[#1C1E1C] transition">
+                    <div class="flex items-center justify-between font-mono-tech text-[11px] text-[#5C615B]">
+                      <span>DEMO 02 · MOSMAN</span>
+                      <span>GLSL WIND + FOLIAGE</span>
+                    </div>
+                    <div class="font-medium text-sm mt-0.5">Architectural Native Terraced Slope</div>
+                  </button>
+                  <button type="button" data-demo="2" class="hero-demo-btn text-left p-3 rounded-lg border border-[#1C1E1C]/15 bg-white/60 hover:border-[#2F4238] text-[#1C1E1C] transition">
+                    <div class="flex items-center justify-between font-mono-tech text-[11px] text-[#5C615B]">
+                      <span>DEMO 03 · PADDINGTON</span>
+                      <span>GLSL DUSK LIGHTING</span>
+                    </div>
+                    <div class="font-medium text-sm mt-0.5">Kyoto Dusk Courtyard &amp; Firepit</div>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Primary & Secondary CTA -->
+              <div class="flex flex-wrap items-center gap-3 pt-2">
+                <a href="#sec-ai" class="px-5 py-3 rounded-lg bg-[#C46D45] hover:bg-[#B25E38] text-white text-sm font-medium transition">
+                  Preview Your Yard in AI (Free)
+                </a>
+                <a href="#sec-booking" class="px-5 py-3 rounded-lg border border-[#1C1E1C]/25 hover:border-[#2F4238] text-[#1C1E1C] text-sm font-medium transition">
+                  Book Site Measure
+                </a>
+              </div>
+            </div>
+
+            <!-- Right: 3D Canvas Wireframe Stage -->
+            <div class="lg:col-span-7">
+              <div id="heroStageCard" class="rounded-2xl overflow-hidden border border-[#1C1E1C]/15 bg-[#161816] text-[#F6F4EF] transition-colors duration-300">
+                <!-- Top Stage Telemetry -->
+                <div class="px-4 py-3 border-b border-white/10 flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-2 font-mono-tech text-xs">
+                    <span class="w-2 h-2 rounded-full bg-[#C46D45]"></span>
+                    <span id="heroStageTitle">DEMO 01 · Coastal Sandstone Pool Pavilion</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button type="button" id="heroLightingToggle" class="px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 font-mono-tech text-[11px] transition">
+                      Light: ☀ Sydney Noon
+                    </button>
+                    <span class="font-mono-tech text-[11px] px-2 py-1 rounded bg-[#2F4238] text-[#F6F4EF]">Static WebGL Slot</span>
+                  </div>
+                </div>
+
+                <!-- Wireframe Canvas Mount Area -->
+                <div class="blueprint-grid-dark relative h-[340px] sm:h-[400px] p-6 flex flex-col justify-between">
+                  <div class="flex justify-between items-start text-[11px] font-mono-tech text-white/60">
+                    <span id="heroStageCoords">33.8915° S, 151.2767° E · LOT 420m²</span>
+                    <span id="heroStageShader">SHADER: Water Caustics + Sandstone Normal</span>
+                  </div>
+
+                  <div class="wireframe-slot-dark rounded-xl p-6 text-center max-w-md mx-auto">
+                    <div class="font-mono-tech text-xs text-[#C46D45] uppercase tracking-widest mb-2">v4 Three.js + GSAP + GLSL Mount</div>
+                    <div id="heroStageHeadline" class="font-editorial text-2xl sm:text-3xl text-[#F6F4EF]">
+                      Interactive 3D Sandstone &amp; Pool Scene
+                    </div>
+                    <p id="heroStageDesc" class="text-xs text-white/70 mt-2 leading-relaxed">
+                      第 4 版将在此挂载 Three.js 实时 3D 庭院几何体、GLSL 泳池水波焦散着色器与 GSAP 镜头转场，并内置 &lt;30fps 移动端自动降级保护。
+                    </p>
+                  </div>
+
+                  <div class="grid grid-cols-3 gap-2 text-center font-mono-tech text-[11px]">
+                    <div class="rounded bg-white/5 border border-white/10 py-2 px-2">
+                      <div class="text-white/50">EST. BUILD</div>
+                      <div id="heroStageBudget" class="text-[#F6F4EF] mt-0.5">$145k – $190k</div>
+                    </div>
+                    <div class="rounded bg-white/5 border border-white/10 py-2 px-2">
+                      <div class="text-white/50">DURATION</div>
+                      <div id="heroStageDuration" class="text-[#F6F4EF] mt-0.5">14 Weeks</div>
+                    </div>
+                    <div class="rounded bg-white/5 border border-white/10 py-2 px-2">
+                      <div class="text-white/50">FALLBACK</div>
+                      <div class="text-[#F6F4EF] mt-0.5">2D WebP / 60fps</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02. AUSTRALIAN TRUST BAR (v2前40%) -->
+      <section class="bg-[#2F4238] text-[#F6F4EF]">
+        <div class="max-w-7xl mx-auto px-5 py-5 grid grid-cols-2 lg:grid-cols-4 gap-4 text-center sm:text-left">
+          <div class="flex flex-col">
+            <span class="font-mono-tech text-[10px] text-white/60 uppercase">NSW Licence</span>
+            <span class="text-sm font-medium mt-0.5">Structural Landscaping #394812C</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-mono-tech text-[10px] text-white/60 uppercase">Verified Reviews</span>
+            <span class="text-sm font-medium mt-0.5">4.9 ★ Google Rating (128 Owners)</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-mono-tech text-[10px] text-white/60 uppercase">Build Warranty</span>
+            <span class="text-sm font-medium mt-0.5">10-Year Structural Guarantee</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-mono-tech text-[10px] text-white/60 uppercase">Service Footprint</span>
+            <span class="text-sm font-medium mt-0.5">Sydney Metro &amp; Northern Beaches</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03. 2.5D PARALLAX PROJECT GALLERY (End of v2 前40% Scope) -->
+      <section id="sec-gallery" class="border-b border-[#1C1E1C]/10 py-14">
+        <div class="max-w-7xl mx-auto px-5">
+          <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+            <div>
+              <div class="flex items-center gap-2 mb-2">
+                <span class="version-badge px-2 py-0.5 rounded bg-[#2F4238]/10 text-[#2F4238]">S03 · 2.5D 案例画廊</span>
+                <span class="version-badge px-2 py-0.5 rounded bg-[#1C1E1C]/10 text-[#1C1E1C]">v2 前40% UI 交付边界</span>
+              </div>
+              <h2 class="font-editorial text-3xl sm:text-4xl text-[#1C1E1C]">Signature Sydney Transformations</h2>
+            </div>
+            <span class="font-mono-tech text-xs text-[#5C615B]">3 TYPICAL AU LOT PROFILES · PARALLAX DEPTH CARDS</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <article class="rounded-xl border border-[#1C1E1C]/12 bg-[#ECE8DF]/50 p-5 flex flex-col justify-between gap-4">
+              <div class="wireframe-slot rounded-lg h-44 flex flex-col items-center justify-center p-4 text-center">
+                <span class="font-mono-tech text-[11px] text-[#2F4238]">2.5D DEPTH LAYER SLOT 01</span>
+                <span class="text-xs text-[#5C615B] mt-1">Bondi Coastal Plunge Pool + Sandstone</span>
+              </div>
+              <div>
+                <div class="font-mono-tech text-[11px] text-[#5C615B]">BONDI BEACH · 340m² · 12 WEEKS</div>
+                <h3 class="font-editorial text-2xl mt-1">Salt-Tolerant Coastal Retreat</h3>
+                <p class="text-xs text-[#5C615B] mt-1.5">坡地防盐雾植物配置 + 悉尼本地砂岩挡土墙，造价区间 $120k–$160k。</p>
+              </div>
+            </article>
+
+            <article class="rounded-xl border border-[#1C1E1C]/12 bg-[#ECE8DF]/50 p-5 flex flex-col justify-between gap-4">
+              <div class="wireframe-slot rounded-lg h-44 flex flex-col items-center justify-center p-4 text-center">
+                <span class="font-mono-tech text-[11px] text-[#2F4238]">2.5D DEPTH LAYER SLOT 02</span>
+                <span class="text-xs text-[#5C615B] mt-1">Mosman Tiered Native Retaining Wall</span>
+              </div>
+              <div>
+                <div class="font-mono-tech text-[11px] text-[#5C615B]">MOSMAN · 610m² · 16 WEEKS</div>
+                <h3 class="font-editorial text-2xl mt-1">Tiered Corten &amp; Eucalyptus Estate</h3>
+                <p class="text-xs text-[#5C615B] mt-1.5">耐候钢阶梯花池 + 低维护原生耐旱林地，解决暴雨径流排水痛点。</p>
+              </div>
+            </article>
+
+            <article class="rounded-xl border border-[#1C1E1C]/12 bg-[#ECE8DF]/50 p-5 flex flex-col justify-between gap-4">
+              <div class="wireframe-slot rounded-lg h-44 flex flex-col items-center justify-center p-4 text-center">
+                <span class="font-mono-tech text-[11px] text-[#2F4238]">2.5D DEPTH LAYER SLOT 03</span>
+                <span class="text-xs text-[#5C615B] mt-1">Paddington Narrow Terrace Courtyard</span>
+              </div>
+              <div>
+                <div class="font-mono-tech text-[11px] text-[#5C615B]">PADDINGTON · 115m² · 7 WEEKS</div>
+                <h3 class="font-editorial text-2xl mt-1">Compact Urban Sanctuary</h3>
+                <p class="text-xs text-[#5C615B] mt-1.5">狭小联排后院视觉扩容：一体式户外厨房 + 暮色低电压埋地灯光。</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- VISUAL MILESTONE DIVIDER: v2 (40%) -> v3 (60%) -->
+      <div class="bg-[#ECE8DF] border-b border-[#1C1E1C]/15 py-2.5 px-5 text-center font-mono-tech text-[11px] text-[#2F4238] tracking-wider">
+        ▲ 以上为第二版（前 40% UI：画风、排版、定位定调） · ▼ 以下为第三版（后 60% UI：完整交互链与转化闭环）
+      </div>
+
+      <!-- 04. Z-AXIS 5-LAYER EXPLODED ENGINEERING VIEW (v3 后60%) -->
+      <section id="sec-exploded" class="bg-[#161816] text-[#F6F4EF] py-14 border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-5">
+          <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+            <div>
+              <div class="flex items-center gap-2 mb-2">
+                <span class="version-badge px-2 py-0.5 rounded bg-white/10 text-[#F6F4EF]">S04 · Z 轴五层工艺爆炸拆解</span>
+                <span class="version-badge px-2 py-0.5 rounded bg-[#C46D45]/25 text-[#F6F4EF]">v3 交互链核心</span>
+              </div>
+              <h2 class="font-editorial text-3xl sm:text-4xl">Five-Layer Structural Engineering</h2>
+            </div>
+            <span class="font-mono-tech text-xs text-white/60">CLICK LAYERS TO INSPECT NSW BUILD SPECS</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <!-- Interactive 5-Layer Stack Skeleton -->
+            <div class="lg:col-span-6 space-y-2.5" id="explodedLayerList">
+              <button type="button" data-layer="0" class="layer-btn w-full text-left px-4 py-3.5 rounded-lg border border-[#C46D45] bg-[#C46D45]/15 transition flex items-center justify-between">
+                <span class="font-mono-tech text-xs">05 / NATIVE FLORA &amp; IRRIGATION</span>
+                <span class="text-xs text-white/70">植物与滴灌层</span>
+              </button>
+              <button type="button" data-layer="1" class="layer-btn w-full text-left px-4 py-3.5 rounded-lg border border-white/15 bg-white/5 hover:border-white/40 transition flex items-center justify-between">
+                <span class="font-mono-tech text-xs">04 / OUTDOOR LIVING &amp; LIGHTING</span>
+                <span class="text-xs text-white/70">户外家具与灯光层</span>
+              </button>
+              <button type="button" data-layer="2" class="layer-btn w-full text-left px-4 py-3.5 rounded-lg border border-white/15 bg-white/5 hover:border-white/40 transition flex items-center justify-between">
+                <span class="font-mono-tech text-xs">03 / SYDNEY SANDSTONE PAVING</span>
+                <span class="text-xs text-white/70">砂岩铺装层</span>
+              </button>
+              <button type="button" data-layer="3" class="layer-btn w-full text-left px-4 py-3.5 rounded-lg border border-white/15 bg-white/5 hover:border-white/40 transition flex items-center justify-between">
+                <span class="font-mono-tech text-xs">02 / SUB-SURFACE DRAINAGE</span>
+                <span class="text-xs text-white/70">隐蔽排水管网层</span>
+              </button>
+              <button type="button" data-layer="4" class="layer-btn w-full text-left px-4 py-3.5 rounded-lg border border-white/15 bg-white/5 hover:border-white/40 transition flex items-center justify-between">
+                <span class="font-mono-tech text-xs">01 / LASER-GRADED EARTHWORKS</span>
+                <span class="text-xs text-white/70">土方与地基压实层</span>
+              </button>
+            </div>
+
+            <!-- Right: Dynamic Spec Readout -->
+            <div class="lg:col-span-6 rounded-2xl border border-white/15 bg-white/5 p-6 sm:p-8 space-y-4">
+              <div class="flex items-center justify-between">
+                <span id="layerCode" class="font-mono-tech text-xs text-[#C46D45]">LAYER 05 · TOP CANOPY</span>
+                <span class="font-mono-tech text-[11px] px-2 py-0.5 rounded bg-white/10">NSW COMPLIANT</span>
+              </div>
+              <h3 id="layerTitle" class="font-editorial text-3xl text-[#F6F4EF]">Australian Native Flora &amp; Smart Drip</h3>
+              <p id="layerDesc" class="text-sm text-white/75 leading-relaxed">
+                精选悉尼海岸抗盐雾耐旱原生植物（Eucalyptus、Banksia、Westringia），配合地下隐蔽式节水滴灌，大幅降低业主后期维护成本与水费。
+              </p>
+              <div class="pt-3 border-t border-white/10 grid grid-cols-2 gap-4 font-mono-tech text-xs">
+                <div>
+                  <div class="text-white/50">SPECIFICATION</div>
+                  <div id="layerSpec" class="text-[#F6F4EF] mt-1">150mm Organic Mulch + Smart Timer</div>
+                </div>
+                <div>
+                  <div class="text-white/50">WARRANTY</div>
+                  <div id="layerWarranty" class="text-[#F6F4EF] mt-1">12-Month Plant Establishment</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05. BEFORE / AFTER INTERACTIVE SLIDER SKELETON (v3 后60%) -->
+      <section class="border-b border-[#1C1E1C]/10 py-14">
+        <div class="max-w-5xl mx-auto px-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
+            <div>
+              <span class="version-badge px-2 py-0.5 rounded bg-[#2F4238]/10 text-[#2F4238]">S05 · 实景 Before/After 滑块</span>
+              <h2 class="font-editorial text-3xl mt-2">Drag to Compare: Raw Lot vs. Finished Sanctuary</h2>
+            </div>
+            <span id="baPercentLabel" class="font-mono-tech text-xs text-[#2F4238]">SPLIT: 50%</span>
+          </div>
+
+          <div class="relative rounded-2xl overflow-hidden border border-[#1C1E1C]/15 h-64 sm:h-72 select-none bg-[#2F4238]">
+            <!-- After Layer -->
+            <div class="absolute inset-0 flex items-center justify-end pr-8 sm:pr-14 bg-gradient-to-br from-[#2F4238] to-[#1C2A23] text-[#F6F4EF]">
+              <div class="text-right">
+                <div class="font-mono-tech text-[11px] text-[#C46D45]">AFTER · WEEK 14</div>
+                <div class="font-editorial text-2xl sm:text-3xl">Finished Sandstone Courtyard</div>
+              </div>
+            </div>
+            <!-- Before Layer (Clipped dynamically) -->
+            <div id="baBeforePane" class="absolute inset-y-0 left-0 w-1/2 overflow-hidden bg-[#D9D2C5] border-r-2 border-[#C46D45] flex items-center pl-6 sm:pl-14">
+              <div class="min-w-[220px]">
+                <div class="font-mono-tech text-[11px] text-[#5C615B]">BEFORE · DAY 01</div>
+                <div class="font-editorial text-2xl sm:text-3xl text-[#1C1E1C]">Unlevelled Clay &amp; Old Turf</div>
+              </div>
+            </div>
+            <!-- Interactive Range Overlay -->
+            <input id="baRangeInput" type="range" min="10" max="90" value="50" aria-label="Before and after comparison slider" class="range-slider absolute inset-0 w-full h-full z-10" />
+          </div>
+        </div>
+      </section>
+
+      <!-- 06. AI BACKYARD PREVIEW ENGINE (Static Simulation Skeleton, v3/v5) -->
+      <section id="sec-ai" class="border-b border-[#1C1E1C]/10 py-14 bg-[#ECE8DF]/45">
+        <div class="max-w-5xl mx-auto px-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
+            <div>
+              <div class="flex items-center gap-2 mb-2">
+                <span class="version-badge px-2 py-0.5 rounded bg-[#C46D45]/15 text-[#C46D45]">S06 · AI 庭院预览钩子（纯静态交互流）</span>
+                <span class="version-badge px-2 py-0.5 rounded bg-[#1C1E1C]/10 text-[#1C1E1C]">v3 交互 + v5 Stripe 变现</span>
+              </div>
+              <h2 class="font-editorial text-3xl sm:text-4xl">Drop a Messy Photo of Your Backyard.</h2>
+              <p class="text-xs sm:text-sm text-[#5C615B] mt-1">零后端演示模式：选择典型澳洲院子样板与风格，体验“免费水印预览 → 留资或 Stripe 解锁 4K + 材料清单”转化闭环。</p>
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-[#1C1E1C]/15 bg-[#F6F4EF] p-6 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+            <div class="md:col-span-5 space-y-4">
+              <div>
+                <div class="font-mono-tech text-[11px] text-[#5C615B] uppercase mb-2">1. Select Sample Yard</div>
+                <div class="grid grid-cols-3 gap-2">
+                  <button type="button" data-yard="Sloped Clay Lot" class="ai-yard-btn px-2 py-2 rounded border border-[#2F4238] bg-[#2F4238] text-white text-xs transition">坡地红土</button>
+                  <button type="button" data-yard="Narrow Terrace" class="ai-yard-btn px-2 py-2 rounded border border-[#1C1E1C]/20 bg-white text-xs transition">狭小联排</button>
+                  <button type="button" data-yard="Worn Lawn" class="ai-yard-btn px-2 py-2 rounded border border-[#1C1E1C]/20 bg-white text-xs transition">老旧草坪</button>
+                </div>
+              </div>
+              <div>
+                <div class="font-mono-tech text-[11px] text-[#5C615B] uppercase mb-2">2. Select Architectural Style</div>
+                <select id="aiStyleSelect" class="w-full px-3 py-2 rounded-lg border border-[#1C1E1C]/20 bg-white text-sm">
+                  <option value="Coastal Sydney">Coastal Sydney (砂岩 + 泳池)</option>
+                  <option value="Architectural Native">Architectural Native (耐候钢 + 桉树)</option>
+                  <option value="Kyoto Courtyard">Kyoto Courtyard (禅意碎石 + 暮色灯)</option>
+                </select>
+              </div>
+              <button type="button" id="runAiPreviewBtn" class="w-full py-2.5 rounded-lg bg-[#C46D45] hover:bg-[#B25E38] text-white text-sm font-medium transition">
+                Generate Static Preview (No Phone Needed)
+              </button>
+            </div>
+
+            <div class="md:col-span-7">
+              <div id="aiResultBox" class="wireframe-slot rounded-xl p-6 min-h-[210px] flex flex-col justify-between">
+                <div class="flex items-center justify-between font-mono-tech text-[11px] text-[#5C615B]">
+                  <span id="aiStatusBadge">READY · STATIC FRONTEND FLOW</span>
+                  <span>WATERMARKED PREVIEW</span>
+                </div>
+                <div id="aiResultBody" class="my-4 text-center">
+                  <div class="font-editorial text-2xl text-[#1C1E1C]">Preview Output Slot</div>
+                  <p class="text-xs text-[#5C615B] mt-1">点击左侧按钮测试“免费水印预览 → 邮箱解锁 / Stripe \$19 AUD 4K 升级”路径。</p>
+                </div>
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[#1C1E1C]/10 text-xs">
+                  <a href="#sec-booking" class="text-[#2F4238] font-medium hover:underline">Free: Unlock via Email →</a>
+                  <button type="button" data-route-jump="pricing" class="px-3 py-1 rounded bg-[#161816] text-white font-mono-tech text-[11px] hover:bg-[#2F4238] transition">
+                    Stripe \$19 AUD 4K + BOM →
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 07. 3-STEP LOW-FRICTION BOOKING FORM (v3 后60%) -->
+      <section id="sec-booking" class="py-14 border-b border-[#1C1E1C]/10">
+        <div class="max-w-3xl mx-auto px-5">
+          <div class="text-center mb-8">
+            <span class="version-badge px-2 py-0.5 rounded bg-[#2F4238]/10 text-[#2F4238]">S08 · 3 步低心智负担预约表单</span>
+            <h2 class="font-editorial text-3xl sm:text-4xl mt-2">Book Your On-Site Architectural Measure</h2>
+            <p class="text-xs sm:text-sm text-[#5C615B] mt-1">转化收口区绝对静止、零动画干扰，分 3 步降低高客单留资摩擦。</p>
+          </div>
+
+          <div class="rounded-2xl border border-[#1C1E1C]/15 bg-white p-6 sm:p-8 shadow-sm">
+            <!-- Step Indicator -->
+            <div class="flex items-center justify-between font-mono-tech text-xs mb-6 pb-4 border-b border-[#1C1E1C]/10">
+              <span id="formStepLabel" class="text-[#2F4238] font-medium">STEP 1 OF 3 · PROJECT SCOPE</span>
+              <div class="flex gap-1.5">
+                <span id="dot1" class="w-6 h-1.5 rounded-full bg-[#2F4238]"></span>
+                <span id="dot2" class="w-6 h-1.5 rounded-full bg-[#1C1E1C]/15"></span>
+                <span id="dot3" class="w-6 h-1.5 rounded-full bg-[#1C1E1C]/15"></span>
+              </div>
+            </div>
+
+            <!-- Step 1 -->
+            <div id="bookingStep1" class="space-y-4">
+              <div class="text-sm font-medium">What are we transforming?</div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <button type="button" data-scope="Full Backyard + Pool" class="scope-opt p-3.5 rounded-lg border border-[#2F4238] bg-[#2F4238]/5 text-left text-sm font-medium">Full Backyard + Pool</button>
+                <button type="button" data-scope="Front Entry &amp; Paving" class="scope-opt p-3.5 rounded-lg border border-[#1C1E1C]/15 text-left text-sm">Front Entry &amp; Paving</button>
+                <button type="button" data-scope="Courtyard Sanctuary" class="scope-opt p-3.5 rounded-lg border border-[#1C1E1C]/15 text-left text-sm">Courtyard Sanctuary</button>
+              </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div id="bookingStep2" class="space-y-4 hidden">
+              <div class="text-sm font-medium">Estimated Investment Range (AUD)</div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <button type="button" data-budget="$40k – $80k AUD" class="budget-opt p-3.5 rounded-lg border border-[#1C1E1C]/15 text-left text-sm">$40k – $80k AUD</button>
+                <button type="button" data-budget="$80k – $150k AUD" class="budget-opt p-3.5 rounded-lg border border-[#2F4238] bg-[#2F4238]/5 text-left text-sm font-medium">$80k – $150k AUD</button>
+                <button type="button" data-budget="$150k+ Estate" class="budget-opt p-3.5 rounded-lg border border-[#1C1E1C]/15 text-left text-sm">$150k+ Estate</button>
+              </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div id="bookingStep3" class="space-y-4 hidden">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <input id="leadName" type="text" placeholder="Your Name" class="px-3.5 py-2.5 rounded-lg border border-[#1C1E1C]/20 text-sm" />
+                <input id="leadSuburb" type="text" placeholder="Sydney Suburb / Postcode (e.g. 2026)" class="px-3.5 py-2.5 rounded-lg border border-[#1C1E1C]/20 text-sm" />
+              </div>
+              <input id="leadEmail" type="email" placeholder="Email Address for Custom Estimate" class="w-full px-3.5 py-2.5 rounded-lg border border-[#1C1E1C]/20 text-sm" />
+            </div>
+
+            <!-- Submitted Confirmation -->
+            <div id="bookingSuccess" class="hidden rounded-xl bg-[#2F4238]/10 border border-[#2F4238]/25 p-5 text-center space-y-2">
+              <div class="font-mono-tech text-xs text-[#2F4238]">STATIC FLOW VERIFIED</div>
+              <div class="font-editorial text-2xl text-[#1C1E1C]">Site Measure Request Captured</div>
+              <p id="bookingSummaryText" class="text-xs text-[#5C615B]"></p>
+            </div>
+
+            <!-- Step Controls -->
+            <div id="bookingNav" class="flex items-center justify-between pt-6 mt-6 border-t border-[#1C1E1C]/10">
+              <button type="button" id="prevStepBtn" class="px-4 py-2 rounded-lg border border-[#1C1E1C]/20 text-xs font-medium text-[#5C615B] invisible">
+                ← Back
+              </button>
+              <button type="button" id="nextStepBtn" class="px-5 py-2.5 rounded-lg bg-[#C46D45] hover:bg-[#B25E38] text-white text-sm font-medium transition">
+                Continue →
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 08. FOOTER + SUBURB SEO MATRIX -->
+      <footer class="bg-[#161816] text-[#F6F4EF]/80 py-10">
+        <div class="max-w-7xl mx-auto px-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div>
+            <div class="font-editorial text-xl text-[#F6F4EF]">TERRAFORM SYDNEY</div>
+            <div class="font-mono-tech text-[11px] text-white/50 mt-1">
+              Suburbs: Bondi · Mosman · Paddington · Manly · Vaucluse · Balmain
+            </div>
+          </div>
+          <div class="font-mono-tech text-[11px] text-white/50">
+            Pure Static JS · Zero Backend Exposure · v1 Architecture Blueprint
+          </div>
+        </div>
+      </footer>
+    </main>
+
+    <!-- ==================== ROUTE 2: PRICING & STRIPE MARKETING PAGE (v5) ==================== -->
+    <section id="view-pricing" class="route-view hidden max-w-6xl mx-auto px-5 py-12">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-8">
+        <div>
+          <span class="version-badge px-2 py-0.5 rounded bg-[#C46D45]/15 text-[#C46D45]">v5 企业级付费页与 Stripe 跳转框架</span>
+          <h1 class="font-editorial text-4xl mt-2">Transparent Commercial Packages</h1>
+          <p class="text-sm text-[#5C615B] mt-1">双层阶梯报价 + 纯静态 Stripe Payment Links 安全跳转（零后端暴露卡号与私钥）。</p>
+        </div>
+        <button type="button" data-route-jump="landing" class="px-3.5 py-2 rounded-lg border border-[#1C1E1C]/20 text-xs font-mono-tech">← 返回主落地页</button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="rounded-2xl border border-[#1C1E1C]/15 bg-white p-6 flex flex-col justify-between gap-6">
+          <div>
+            <div class="font-mono-tech text-xs text-[#5C615B]">OWNER DESIGN PACK</div>
+            <div class="font-editorial text-3xl mt-1">AI 4K + Material BOM</div>
+            <div class="font-mono-tech text-2xl text-[#2F4238] mt-3">$19 AUD <span class="text-xs text-[#5C615B]">/ one-off</span></div>
+            <p class="text-xs text-[#5C615B] mt-3">面向 C 端业主：解锁无水印 4K 效果图与澳洲本地石材/植物采购清单，签约可抵扣 $500 设计费。</p>
+          </div>
+          <button type="button" data-checkout="AI 4K Pack ($19 AUD)" class="stripe-sim-btn w-full py-2.5 rounded-lg bg-[#161816] text-white text-sm font-medium hover:bg-[#2F4238] transition">
+            Stripe Checkout (v5 Slot)
+          </button>
+        </div>
+
+        <div class="rounded-2xl border-2 border-[#2F4238] bg-[#2F4238] text-[#F6F4EF] p-6 flex flex-col justify-between gap-6">
+          <div>
+            <div class="font-mono-tech text-xs text-[#C46D45]">TIER 1 · B2B FLAGSHIP SITE</div>
+            <div class="font-editorial text-3xl mt-1">3D &amp; Spatial Brand Site</div>
+            <div class="font-mono-tech text-2xl mt-3">$3,800 – $5,000 AUD</div>
+            <p class="text-xs text-white/75 mt-3">面向澳洲园林老板：完整高定 UI、3 个首屏 3D/GLSL 案例、五层工艺爆炸图、悉尼静态部署与本地 SEO。</p>
+          </div>
+          <button type="button" data-checkout="Tier 1 Brand Site Deposit ($1,500 AUD)" class="stripe-sim-btn w-full py-2.5 rounded-lg bg-[#C46D45] text-white text-sm font-medium hover:bg-[#B25E38] transition">
+            Reserve Slot via Stripe
+          </button>
+        </div>
+
+        <div class="rounded-2xl border border-[#1C1E1C]/15 bg-white p-6 flex flex-col justify-between gap-6">
+          <div>
+            <div class="font-mono-tech text-xs text-[#5C615B]">TIER 2 · AI GROWTH ADD-ON</div>
+            <div class="font-editorial text-3xl mt-1">24/7 AI Concierge + Studio</div>
+            <div class="font-mono-tech text-2xl text-[#2F4238] mt-3">$3,200 – $4,800 AUD</div>
+            <p class="text-xs text-[#5C615B] mt-3">二期增购模块：AI 品牌顾问对话抓线索 + 商业化 AI 出图引擎与 Stripe 积分/按次变现闭环。</p>
+          </div>
+          <button type="button" data-checkout="Tier 2 AI Growth Deposit ($1,200 AUD)" class="stripe-sim-btn w-full py-2.5 rounded-lg border border-[#1C1E1C] text-[#1C1E1C] text-sm font-medium hover:bg-[#161816] hover:text-white transition">
+            Add AI Module (v5 Slot)
+          </button>
+        </div>
+      </div>
+
+      <div id="stripeToast" class="hidden mt-6 rounded-xl bg-[#2F4238]/10 border border-[#2F4238]/30 px-4 py-3 text-xs font-mono-tech text-[#2F4238]"></div>
+    </section>
+
+    <!-- ==================== ROUTE 3: CLIENT LOGIN & PORTAL (v5 / v6) ==================== -->
+    <section id="view-account" class="route-view hidden max-w-md mx-auto px-5 py-16">
+      <div class="rounded-2xl border border-[#1C1E1C]/15 bg-white p-7 space-y-5 shadow-sm">
+        <div class="flex items-center justify-between">
+          <span class="version-badge px-2 py-0.5 rounded bg-[#2F4238]/10 text-[#2F4238]">v5 登录态 · v6 纯静态安全边界</span>
+          <button type="button" data-route-jump="landing" class="text-xs font-mono-tech text-[#5C615B] hover:text-[#1C1E1C]">← 返回</button>
+        </div>
+        <div>
+          <h1 class="font-editorial text-3xl">Client Project Portal</h1>
+          <p class="text-xs text-[#5C615B] mt-1">纯静态前端会话状态演示（v6 审计确认：无密码明文存储、无后端接口暴露）。</p>
+        </div>
+
+        <form id="staticLoginForm" class="space-y-3">
+          <input id="loginEmail" type="email" required placeholder="client@sydney-home.com.au" class="w-full px-3.5 py-2.5 rounded-lg border border-[#1C1E1C]/20 text-sm" />
+          <input id="loginCode" type="text" required placeholder="Access Code (Demo: SYD-2027)" class="w-full px-3.5 py-2.5 rounded-lg border border-[#1C1E1C]/20 text-sm" />
+          <button type="submit" class="w-full py-2.5 rounded-lg bg-[#2F4238] hover:bg-[#1E2C25] text-white text-sm font-medium transition">
+            Enter Static Client Preview
+          </button>
+        </form>
+
+        <div id="loginStatusBox" class="hidden rounded-lg bg-[#ECE8DF] p-4 text-xs space-y-1">
+          <div class="font-mono-tech text-[#2F4238] font-medium">SESSION ACTIVE (CLIENT-SIDE ONLY)</div>
+          <div id="loginUserDisplay" class="text-[#1C1E1C]"></div>
+          <div class="text-[#5C615B]">Project: Bondi Sandstone Pool · Stage: 3D Concept Approved</div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- TECH STACK CONVERGENCE MODAL (v1 Core Deliverable) -->
+  <div id="stackModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-[#F6F4EF] text-[#1C1E1C] rounded-2xl max-w-2xl w-full max-h-[85vh] overflow-y-auto border border-[#1C1E1C]/15 shadow-2xl">
+      <div class="px-6 py-4 border-b border-[#1C1E1C]/10 flex items-center justify-between sticky top-0 bg-[#F6F4EF]">
+        <div>
+          <div class="font-mono-tech text-[11px] text-[#C46D45]">v1 CONVERGED ARCHITECTURE</div>
+          <h2 class="font-editorial text-2xl">技术栈收敛与 6 版本演进映射表</h2>
+        </div>
+        <button type="button" id="closeStackBtn" class="px-2.5 py-1 rounded border border-[#1C1E1C]/20 text-xs font-mono-tech hover:bg-[#161816] hover:text-white transition">ESC / 关闭</button>
+      </div>
+      <div class="p-6 space-y-5 text-xs sm:text-sm">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="p-3.5 rounded-xl bg-white border border-[#1C1E1C]/10">
+            <div class="font-mono-tech text-[11px] text-[#2F4238] font-medium">RUNTIME &amp; SECURITY (v6 目标)</div>
+            <p class="text-xs text-[#5C615B] mt-1">100% 纯静态 HTML + ES6 JS + Tailwind CSS，无 Node/Python 后端进程、无公网端口、无私钥泄露面。</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-white border border-[#1C1E1C]/10">
+            <div class="font-mono-tech text-[11px] text-[#2F4238] font-medium">3D + MOTION ENGINE (v4 目标)</div>
+            <p class="text-xs text-[#5C615B] mt-1">Three.js (r128) + 自定义 GLSL Shaders + GSAP ScrollTrigger，内置帧率探测 (&lt;30fps 自动降级)。</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-white border border-[#1C1E1C]/10">
+            <div class="font-mono-tech text-[11px] text-[#2F4238] font-medium">COMMERCE &amp; AUTH (v5 目标)</div>
+            <p class="text-xs text-[#5C615B] mt-1">纯静态 Hash/State 多页路由 + Stripe 托管 Payment Links 安全外跳 + 客户端会话演示状态。</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-white border border-[#1C1E1C]/10">
+            <div class="font-mono-tech text-[11px] text-[#2F4238] font-medium">CONFIG DECOUPLING</div>
+            <p class="text-xs text-[#5C615B] mt-1">全站品牌名、城区、造价、3D 参数与 Stripe 链接集中于 <code>SITE_CONFIG</code>，成单后半天克隆新站。</p>
+          </div>
+        </div>
+
+        <div class="border-t border-[#1C1E1C]/10 pt-4 space-y-2 font-mono-tech text-xs">
+          <div class="text-[#2F4238] font-medium">6-VERSION DELIVERY CHECKLIST:</div>
+          <div class="text-[#1C1E1C]">[✓] v1：完整框架骨架 + 技术栈收敛（当前版本）</div>
+          <div class="text-[#5C615B]">[ ] v2：落地页前 40% 高定视觉 UI（Hero + 信任条 + 2.5D 画廊）</div>
+          <div class="text-[#5C615B]">[ ] v3：落地页后 60% 完整交互链（五层爆炸图 + B/A 滑块 + AI 预览 + 预约 + 顾问）</div>
+          <div class="text-[#5C615B]">[ ] v4：首屏 Three.js + GSAP + GLSL 三大园林 3D 核心 Demo 实战</div>
+          <div class="text-[#5C615B]">[ ] v5：企业级付费营销页、登录态、Stripe 跳转与转化闭环打磨</div>
+          <div class="text-[#5C615B]">[ ] v6：纯静态 JS 收敛与整站零暴露面安全审计</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Single-source static configuration (zero backend, zero secrets)
+    const SITE_CONFIG = {
+      heroDemos: [
+        {
+          title: 'DEMO 01 · Coastal Sandstone Pool Pavilion',
+          coords: '33.8915° S, 151.2767° E · LOT 420m²',
+          shader: 'SHADER: Water Caustics + Sandstone Normal',
+          headline: 'Interactive 3D Sandstone & Pool Scene',
+          desc: '第 4 版将在此挂载 Three.js 实时 3D 庭院几何体、GLSL 泳池水波焦散着色器与 GSAP 镜头转场，并内置 <30fps 移动端自动降级保护。',
+          budget: '$145k – $190k',
+          duration: '14 Weeks'
+        },
+        {
+          title: 'DEMO 02 · Architectural Native Terraced Slope',
+          coords: '33.8290° S, 151.2440° E · LOT 610m²',
+          shader: 'SHADER: Vertex Wind Foliage + Corten PBR',
+          headline: 'Interactive 3D Tiered Native Estate',
+          desc: '展示悉尼北岸坡地挡土墙与耐候钢花池的 3D 阶梯高差，结合 GLSL 微风吹动桉树叶顶点动画与 GSAP 视角漫游。',
+          budget: '$180k – $260k',
+          duration: '16 Weeks'
+        },
+        {
+          title: 'DEMO 03 · Kyoto Dusk Courtyard & Firepit',
+          coords: '33.8847° S, 151.2264° E · LOT 115m²',
+          shader: 'SHADER: Volumetric Dusk Glow + Ember',
+          headline: 'Interactive 3D Dusk Sanctuary & Lighting',
+          desc: '聚焦联排别墅小庭院的暮色灯光氛围，通过 GLSL 实现暖色埋地灯晕与火塘光影，一键切换日光与暮色模式。',
+          budget: '$75k – $110k',
+          duration: '8 Weeks'
+        }
+      ],
+      explodedLayers: [
+        {
+          code: 'LAYER 05 · TOP CANOPY',
+          title: 'Australian Native Flora & Smart Drip',
+          desc: '精选悉尼海岸抗盐雾耐旱原生植物（Eucalyptus、Banksia、Westringia），配合地下隐蔽式节水滴灌，大幅降低业主后期维护成本与水费。',
+          spec: '150mm Organic Mulch + Smart Timer',
+          warranty: '12-Month Plant Establishment'
+        },
+        {
+          code: 'LAYER 04 · ARCHITECTURAL LIVING',
+          title: 'Outdoor Kitchen, Pergola & 12V Lighting',
+          desc: '采用 316 海洋级不锈钢户外厨具、黑butt 澳洲硬木凉亭与 IP68 低压暖光地灯，确保沿海高盐分环境下十年不锈蚀。',
+          spec: '316 Marine Steel + Blackbutt Timber',
+          warranty: '5-Year Fixture & Hardware'
+        },
+        {
+          code: 'LAYER 03 · SURFACE FINISH',
+          title: 'Honed Sydney Sandstone Paving',
+          desc: '全屋动线采用 40mm 厚悉尼本土防滑砂岩板材，干湿防滑等级达 P4/P5 标准，暴晒下依然保持赤脚可踩的舒适表面温度。',
+          spec: '40mm P5 Slip-Rated Natural Sandstone',
+          warranty: '10-Year Structural Bedding'
+        },
+        {
+          code: 'LAYER 02 · HIDDEN ENGINEERING',
+          title: 'Sub-Surface Stormwater Drainage',
+          desc: '严格遵循 NSW 暴雨径流规范，地下铺设 100mm Ag-pipe 盲管、20mm Blue Metal 碎石滤层与土工布包裹，彻底杜绝暴雨积水返潮。',
+          spec: '100mm Ag-Pipe + 20mm Blue Metal',
+          warranty: '10-Year Drainage Integrity'
+        },
+        {
+          code: 'LAYER 01 · FOUNDATION BASE',
+          title: 'Laser-Graded Earthworks & Compaction',
+          desc: '激光水平仪放坡整地与分层机械夯实（98% 标准压实度），为挡土墙、泳池甲板与石材铺装提供零沉降的结构地基。',
+          spec: 'Laser-Graded 1:100 Fall + 98% Compaction',
+          warranty: '10-Year Structural Guarantee'
+        }
+      ]
+    };
+
+    const state = {
+      route: 'landing',
+      mobilePreview: false,
+      heroDemoIdx: 0,
+      isDusk: false,
+      bookingStep: 1,
+      selectedScope: 'Full Backyard + Pool',
+      selectedBudget: '$80k – $150k AUD',
+      selectedYard: 'Sloped Clay Lot'
+    };
+
+    function switchRoute(routeName) {
+      state.route = routeName;
+      document.querySelectorAll('.route-view').forEach(el => el.classList.add('hidden'));
+      const target = document.getElementById('view-' + routeName);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.route-btn').forEach(btn => {
+        const active = btn.dataset.route === routeName;
+        btn.classList.toggle('bg-[#F6F4EF]', active);
+        btn.classList.toggle('text-[#161816]', active);
+        btn.classList.toggle('font-medium', active);
+        btn.classList.toggle('text-[#F6F4EF]/80', !active);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Top bar route switches & in-page route jumps
+    document.querySelectorAll('.route-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchRoute(btn.dataset.route));
+    });
+    document.querySelectorAll('[data-route-jump]').forEach(btn => {
+      btn.addEventListener('click', () => switchRoute(btn.dataset.routeJump));
+    });
+
+    // Viewport simulation toggle (Desktop / Mobile 390px)
+    const viewportShell = document.getElementById('viewportShell');
+    const toggleViewportBtn = document.getElementById('toggleViewportBtn');
+    toggleViewportBtn.addEventListener('click', () => {
+      state.mobilePreview = !state.mobilePreview;
+      viewportShell.classList.toggle('mobile-frame', state.mobilePreview);
+      toggleViewportBtn.textContent = state.mobilePreview ? '视口: 手机 390px' : '视口: 桌面端';
+    });
+
+    // Tech stack modal
+    const stackModal = document.getElementById('stackModal');
+    document.getElementById('openStackBtn').addEventListener('click', () => stackModal.classList.remove('hidden'));
+    document.getElementById('closeStackBtn').addEventListener('click', () => stackModal.classList.add('hidden'));
+    stackModal.addEventListener('click', (e) => {
+      if (e.target === stackModal) stackModal.classList.add('hidden');
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') stackModal.classList.add('hidden');
+    });
+
+    // Hero 3-demo switcher
+    function renderHeroDemo(idx) {
+      state.heroDemoIdx = idx;
+      const d = SITE_CONFIG.heroDemos[idx];
+      document.getElementById('heroStageTitle').textContent = d.title;
+      document.getElementById('heroStageCoords').textContent = d.coords;
+      document.getElementById('heroStageShader').textContent = d.shader;
+      document.getElementById('heroStageHeadline').textContent = d.headline;
+      document.getElementById('heroStageDesc').textContent = d.desc;
+      document.getElementById('heroStageBudget').textContent = d.budget;
+      document.getElementById('heroStageDuration').textContent = d.duration;
+
+      document.querySelectorAll('.hero-demo-btn').forEach((btn, i) => {
+        const active = i === idx;
+        btn.classList.toggle('bg-[#2F4238]', active);
+        btn.classList.toggle('text-[#F6F4EF]', active);
+        btn.classList.toggle('border-[#2F4238]', active);
+        btn.classList.toggle('bg-white/60', !active);
+        btn.classList.toggle('text-[#1C1E1C]', !active);
+        btn.classList.toggle('border-[#1C1E1C]/15', !active);
+      });
+    }
+    document.querySelectorAll('.hero-demo-btn').forEach(btn => {
+      btn.addEventListener('click', () => renderHeroDemo(Number(btn.dataset.demo)));
+    });
+
+    // Hero Day/Dusk toggle
+    const heroLightingToggle = document.getElementById('heroLightingToggle');
+    const heroStageCard = document.getElementById('heroStageCard');
+    heroLightingToggle.addEventListener('click', () => {
+      state.isDusk = !state.isDusk;
+      heroLightingToggle.textContent = state.isDusk ? 'Light: ☾ Sydney Dusk' : 'Light: ☀ Sydney Noon';
+      heroStageCard.style.backgroundColor = state.isDusk ? '#0F1115' : '#161816';
+    });
+
+    // 5-Layer Exploded View Switcher
+    function renderExplodedLayer(idx) {
+      const l = SITE_CONFIG.explodedLayers[idx];
+      document.getElementById('layerCode').textContent = l.code;
+      document.getElementById('layerTitle').textContent = l.title;
+      document.getElementById('layerDesc').textContent = l.desc;
+      document.getElementById('layerSpec').textContent = l.spec;
+      document.getElementById('layerWarranty').textContent = l.warranty;
+
+      document.querySelectorAll('.layer-btn').forEach((btn, i) => {
+        const active = i === idx;
+        btn.classList.toggle('border-[#C46D45]', active);
+        btn.classList.toggle('bg-[#C46D45]/15', active);
+        btn.classList.toggle('border-white/15', !active);
+        btn.classList.toggle('bg-white/5', !active);
+      });
+    }
+    document.querySelectorAll('.layer-btn').forEach(btn => {
+      btn.addEventListener('click', () => renderExplodedLayer(Number(btn.dataset.layer)));
+    });
+
+    // Before/After Slider
+    const baRangeInput = document.getElementById('baRangeInput');
+    const baBeforePane = document.getElementById('baBeforePane');
+    const baPercentLabel = document.getElementById('baPercentLabel');
+    baRangeInput.addEventListener('input', (e) => {
+      const val = e.target.value;
+      baBeforePane.style.width = val + '%';
+      baPercentLabel.textContent = 'SPLIT: ' + val + '%';
+    });
+
+    // Static AI Preview Flow
+    document.querySelectorAll('.ai-yard-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.selectedYard = btn.dataset.yard;
+        document.querySelectorAll('.ai-yard-btn').forEach(b => {
+          const active = b === btn;
+          b.classList.toggle('bg-[#2F4238]', active);
+          b.classList.toggle('text-white', active);
+          b.classList.toggle('border-[#2F4238]', active);
+          b.classList.toggle('bg-white', !active);
+        });
+      });
+    });
+
+    document.getElementById('runAiPreviewBtn').addEventListener('click', () => {
+      const styleVal = document.getElementById('aiStyleSelect').value;
+      const badge = document.getElementById('aiStatusBadge');
+      const body = document.getElementById('aiResultBody');
+      badge.textContent = 'RENDERING STATIC SIMULATION...';
+      body.innerHTML = '<div class="font-mono-tech text-xs text-[#C46D45]">Analysing terrain &amp; NSW sunlight angle...</div>';
+      setTimeout(() => {
+        badge.textContent = 'PREVIEW READY · WATERMARKED 720P';
+        body.innerHTML =
+          '<div class="font-editorial text-2xl text-[#2F4238]">' + styleVal + ' Concept Ready</div>' +
+          '<p class="text-xs text-[#5C615B] mt-1">输入样板：' + state.selectedYard + ' · 预估造价区间 $85k–$125k AUD（无后端静态演示态）。</p>';
+      }, 450);
+    });
+
+    // 3-Step Booking Form
+    function updateBookingUI() {
+      const step = state.bookingStep;
+      document.getElementById('bookingStep1').classList.toggle('hidden', step !== 1);
+      document.getElementById('bookingStep2').classList.toggle('hidden', step !== 2);
+      document.getElementById('bookingStep3').classList.toggle('hidden', step !== 3);
+      const titles = ['STEP 1 OF 3 · PROJECT SCOPE', 'STEP 2 OF 3 · INVESTMENT RANGE', 'STEP 3 OF 3 · CONTACT & SUBURB'];
+      document.getElementById('formStepLabel').textContent = titles[step - 1];
+      document.getElementById('prevStepBtn').classList.toggle('invisible', step === 1);
+      document.getElementById('nextStepBtn').textContent = step === 3 ? 'Submit Measure Request' : 'Continue →';
+      [1, 2, 3].forEach(n => {
+        const dot = document.getElementById('dot' + n);
+        dot.classList.toggle('bg-[#2F4238]', n <= step);
+        dot.classList.toggle('bg-[#1C1E1C]/15', n > step);
+      });
+    }
+
+    document.querySelectorAll('.scope-opt').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.selectedScope = btn.dataset.scope;
+        document.querySelectorAll('.scope-opt').forEach(b => {
+          const active = b === btn;
+          b.classList.toggle('border-[#2F4238]', active);
+          b.classList.toggle('bg-[#2F4238]/5', active);
+          b.classList.toggle('font-medium', active);
+        });
+      });
+    });
+
+    document.querySelectorAll('.budget-opt').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.selectedBudget = btn.dataset.budget;
+        document.querySelectorAll('.budget-opt').forEach(b => {
+          const active = b === btn;
+          b.classList.toggle('border-[#2F4238]', active);
+          b.classList.toggle('bg-[#2F4238]/5', active);
+          b.classList.toggle('font-medium', active);
+        });
+      });
+    });
+
+    document.getElementById('prevStepBtn').addEventListener('click', () => {
+      if (state.bookingStep > 1) {
+        state.bookingStep -= 1;
+        updateBookingUI();
+      }
+    });
+
+    document.getElementById('nextStepBtn').addEventListener('click', () => {
+      if (state.bookingStep < 3) {
+        state.bookingStep += 1;
+        updateBookingUI();
+      } else {
+        const name = document.getElementById('leadName').value.trim() || 'Homeowner';
+        const suburb = document.getElementById('leadSuburb').value.trim() || 'Sydney NSW';
+        document.getElementById('bookingStep3').classList.add('hidden');
+        document.getElementById('bookingNav').classList.add('hidden');
+        document.getElementById('bookingSuccess').classList.remove('hidden');
+        document.getElementById('bookingSummaryText').textContent =
+          name + ' (' + suburb + ') · ' + state.selectedScope + ' · ' + state.selectedBudget;
+      }
+    });
+
+    // Stripe Checkout Simulation (v5 slot)
+    const stripeToast = document.getElementById('stripeToast');
+    document.querySelectorAll('.stripe-sim-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        stripeToast.textContent = 'STRIPE HOSTED CHECKOUT SLOT · Selected: ' + btn.dataset.checkout + '（第 5 版将接入真实 Stripe Payment Link 静态跳转与回调页）';
+        stripeToast.classList.remove('hidden');
+      });
+    });
+
+    // Static Login Form Simulation (v5/v6 slot)
+    document.getElementById('staticLoginForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('loginEmail').value.trim();
+      document.getElementById('loginUserDisplay').textContent = 'Signed in as: ' + email;
+      document.getElementById('loginStatusBox').classList.remove('hidden');
+    });
+  </script>
+</body>
+</html>
