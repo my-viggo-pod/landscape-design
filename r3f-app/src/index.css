@@ -1,0 +1,61 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(212, 155, 84, 0.35) #0E1310;
+}
+
+body {
+  margin: 0;
+  background-color: #0E1310;
+  color: #EFECE4;
+  font-family: 'Plus Jakarta Sans', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei UI', system-ui, sans-serif;
+  letter-spacing: 0em;
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: #0E1310; }
+::-webkit-scrollbar-thumb {
+  background: rgba(212, 155, 84, 0.32);
+  border-radius: 9999px;
+  border: 2px solid #0E1310;
+}
+
+.font-serif-au {
+  font-family: 'Instrument Serif', 'Noto Serif SC', Georgia, serif;
+  letter-spacing: 0.008em;
+  font-weight: 400;
+}
+
+.font-data-au {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+html[lang="zh-CN"] .font-serif-au {
+  font-weight: 600;
+  letter-spacing: 0em;
+  line-height: 1.2;
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+.filter-dusk   { filter: brightness(0.92) contrast(1.08) saturate(0.96); }
+.filter-day    { filter: brightness(1.18) contrast(1.04) saturate(1.06); }
+.filter-golden { filter: brightness(1.06) contrast(1.08) saturate(1.24) sepia(0.22); }
+.filter-blue   { filter: brightness(0.84) contrast(1.14) saturate(0.92) hue-rotate(192deg) sepia(0.14); }
+.filter-mist   { filter: brightness(1.14) contrast(0.88) saturate(0.76) hue-rotate(12deg); }
+.filter-mono   { filter: grayscale(1) contrast(1.22) brightness(0.98); }
