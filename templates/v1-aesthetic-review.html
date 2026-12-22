@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>v1 Aesthetic Direction Review — 3 Australian Luxury Landscaping UI Previews</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #0E100F;
+      color: #F5F2EB;
+      overflow-x: hidden;
+    }
+    .font-cormorant { font-family: 'Cormorant Garamond', Georgia, serif; }
+    .font-grotesk { font-family: 'Space Grotesk', sans-serif; }
+    .font-playfair { font-family: 'Playfair Display', Georgia, serif; }
+    .font-mono-tech { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+
+    .mobile-shell {
+      max-width: 404px;
+      margin: 24px auto 48px;
+      border: 7px solid #232624;
+      border-radius: 36px;
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.65);
+      overflow: hidden;
+    }
+
+    /* Subtle architectural crosshair for Theme B */
+    .swiss-grid {
+      background-image:
+        linear-gradient(to right, rgba(20, 21, 19, 0.07) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(20, 21, 19, 0.07) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+
+    /* Ambient warm glow for Theme C */
+    .amber-glow {
+      background: radial-gradient(circle at 70% 45%, rgba(212, 155, 84, 0.16), transparent 62%);
+    }
+
+    .theme-tab-active {
+      background: #F5F2EB;
+      color: #121413;
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- TOP REVIEW SWITCHER BAR -->
+  <div class="sticky top-0 z-50 bg-[#0E100F]/95 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <span class="px-2 py-0.5 rounded bg-[#C66A43] text-[11px] font-mono-tech font-medium text-white">v1 审美再审</span>
+        <span class="text-xs sm:text-sm font-medium text-white/90">澳洲高定园林落地页 · 3 套审美 UI 实时对比</span>
+      </div>
+
+      <!-- 3 Aesthetic Theme Switcher -->
+      <div class="flex flex-wrap items-center gap-1.5 bg-white/5 p-1 rounded-xl border border-white/10" role="tablist" aria-label="Aesthetic Directions">
+        <button type="button" data-theme="editorial" class="theme-btn theme-tab-active px-3 py-1.5 rounded-lg text-xs font-medium transition">
+          A · 日光海岸杂志风
+        </button>
+        <button type="button" data-theme="brutalist" class="theme-btn px-3 py-1.5 rounded-lg text-xs font-medium text-white/75 hover:text-white transition">
+          B · 粗野主义混凝土风
+        </button>
+        <button type="button" data-theme="sanctuary" class="theme-btn px-3 py-1.5 rounded-lg text-xs font-medium text-white/75 hover:text-white transition">
+          C · 暮色林地静奢风
+        </button>
+      </div>
+
+      <!-- Utility Controls -->
+      <div class="flex items-center gap-2">
+        <button type="button" id="viewportBtn" class="px-2.5 py-1.5 rounded-lg border border-white/20 text-xs font-mono-tech text-white/85 hover:bg-white/10 transition">
+          桌面视口
+        </button>
+        <button type="button" id="toggleAnalysisBtn" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-medium text-white transition">
+          审美爆点对比表
+        </button>
+      </div>
+    </div>
+
+    <!-- Active Direction Quick Context Strip -->
+    <div class="bg-white/[0.03] border-t border-white/5">
+      <div class="max-w-7xl mx-auto px-4 py-2 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono-tech text-white/70">
+        <span id="stripRef">对标灵感：est living × Mint Landscape Design × Secret Gardens (Sydney)</span>
+        <span id="stripHook" class="text-[#E2A878]">核心爆点：全幅悉尼砂岩日光泳池 + 极简画册留白 + 零压迫感 AI 预览浮窗</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIEWPORT SHELL -->
+  <div id="previewShell" class="transition-all duration-300">
+
+    <!-- ========================================================================= -->
+    <!-- THEME A: COASTAL SANDSTONE EDITORIAL (est living / Mint / Secret Gardens) -->
+    <!-- ========================================================================= -->
+    <article id="theme-editorial" class="theme-panel bg-[#F7F3EC] text-[#1D201E]">
+      <!-- Editorial Nav -->
+      <header class="border-b border-[#1D201E]/10 bg-[#F7F3EC]/90 backdrop-blur-sm">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+          <div class="flex items-baseline gap-2.5">
+            <span class="font-cormorant text-2xl font-semibold tracking-tight text-[#1D201E]">SOLSTICE</span>
+            <span class="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#6B675E]">Sydney · Noosa</span>
+          </div>
+          <nav class="hidden md:flex items-center gap-8 text-xs tracking-wide uppercase text-[#4B4943]">
+            <a href="#a-projects" class="hover:text-[#1D201E] transition">Portfolio</a>
+            <a href="#a-craft" class="hover:text-[#1D201E] transition">Materiality</a>
+            <a href="#a-ai" class="hover:text-[#1D201E] transition">AI Preview</a>
+          </nav>
+          <button type="button" data-action="book" data-style="A · 日光海岸杂志风" class="action-cta px-4 py-2 rounded-full bg-[#2C4946] hover:bg-[#1E3532] text-[#F7F3EC] text-xs tracking-wide transition">
+            Book Private Consult
+          </button>
+        </div>
+      </header>
+
+      <!-- Editorial Full-Bleed Sunlit Hero -->
+      <section class="relative overflow-hidden">
+        <div class="relative min-h-[560px] lg:min-h-[640px] flex items-end">
+          <img
+            src="./assets/coastal-editorial.jpg"
+            alt="Sunlit Sydney Bondi curved travertine plunge pool and sandstone courtyard"
+            class="absolute inset-0 w-full h-full object-cover"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-[#181B19]/85 via-[#181B19]/25 to-transparent"></div>
+
+          <!-- Top-Left Magazine Issue Tag -->
+          <div class="absolute top-6 left-6 hidden sm:flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F7F3EC]/95 backdrop-blur-md text-[#1D201E] font-mono-tech text-[10px] tracking-widest uppercase">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#C66A43]"></span>
+            BONDI BEACH · LOT 420m² · Q1 2027 SLOTS OPEN
+          </div>
+
+          <div class="relative z-10 max-w-7xl mx-auto w-full px-6 pb-10 pt-24 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+            <div class="lg:col-span-7 text-[#F7F3EC]">
+              <div class="font-mono-tech text-[11px] uppercase tracking-[0.22em] text-[#E8D9C5] mb-3">
+                Architectural Pools &amp; Coastal Gardens
+              </div>
+              <h1 class="font-cormorant text-4xl sm:text-6xl lg:text-[68px] leading-[0.98] font-normal tracking-tight">
+                Sunlit Sanctuary,
+                <span class="italic block text-[#EFE4D4]">Carved in Sandstone.</span>
+              </h1>
+              <p class="mt-4 text-sm sm:text-base text-[#F7F3EC]/85 max-w-xl font-light leading-relaxed">
+                Designed as a seamless extension of Australian coastal architecture—sculptural plunge pools, honed travertine, and salt-tolerant native planting built to age with grace.
+              </p>
+              <div class="mt-6 flex flex-wrap items-center gap-3">
+                <button type="button" data-action="ai" data-style="A · 日光海岸杂志风" class="action-cta px-6 py-3 rounded-full bg-[#F7F3EC] hover:bg-white text-[#1D201E] text-xs sm:text-sm font-medium transition">
+                  Preview Your Yard in 30s (Free)
+                </button>
+                <button type="button" data-action="3d" data-style="A · 日光海岸杂志风" class="action-cta px-6 py-3 rounded-full border border-[#F7F3EC]/50 hover:bg-white/10 text-[#F7F3EC] text-xs sm:text-sm transition">
+                  Explore 3D Pool Pavilion →
+                </button>
+              </div>
+            </div>
+
+            <!-- Floating Frosted Editorial Card (Aesthetic Wow Point) -->
+            <div class="lg:col-span-5">
+              <div class="rounded-2xl bg-[#F7F3EC]/95 backdrop-blur-md text-[#1D201E] p-5 sm:p-6 shadow-2xl border border-white/60">
+                <div class="flex items-center justify-between font-mono-tech text-[10px] uppercase tracking-wider text-[#6B675E]">
+                  <span>FEATURED BUILD · BONDI</span>
+                  <span class="text-[#C66A43]">4.9 ★ GOOGLE (128)</span>
+                </div>
+                <div class="font-cormorant text-2xl mt-1.5">Curved Travertine &amp; Infinity Plunge</div>
+                <div class="grid grid-cols-3 gap-2 mt-4 pt-3 border-t border-[#1D201E]/10 font-mono-tech text-[11px]">
+                  <div>
+                    <div class="text-[#6B675E] text-[10px]">INVESTMENT</div>
+                    <div class="font-medium mt-0.5">$145k–$190k</div>
+                  </div>
+                  <div>
+                    <div class="text-[#6B675E] text-[10px]">TIMELINE</div>
+                    <div class="font-medium mt-0.5">14 Weeks</div>
+                  </div>
+                  <div>
+                    <div class="text-[#6B675E] text-[10px]">WARRANTY</div>
+                    <div class="font-medium mt-0.5">10-Yr Build</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Editorial Asymmetric Materiality & Trust Band -->
+      <section id="a-craft" class="max-w-7xl mx-auto px-6 py-16">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <div class="lg:col-span-5 space-y-3">
+            <span class="font-mono-tech text-[11px] uppercase tracking-[0.2em] text-[#C66A43]">01 / THE AUSTRALIAN ETHOS</span>
+            <h2 class="font-cormorant text-4xl sm:text-5xl leading-[1.08]">Quiet luxury that feels barefoot-ready.</h2>
+            <p class="text-sm text-[#5C5850] leading-relaxed">
+              澳洲东区与海岸业主最买账的不是“土豪堆砌”，而是像《est living》与《Architectural Digest》一样的室内外无界流动感：赤脚不烫脚的悉尼砂岩、自然弧线泳池、以及随海风摇曳的耐旱原生植物。
+            </p>
+          </div>
+          <div id="a-projects" class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="rounded-2xl bg-[#EDE6DA] p-5 space-y-2">
+              <div class="font-mono-tech text-[10px] text-[#2C4946]">PALETTE · WARM LIMESTONE</div>
+              <div class="flex gap-1.5 pt-1">
+                <span class="w-6 h-6 rounded-full bg-[#F7F3EC] border border-black/10"></span>
+                <span class="w-6 h-6 rounded-full bg-[#EDE6DA] border border-black/10"></span>
+                <span class="w-6 h-6 rounded-full bg-[#2C4946]"></span>
+                <span class="w-6 h-6 rounded-full bg-[#C66A43]"></span>
+              </div>
+              <div class="text-xs text-[#5C5850] pt-1">低饱和矿物色系，在悉尼强日光手机屏下依然柔和耐看。</div>
+            </div>
+            <div class="rounded-2xl bg-[#EDE6DA] p-5 space-y-2">
+              <div class="font-mono-tech text-[10px] text-[#2C4946]">CONVERSION · LOW FRICTION</div>
+              <div class="font-cormorant text-2xl text-[#1D201E]">No Sales Call Wall</div>
+              <div class="text-xs text-[#5C5850]">强调先免费 30 秒看自家院子 AI 改造效果，彻底打消澳洲业主怕被推销骚扰的顾虑。</div>
+            </div>
+            <div id="a-ai" class="rounded-2xl bg-[#2C4946] text-[#F7F3EC] p-5 flex flex-col justify-between">
+              <div class="font-mono-tech text-[10px] text-[#E8D9C5]">IDEAL FOR</div>
+              <div class="font-cormorant text-2xl my-2">Bondi · Mosman · Brighton · Noosa</div>
+              <button type="button" data-pick="A · 日光海岸杂志风" class="pick-theme-btn w-full py-2 rounded-full bg-[#F7F3EC] text-[#1D201E] text-xs font-medium hover:bg-white transition">
+                选定方案 A 进入 v2 →
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </article>
+
+    <!-- ========================================================================= -->
+    <!-- THEME B: COASTAL BRUTALIST ARCHITECTURE (Splinter Society / Acre / Grounded) -->
+    <!-- ========================================================================= -->
+    <article id="theme-brutalist" class="theme-panel hidden bg-[#E8E6E1] text-[#141513]">
+      <!-- Swiss Grid Architectural Header -->
+      <header class="border-b border-[#141513]/20 bg-[#E8E6E1]">
+        <div class="max-w-7xl mx-auto grid grid-cols-12 items-center">
+          <div class="col-span-6 md:col-span-4 px-5 py-4 border-r border-[#141513]/20 flex items-center justify-between">
+            <span class="font-grotesk text-lg font-bold tracking-tight uppercase">TERRAFORM // AU</span>
+            <span class="font-mono-tech text-[10px] text-[#555752] hidden sm:inline">LIC #394812C</span>
+          </div>
+          <nav class="hidden md:flex md:col-span-5 px-6 py-4 border-r border-[#141513]/20 items-center justify-between font-mono-tech text-[11px] uppercase tracking-wider">
+            <a href="#b-grid" class="hover:text-[#C85A32] transition">01 / MONOLITHS</a>
+            <a href="#b-grid" class="hover:text-[#C85A32] transition">02 / 5-LAYER SPEC</a>
+            <a href="#b-grid" class="hover:text-[#C85A32] transition">03 / AI STUDIO</a>
+          </nav>
+          <div class="col-span-6 md:col-span-3 px-4 py-2.5 flex justify-end">
+            <button type="button" data-action="book" data-style="B · 粗野主义混凝土风" class="action-cta w-full sm:w-auto px-4 py-2 bg-[#141513] hover:bg-[#C85A32] text-[#E8E6E1] font-mono-tech text-[11px] uppercase tracking-wider transition">
+              BOOK SITE MEASURE ↗
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Brutalist Split-Screen Hero with Telemetry & Sharp Geometry -->
+      <section class="border-b border-[#141513]/20 swiss-grid">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12">
+          <!-- Left Column: Manifesto + Sharp Engineering Controls -->
+          <div class="lg:col-span-5 p-6 sm:p-10 border-b lg:border-b-0 lg:border-r border-[#141513]/20 flex flex-col justify-between gap-8">
+            <div class="space-y-5">
+              <div class="inline-flex items-center gap-2 font-mono-tech text-[11px] uppercase tracking-widest px-2.5 py-1 border border-[#141513]/30 bg-[#E8E6E1]">
+                <span class="w-2 h-2 bg-[#C85A32]"></span>
+                MONOLITHIC LANDSCAPE ARCHITECTURE
+              </div>
+              <h1 class="font-grotesk text-4xl sm:text-5xl lg:text-[56px] font-bold leading-[0.95] tracking-[-0.04em] uppercase">
+                LAND.<br />CONCRETE.<br /><span class="text-[#C85A32]">WILD NATIVE.</span>
+              </h1>
+              <p class="text-sm text-[#3F413D] leading-relaxed">
+                Off-form cantilevered concrete, weathered Corten steel retaining systems, and sculptural Australian bushland engineered for cliffside &amp; sloped coastal lots.
+              </p>
+            </div>
+
+            <div class="space-y-4">
+              <!-- Engineering Telemetry Box -->
+              <div class="grid grid-cols-2 border border-[#141513]/25 bg-[#F2F0EC] font-mono-tech text-[11px]">
+                <div class="p-3 border-r border-b border-[#141513]/20">
+                  <div class="text-[#6B6D67] text-[10px]">DRAINAGE CODE</div>
+                  <div class="font-medium mt-0.5">NSW 100mm AG-PIPE</div>
+                </div>
+                <div class="p-3 border-b border-[#141513]/20">
+                  <div class="text-[#6B6D67] text-[10px]">RETAINING SPEC</div>
+                  <div class="font-medium mt-0.5">6mm CORTEN GRADE A</div>
+                </div>
+                <div class="p-3 border-r border-[#141513]/20">
+                  <div class="text-[#6B6D67] text-[10px]">3D ENGINE</div>
+                  <div class="font-medium mt-0.5">THREE.JS + GLSL</div>
+                </div>
+                <div class="p-3">
+                  <div class="text-[#6B6D67] text-[10px]">AVG. CONTRACT</div>
+                  <div class="font-medium text-[#C85A32] mt-0.5">$180K – $320K AUD</div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <button type="button" data-action="3d" data-style="B · 粗野主义混凝土风" class="action-cta py-3.5 px-4 bg-[#C85A32] hover:bg-[#AD4924] text-white font-mono-tech text-xs uppercase tracking-wider transition">
+                  LAUNCH 3D EXPLODED →
+                </button>
+                <button type="button" data-action="ai" data-style="B · 粗野主义混凝土风" class="action-cta py-3.5 px-4 border border-[#141513] hover:bg-[#141513] hover:text-[#E8E6E1] font-mono-tech text-xs uppercase tracking-wider transition">
+                  AI YARD SIMULATOR
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Full-Height Brutalist Photograph with Architectural Crosshair HUD -->
+          <div class="lg:col-span-7 relative min-h-[420px] lg:min-h-[600px] bg-[#141513]">
+            <img
+              src="./assets/coastal-brutalist.jpg"
+              alt="Australian coastal brutalist cantilevered concrete and Corten steel native garden"
+              class="absolute inset-0 w-full h-full object-cover"
+            />
+            <div class="absolute inset-0 bg-gradient-to-tr from-[#141513]/55 via-transparent to-transparent"></div>
+
+            <!-- Corner Architectural Markers -->
+            <div class="absolute top-4 left-4 bg-[#141513]/85 text-[#E8E6E1] px-3 py-1.5 font-mono-tech text-[10px] tracking-widest uppercase border border-white/15">
+              CASE 02 // MOSMAN HEADLAND · 33.8290° S
+            </div>
+            <div class="absolute top-4 right-4 bg-[#C85A32] text-white px-2.5 py-1 font-mono-tech text-[10px] uppercase tracking-wider">
+              AWWWARDS ARCH-GRID
+            </div>
+            <div class="absolute bottom-4 left-4 right-4 flex flex-wrap items-center justify-between gap-2 bg-[#141513]/85 backdrop-blur-sm text-[#E8E6E1] px-4 py-3 border border-white/15 font-mono-tech text-[11px]">
+              <span>MATERIALS: OFF-FORM CONCRETE · WEATHERED CORTEN · XANTHORRHOEA</span>
+              <span class="text-[#C85A32]">INTERACTIVE 3D SLOT ↗</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Brutalist Breakdown Strip -->
+      <section id="b-grid" class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 border-b border-[#141513]/20">
+        <div class="p-6 border-b md:border-b-0 md:border-r border-[#141513]/20 space-y-2">
+          <div class="font-mono-tech text-[10px] text-[#C85A32]">01 // WHY AU OWNERS LOVE IT</div>
+          <div class="font-grotesk text-xl font-bold uppercase">零柔焦的建筑工程霸气</div>
+          <p class="text-xs text-[#454742] leading-relaxed">澳洲近两年最火的 Coastal Brutalism 趋势（Wallpaper* 与 Grounded 获 Awwwards 提名风格）：粗犷清水混凝土搭配野性本土植物，极具辨识度。</p>
+        </div>
+        <div class="p-6 border-b md:border-b-0 md:border-r border-[#141513]/20 space-y-2">
+          <div class="font-mono-tech text-[10px] text-[#C85A32]">02 // B2B 老板杀伤力</div>
+          <div class="font-grotesk text-xl font-bold uppercase">一眼看出“真懂施工”</div>
+          <p class="text-xs text-[#454742] leading-relaxed">极细网格线 + 工艺参数模块 + 五层爆炸图天生契合，澳洲园林公司老板手机点开开发信会觉得这是“工程级数字展厅”。</p>
+        </div>
+        <div class="p-6 bg-[#141513] text-[#E8E6E1] flex flex-col justify-between gap-4">
+          <div>
+            <div class="font-mono-tech text-[10px] text-[#C85A32]">03 // BEST FIT</div>
+            <div class="font-grotesk text-xl font-bold uppercase mt-1">高客单建筑级改造 &amp; 3D 爆点</div>
+          </div>
+          <button type="button" data-pick="B · 粗野主义混凝土风" class="pick-theme-btn w-full py-2.5 bg-[#C85A32] hover:bg-[#AD4924] text-white font-mono-tech text-xs uppercase tracking-wider transition">
+            选定方案 B 进入 v2 →
+          </button>
+        </div>
+      </section>
+    </article>
+
+    <!-- ========================================================================= -->
+    <!-- THEME C: TWILIGHT BUSHLAND SANCTUARY (Aesop / Arcadia / Mornington Dusk)  -->
+    <!-- ========================================================================= -->
+    <article id="theme-sanctuary" class="theme-panel hidden bg-[#111613] text-[#EFECE4]">
+      <!-- Quiet Luxury Dark Header -->
+      <header class="border-b border-[#EFECE4]/10 bg-[#111613]/90 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="w-2 h-2 rounded-full bg-[#D49B54]"></span>
+            <span class="font-playfair text-xl tracking-wide text-[#EFECE4]">EUCALYPTUS &amp; STONE</span>
+          </div>
+          <nav class="hidden md:flex items-center gap-8 text-xs tracking-[0.14em] uppercase text-[#EFECE4]/65">
+            <a href="#c-story" class="hover:text-[#D49B54] transition">Sanctuaries</a>
+            <a href="#c-story" class="hover:text-[#D49B54] transition">Night Lighting</a>
+            <a href="#c-story" class="hover:text-[#D49B54] transition">AI Concept</a>
+          </nav>
+          <button type="button" data-action="book" data-style="C · 暮色林地静奢风" class="action-cta px-4 py-2 rounded border border-[#D49B54]/60 text-[#D49B54] hover:bg-[#D49B54] hover:text-[#111613] text-xs tracking-wider uppercase transition">
+            Private Inquiry
+          </button>
+        </div>
+      </header>
+
+      <!-- Cinematic Blue-Hour Bushland Hero -->
+      <section class="relative amber-glow">
+        <div class="max-w-7xl mx-auto px-6 pt-12 pb-14">
+          <!-- Poetic Centered/Editorial Top Copy -->
+          <div class="max-w-3xl mx-auto text-center space-y-4 mb-10">
+            <div class="font-mono-tech text-[11px] uppercase tracking-[0.26em] text-[#D49B54]">
+              BYRON BAY · MORNINGTON PENINSULA · SYDNEY NORTH SHORE
+            </div>
+            <h1 class="font-playfair text-4xl sm:text-6xl leading-[1.06] font-normal text-[#EFECE4]">
+              Gardens Built for
+              <span class="italic text-[#D49B54]">the Hour After Dusk.</span>
+            </h1>
+            <p class="text-sm sm:text-base text-[#EFECE4]/70 font-light max-w-xl mx-auto leading-relaxed">
+              Charred Shou Sugi Ban pavilions, sunken architectural firepits, dark basalt reflection pools, and native canopy lighting—crafted for quiet Australian evenings.
+            </p>
+            <div class="pt-3 flex flex-wrap justify-center gap-3">
+              <button type="button" data-action="ai" data-style="C · 暮色林地静奢风" class="action-cta px-6 py-3 rounded bg-[#D49B54] hover:bg-[#C28A44] text-[#111613] text-xs sm:text-sm font-medium transition">
+                Visualise Your Dusk Retreat
+              </button>
+              <button type="button" data-action="3d" data-style="C · 暮色林地静奢风" class="action-cta px-6 py-3 rounded border border-[#EFECE4]/25 hover:border-[#D49B54] text-[#EFECE4] text-xs sm:text-sm transition">
+                Toggle 3D Daylight / Dusk ☾
+              </button>
+            </div>
+          </div>
+
+          <!-- Widescreen Cinema Frame -->
+          <div class="relative rounded-2xl overflow-hidden border border-[#EFECE4]/15 shadow-2xl">
+            <img
+              src="./assets/twilight-sanctuary.jpg"
+              alt="Australian bushland twilight sanctuary with charred timber pavilion and glowing sunken firepit"
+              class="w-full h-[360px] sm:h-[480px] object-cover"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#111613] via-transparent to-transparent"></div>
+            <div class="absolute bottom-5 left-6 right-6 flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <div class="font-mono-tech text-[10px] tracking-[0.2em] text-[#D49B54] uppercase">ESTATE 03 · RED HILL BUSHLAND</div>
+                <div class="font-playfair text-2xl sm:text-3xl text-[#EFECE4]">Charred Timber Pavilion &amp; Sunken Firepit</div>
+              </div>
+              <div class="flex items-center gap-4 font-mono-tech text-[11px] text-[#EFECE4]/80 bg-[#111613]/75 backdrop-blur-md px-4 py-2 rounded-lg border border-white/10">
+                <span>12V WARM 2700K LED</span>
+                <span class="text-[#D49B54]">·</span>
+                <span>DARK BASALT POOL</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quiet Luxury Bottom Cards -->
+      <section id="c-story" class="max-w-7xl mx-auto px-6 pb-16">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="rounded-xl border border-[#EFECE4]/12 bg-[#1A211D] p-6 space-y-2">
+            <div class="font-mono-tech text-[10px] text-[#D49B54] uppercase">EMOTIONAL HOOK</div>
+            <div class="font-playfair text-2xl">极致差异化的暗色电影感</div>
+            <p class="text-xs text-[#EFECE4]/70 leading-relaxed">95% 的澳洲园林官网都是白底绿图。深桉树暗色调 + 琥珀火光一秒脱颖而出，天然放大第 4 版 GLSL 暮色灯光与火塘着色器的惊艳度。</p>
+          </div>
+          <div class="rounded-xl border border-[#EFECE4]/12 bg-[#1A211D] p-6 space-y-2">
+            <div class="font-mono-tech text-[10px] text-[#D49B54] uppercase">AESOP-INSPIRED MATERIALITY</div>
+            <div class="font-playfair text-2xl">炭烧木 · 玄武岩 · 桉树林</div>
+            <p class="text-xs text-[#EFECE4]/70 leading-relaxed">契合澳洲莫宁顿半岛、拜伦湾、悉尼北岸森林宅的静奢生活调性，把“施工报价”转化为“私密夜间社交场域”。</p>
+          </div>
+          <div class="rounded-xl border border-[#D49B54]/40 bg-[#1C2822] p-6 flex flex-col justify-between gap-4">
+            <div>
+              <div class="font-mono-tech text-[10px] text-[#D49B54] uppercase">DECISION ACTION</div>
+              <div class="font-playfair text-2xl mt-1">用暮色情绪收割高净值业主</div>
+            </div>
+            <button type="button" data-pick="C · 暮色林地静奢风" class="pick-theme-btn w-full py-2.5 rounded bg-[#D49B54] hover:bg-[#C28A44] text-[#111613] text-xs font-semibold transition">
+              选定方案 C 进入 v2 →
+            </button>
+          </div>
+        </div>
+      </section>
+    </article>
+
+  </div>
+
+  <!-- INTERACTIVE FEEDBACK TOAST -->
+  <div id="actionToast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-xl bg-[#161816] text-[#F5F2EB] border border-[#D49B54]/50 shadow-2xl text-xs font-mono-tech max-w-[90vw] text-center"></div>
+
+  <!-- SIDE-BY-SIDE AESTHETIC COMPARISON MODAL -->
+  <div id="analysisModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#141715] text-[#F5F2EB] rounded-2xl max-w-4xl w-full max-h-[85vh] overflow-y-auto border border-white/15 shadow-2xl">
+      <div class="px-6 py-4 border-b border-white/10 flex items-center justify-between sticky top-0 bg-[#141715]">
+        <div>
+          <div class="font-mono-tech text-[10px] text-[#D49B54] uppercase">AUSTRALIAN MARKET AESTHETIC MATRIX</div>
+          <h2 class="font-cormorant text-2xl sm:text-3xl">3 套澳洲高定审美方向爆点对比</h2>
+        </div>
+        <button type="button" id="closeAnalysisBtn" class="px-3 py-1 rounded border border-white/20 text-xs font-mono-tech hover:bg-white hover:text-[#141715] transition">关闭</button>
+      </div>
+      <div class="p-6 overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="border-b border-white/15 font-mono-tech text-[11px] text-[#D49B54]">
+              <th class="py-2.5 pr-4">维度</th>
+              <th class="py-2.5 pr-4">A · 日光海岸杂志风</th>
+              <th class="py-2.5 pr-4">B · 粗野主义混凝土风</th>
+              <th class="py-2.5">C · 暮色林地静奢风</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-white/10 text-white/80">
+            <tr>
+              <td class="py-3 pr-4 font-medium text-white">澳洲真实对标</td>
+              <td class="py-3 pr-4">est living / Mint Design / Secret Gardens</td>
+              <td class="py-3 pr-4">Splinter Society / Acre / Grounded (Awwwards)</td>
+              <td class="py-3">Aesop / Arcadia / Mornington Peninsula</td>
+            </tr>
+            <tr>
+              <td class="py-3 pr-4 font-medium text-white">第一眼审美爆点</td>
+              <td class="py-3 pr-4">日光砂岩弧线泳池 + 杂志呼吸感留白</td>
+              <td class="py-3 pr-4">悬崖清水混凝土 + 耐候钢撞色 + 瑞士坐标网格</td>
+              <td class="py-3">蓝调暮色炭烧木 + 下沉火塘琥珀暖光</td>
+            </tr>
+            <tr>
+              <td class="py-3 pr-4 font-medium text-white">与 v4 3D/GLSL 契合度</td>
+              <td class="py-3 pr-4">极契合 GLSL 泳池水波焦散着色器</td>
+              <td class="py-3 pr-4">极契合五层爆炸拆解 + 植被微风着色器</td>
+              <td class="py-3">极契合 GLSL 暮色体积光晕与火塘光影</td>
+            </tr>
+            <tr>
+              <td class="py-3 pr-4 font-medium text-white">B2B 拓客 / C 端转化优势</td>
+              <td class="py-3 pr-4">受众面最广、家庭业主转化最稳</td>
+              <td class="py-3 pr-4">最震慑澳洲园林老板、工程专业壁垒最强</td>
+              <td class="py-3">视觉差异化最大、高净值庄园情绪价值拉满</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const THEME_META = {
+      editorial: {
+        ref: '对标灵感：est living × Mint Landscape Design × Secret Gardens (Sydney)',
+        hook: '核心爆点：全幅悉尼砂岩日光泳池 + 极简画册留白 + 零压迫感 AI 预览浮窗'
+      },
+      brutalist: {
+        ref: '对标灵感：Splinter Society × Acre Landscape × Grounded (Perth, Awwwards)',
+        hook: '核心爆点：悬崖清水混凝土 + 耐候钢锈橘撞色 + 瑞士工程标尺网格'
+      },
+      sanctuary: {
+        ref: '对标灵感：Aesop × Arcadia Landscape × Mornington Peninsula Bushland',
+        hook: '核心爆点：蓝调暮色炭烧木凉亭 + 下沉火塘琥珀光晕 + 全暗色静奢差异化'
+      }
+    };
+
+    let isMobile = false;
+    let toastTimer = null;
+
+    function showToast(msg) {
+      const el = document.getElementById('actionToast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
+    }
+
+    function switchTheme(themeKey) {
+      document.querySelectorAll('.theme-panel').forEach(p => p.classList.add('hidden'));
+      const activePanel = document.getElementById('theme-' + themeKey);
+      if (activePanel) activePanel.classList.remove('hidden');
+
+      document.querySelectorAll('.theme-btn').forEach(btn => {
+        const active = btn.dataset.theme === themeKey;
+        btn.classList.toggle('theme-tab-active', active);
+        btn.classList.toggle('text-white/75', !active);
+      });
+
+      const meta = THEME_META[themeKey];
+      if (meta) {
+        document.getElementById('stripRef').textContent = meta.ref;
+        document.getElementById('stripHook').textContent = meta.hook;
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('.theme-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTheme(btn.dataset.theme));
+    });
+
+    const previewShell = document.getElementById('previewShell');
+    const viewportBtn = document.getElementById('viewportBtn');
+    viewportBtn.addEventListener('click', () => {
+      isMobile = !isMobile;
+      previewShell.classList.toggle('mobile-shell', isMobile);
+      viewportBtn.textContent = isMobile ? '手机 390px' : '桌面视口';
+    });
+
+    const analysisModal = document.getElementById('analysisModal');
+    document.getElementById('toggleAnalysisBtn').addEventListener('click', () => analysisModal.classList.remove('hidden'));
+    document.getElementById('closeAnalysisBtn').addEventListener('click', () => analysisModal.classList.add('hidden'));
+    analysisModal.addEventListener('click', (e) => {
+      if (e.target === analysisModal) analysisModal.classList.add('hidden');
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') analysisModal.classList.add('hidden');
+    });
+
+    document.querySelectorAll('.action-cta').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const actionMap = {
+          book: '预约上门测量 CTA（将于 v3 接入 3 步表单）',
+          ai: 'AI 庭院预览 CTA（将于 v3 接入 30 秒生成流）',
+          '3d': '3D + GLSL 展厅 CTA（将于 v4 接入 Three.js 实时场景）'
+        };
+        showToast('[' + btn.dataset.style + '] 触发 ' + (actionMap[btn.dataset.action] || '交互动作'));
+      });
+    });
+
+    document.querySelectorAll('.pick-theme-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        showToast('已标记意向风格：' + btn.dataset.pick + ' — 可直接在聊天中回复确认进入第二版！');
+      });
+    });
+  </script>
+</body>
+</html>
