@@ -108,7 +108,7 @@
     @media (min-width: 1024px) { .hero-stage-img-wrap { height: clamp(410px, 56vh, 540px); } }
 
     .hero-img-stage {
-      transition: filter 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: filter 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
       will-change: filter, transform;
     }
     .hero-mode-dusk { filter: brightness(0.92) contrast(1.08) saturate(0.96); }
@@ -123,11 +123,31 @@
       .work-card:hover .work-card-img { transform: scale(1.035); }
     }
 
+    /* Before/After Comparison */
+    .ba-before-filter {
+      filter: grayscale(0.82) sepia(0.32) brightness(0.76) contrast(0.92) blur(0.4px);
+    }
+
+    /* Blueprint Scan Line for AI Preview */
+    @keyframes scanSweep {
+      0% { transform: translateY(-10%); opacity: 0.9; }
+      100% { transform: translateY(1100%); opacity: 0.1; }
+    }
+    .scan-line {
+      animation: scanSweep 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Exploded Layer Stack */
+    .layer-slice {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, background-color 0.25s ease;
+    }
+
     .safe-bottom-bar { padding-bottom: max(0.75rem, env(safe-area-inset-bottom)); }
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .hero-img-stage, .work-card-img { transition: none !important; }
+      .hero-img-stage, .work-card-img, .layer-slice { transition: none !important; }
+      .scan-line { animation: none !important; }
     }
   </style>
 </head>
@@ -140,14 +160,16 @@
         Eucalyptus &amp; Stone
       </a>
 
-      <nav class="hidden lg:flex items-center gap-8 text-[14px] text-[#EFECE4]/75">
-        <a href="#hero-sanctuary" data-i18n="navSanctuaries" class="hover:text-[#EFECE4] transition">Sanctuaries</a>
-        <a href="#trust-anchors" data-i18n="navCredentials" class="hover:text-[#EFECE4] transition">Practice</a>
+      <nav class="hidden lg:flex items-center gap-7 text-[14px] text-[#EFECE4]/75">
         <a href="#parallax-gallery" data-i18n="navWorks" class="hover:text-[#EFECE4] transition">Selected Works</a>
+        <a href="#engineering-layers" data-i18n="navCraft" class="hover:text-[#EFECE4] transition">Construction</a>
+        <a href="#before-after" data-i18n="navTransform" class="hover:text-[#EFECE4] transition">Before &amp; After</a>
+        <a href="#ai-preview" data-i18n="navAi" class="hover:text-[#EFECE4] transition">AI Preview</a>
+        <a href="#process-reviews" data-i18n="navProcess" class="hover:text-[#EFECE4] transition">Process</a>
       </nav>
 
       <div class="flex items-center gap-2.5 shrink-0">
-        <div class="inline-flex items-center rounded-md border border-[#EFECE4]/15 bg-[#141B17] p-0.5 text-[12px]" role="group" aria-label="Language Switcher" data-i18n-aria-label="ariaLangSwitcher">
+        <div class="inline-flex items-center rounded-md border border-[#EFECE4]/15 bg-[#141B17] p-0.5 text-[12px]" role="group" aria-label="Language switcher" data-i18n-aria-label="ariaLangSwitcher">
           <button type="button" data-lang="en" class="lang-btn px-2.5 py-1 rounded bg-[#D49B54] text-[#0E1310] font-medium transition">EN</button>
           <button type="button" data-lang="zh" class="lang-btn px-2.5 py-1 rounded text-[#EFECE4]/75 hover:text-[#EFECE4] transition">中文</button>
         </div>
@@ -155,9 +177,9 @@
         <button type="button" id="clientPortalBtn" data-i18n="btnLogin" class="hidden sm:inline-flex px-3.5 py-2 rounded-lg text-[13.5px] text-[#EFECE4]/80 hover:text-[#EFECE4] transition">
           Client Login
         </button>
-        <button type="button" id="headerBookBtn" data-i18n="btnBook" class="hidden sm:inline-flex px-4 py-2 rounded-lg bg-[#D49B54] hover:bg-[#E0AC67] text-[#0E1310] text-[13.5px] font-semibold transition">
+        <a href="#booking" id="headerBookBtn" data-i18n="btnBook" class="hidden sm:inline-flex px-4 py-2 rounded-lg bg-[#D49B54] hover:bg-[#E0AC67] text-[#0E1310] text-[13.5px] font-semibold transition">
           Book Site Measure
-        </button>
+        </a>
 
         <button type="button" id="mobileMenuBtn" aria-label="Toggle navigation menu" data-i18n-aria-label="ariaMenuToggle" class="lg:hidden w-10 h-10 flex items-center justify-center rounded-lg border border-[#EFECE4]/15 text-[#EFECE4] hover:border-[#D49B54] transition">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
@@ -169,12 +191,14 @@
 
     <!-- Mobile Dropdown Drawer -->
     <div id="mobileMenuDrawer" class="hidden border-t border-[#EFECE4]/10 bg-[#121815] px-4 py-4 space-y-1 text-[15px]">
-      <a href="#hero-sanctuary" data-i18n="navSanctuaries" class="mobile-nav-link block py-2.5 px-2 rounded-lg text-[#EFECE4]/90 hover:bg-white/5">Sanctuaries</a>
-      <a href="#trust-anchors" data-i18n="navCredentials" class="mobile-nav-link block py-2.5 px-2 rounded-lg text-[#EFECE4]/90 hover:bg-white/5">Practice</a>
       <a href="#parallax-gallery" data-i18n="navWorks" class="mobile-nav-link block py-2.5 px-2 rounded-lg text-[#EFECE4]/90 hover:bg-white/5">Selected Works</a>
+      <a href="#engineering-layers" data-i18n="navCraft" class="mobile-nav-link block py-2.5 px-2 rounded-lg text-[#EFECE4]/90 hover:bg-white/5">Construction</a>
+      <a href="#before-after" data-i18n="navTransform" class="mobile-nav-link block py-2.5 px-2 rounded-lg text-[#EFECE4]/90 hover:bg-white/5">Before &amp; After</a>
+      <a href="#ai-preview" data-i18n="navAi" class="mobile-nav-link block py-2.5 px-2 rounded-lg text-[#EFECE4]/90 hover:bg-white/5">AI Preview</a>
+      <a href="#process-reviews" data-i18n="navProcess" class="mobile-nav-link block py-2.5 px-2 rounded-lg text-[#EFECE4]/90 hover:bg-white/5">Process</a>
       <div class="pt-3 mt-2 border-t border-[#EFECE4]/10 grid grid-cols-2 gap-2.5">
         <button type="button" id="drawerLoginBtn" data-i18n="btnLogin" class="py-2.5 rounded-lg border border-[#EFECE4]/20 text-[#EFECE4]/90 text-[13px] font-medium text-center">Client Login</button>
-        <button type="button" id="drawerBookBtn" data-i18n="btnBook" class="py-2.5 rounded-lg bg-[#D49B54] text-[#0E1310] text-[13px] font-semibold text-center">Book Site Measure</button>
+        <a href="#booking" id="drawerBookBtn" data-i18n="btnBook" class="mobile-nav-link py-2.5 rounded-lg bg-[#D49B54] text-[#0E1310] text-[13px] font-semibold text-center">Book Site Measure</a>
       </div>
     </div>
   </header>
@@ -185,7 +209,6 @@
       <div class="max-w-7xl mx-auto px-4 sm:px-8 pt-6 pb-12 sm:pt-12 sm:pb-20 lg:pt-16 lg:pb-24">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start">
 
-          <!-- Left Column: Editorial Headline, Primary Action, Project Selector -->
           <div class="lg:col-span-5 order-2 lg:order-1 flex flex-col justify-between space-y-6 sm:space-y-8">
             <div class="space-y-4 sm:space-y-5">
               <h1 class="font-serif-au text-[44px] sm:text-[58px] lg:text-[64px] leading-[1.04] text-[#EFECE4]">
@@ -198,16 +221,15 @@
               </p>
 
               <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
-                <button type="button" id="heroAiCta" data-i18n="heroPrimaryCta" class="min-h-[48px] px-6 py-3 rounded-lg bg-[#D49B54] hover:bg-[#E0AC67] text-[#0E1310] text-[14.5px] font-semibold transition text-center">
+                <a href="#ai-preview" id="heroAiCta" data-i18n="heroPrimaryCta" class="min-h-[48px] px-6 py-3 rounded-lg bg-[#D49B54] hover:bg-[#E0AC67] text-[#0E1310] text-[14.5px] font-semibold transition flex items-center justify-center">
                   Preview Your Yard in 30s
-                </button>
-                <button type="button" id="heroMeasureCta" data-i18n="heroSecondaryCta" class="min-h-[48px] px-5 py-3 rounded-lg border border-[#EFECE4]/20 hover:border-[#EFECE4]/50 text-[#EFECE4] text-[14.5px] font-medium transition text-center">
+                </a>
+                <a href="#booking" id="heroMeasureCta" data-i18n="heroSecondaryCta" class="min-h-[48px] px-5 py-3 rounded-lg border border-[#EFECE4]/20 hover:border-[#EFECE4]/50 text-[#EFECE4] text-[14.5px] font-medium transition flex items-center justify-center">
                   Book Site Measure
-                </button>
+                </a>
               </div>
             </div>
 
-            <!-- Desktop Project Selector (clean list, no filler headers or numbers) -->
             <div class="hidden lg:block pt-6 border-t border-[#EFECE4]/10 space-y-1.5">
               <button type="button" data-case="0" class="hero-case-btn w-full text-left px-4 py-3.5 rounded-xl border border-[#D49B54]/50 bg-[#141B17] transition flex items-baseline justify-between gap-4">
                 <span data-case-title="0" class="text-[14.5px] font-medium text-[#EFECE4]">Charred Timber Pavilion &amp; Firepit</span>
@@ -224,20 +246,18 @@
             </div>
           </div>
 
-          <!-- Right Column: Unobstructed Architectural Stage -->
           <div class="lg:col-span-7 order-1 lg:order-2 space-y-3">
             <div class="rounded-2xl overflow-hidden border border-[#EFECE4]/12 bg-[#141B17]">
               <div id="heroStageOpenBtn" role="button" tabindex="0" aria-label="Expand image full screen" data-i18n-aria-label="ariaExpandStage" data-stage-view="fullscreen" class="group relative hero-stage-img-wrap overflow-hidden cursor-zoom-in">
                 <img
                   id="heroStageImg"
                   src="" data-asset="twilight"
-                  alt="Charred timber pavilion and glowing sunken firepit in Australian bushland at twilight"
+                  alt="Red Hill twilight charred timber pavilion and sunken basalt firepit"
                   data-i18n-alt="altCard1"
                   class="hero-img-stage hero-mode-dusk w-full h-full object-cover"
                 />
                 <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#141B17]/80 via-transparent to-transparent"></div>
 
-                <!-- 6-State Single-Button Lighting Filter Cycle -->
                 <button type="button" id="lightingToggleBtn" aria-label="Cycle lighting filter" data-i18n-aria-label="ariaCycleFilter" class="absolute top-3.5 right-3.5 z-20 inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#0E1310]/85 hover:bg-[#0E1310] border border-[#EFECE4]/20 hover:border-[#D49B54]/60 text-[12.5px] font-medium text-[#EFECE4] transition cursor-pointer">
                   <svg class="w-3.5 h-3.5 text-[#D49B54] shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
                     <circle cx="12" cy="12" r="4" />
@@ -247,7 +267,6 @@
                   <span id="lightingStepIndicator" class="font-data-au text-[11px] text-[#A9B2AA]">1/6</span>
                 </button>
 
-                <!-- Subtle Fullscreen Icon Affordance (hover/tap) -->
                 <span class="pointer-events-none absolute bottom-3.5 right-3.5 z-10 w-8 h-8 rounded-lg bg-[#0E1310]/70 border border-[#EFECE4]/15 flex items-center justify-center text-[#EFECE4]/85 group-hover:text-[#D49B54] group-hover:border-[#D49B54]/50 transition">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
@@ -255,7 +274,6 @@
                 </span>
               </div>
 
-              <!-- Clean Caption Bar Below Photo -->
               <div class="px-5 py-4 sm:px-6 sm:py-5 flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-t border-[#EFECE4]/10">
                 <div class="min-w-0">
                   <h2 id="stageTitle" class="font-serif-au text-[26px] sm:text-[32px] text-[#EFECE4] leading-[1.12]">
@@ -280,17 +298,10 @@
               </div>
             </div>
 
-            <!-- Mobile Project Pills -->
-            <div class="lg:hidden flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" role="tablist" aria-label="Projects" data-i18n-aria-label="ariaProjects">
-              <button type="button" data-case="0" class="hero-case-pill shrink-0 px-4 py-2 rounded-full border border-[#D49B54] bg-[#D49B54]/15 text-[13px] font-medium text-[#D49B54] transition">
-                Red Hill
-              </button>
-              <button type="button" data-case="1" class="hero-case-pill shrink-0 px-4 py-2 rounded-full border border-[#EFECE4]/15 bg-[#141B17] text-[13px] text-[#EFECE4]/80 transition">
-                Mosman
-              </button>
-              <button type="button" data-case="2" class="hero-case-pill shrink-0 px-4 py-2 rounded-full border border-[#EFECE4]/15 bg-[#141B17] text-[13px] text-[#EFECE4]/80 transition">
-                Bondi
-              </button>
+            <div class="lg:hidden flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" role="tablist" aria-label="Featured projects" data-i18n-aria-label="ariaProjects">
+              <button type="button" data-case="0" class="hero-case-pill shrink-0 px-4 py-2 rounded-full border border-[#D49B54] bg-[#D49B54]/15 text-[13px] font-medium text-[#D49B54] transition">Red Hill</button>
+              <button type="button" data-case="1" class="hero-case-pill shrink-0 px-4 py-2 rounded-full border border-[#EFECE4]/15 bg-[#141B17] text-[13px] text-[#EFECE4]/80 transition">Mosman</button>
+              <button type="button" data-case="2" class="hero-case-pill shrink-0 px-4 py-2 rounded-full border border-[#EFECE4]/15 bg-[#141B17] text-[13px] text-[#EFECE4]/80 transition">Bondi</button>
             </div>
           </div>
 
@@ -298,7 +309,7 @@
       </div>
     </section>
 
-    <!-- PRACTICE CREDENTIALS (Clean 2-line facts, no card boxes, no tiny kickers) -->
+    <!-- PRACTICE CREDENTIALS -->
     <section id="trust-anchors" class="border-b border-[#EFECE4]/10 bg-[#111714]">
       <div class="max-w-7xl mx-auto px-4 sm:px-8 py-8 sm:py-10 grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-6">
         <div class="space-y-1">
@@ -334,27 +345,17 @@
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-7 sm:gap-8">
-          <!-- Work 1 -->
           <article class="work-card group flex flex-col justify-between space-y-4">
             <div class="space-y-4">
               <div class="relative h-60 sm:h-64 rounded-2xl overflow-hidden bg-[#141B17] border border-[#EFECE4]/10">
-                <img
-                  src="" data-asset="twilight"
-                  alt="Red Hill twilight charred timber pavilion and sunken firepit"
-                  data-i18n-alt="altCard1"
-                  class="work-card-img w-full h-full object-cover"
-                />
+                <img src="" data-asset="twilight" alt="Red Hill twilight charred timber pavilion and sunken basalt firepit" data-i18n-alt="altCard1" class="work-card-img w-full h-full object-cover" />
               </div>
               <div class="space-y-2">
                 <div class="flex items-baseline justify-between gap-3">
-                  <h3 data-i18n="card1Title" class="font-serif-au text-[26px] leading-[1.15] text-[#EFECE4] group-hover:text-[#D49B54] transition">
-                    Bushland Firepit Sanctuary
-                  </h3>
+                  <h3 data-i18n="card1Title" class="font-serif-au text-[26px] leading-[1.15] text-[#EFECE4] group-hover:text-[#D49B54] transition">Bushland Firepit Sanctuary</h3>
                   <span data-i18n="card1Loc" class="text-[13px] text-[#A9B2AA] shrink-0">Red Hill</span>
                 </div>
-                <p data-i18n="card1Desc" class="text-[14px] text-[#A9B2AA] leading-relaxed">
-                  Charred Shou Sugi Ban pavilion, sunken basalt hearth, dark reflection pool, and 2700K canopy lighting.
-                </p>
+                <p data-i18n="card1Desc" class="text-[14px] text-[#A9B2AA] leading-relaxed">Charred Shou Sugi Ban pavilion, sunken basalt hearth, dark reflection pool, and 2700K canopy lighting.</p>
               </div>
             </div>
             <div class="pt-3 border-t border-[#EFECE4]/10 flex items-center justify-between">
@@ -366,27 +367,17 @@
             </div>
           </article>
 
-          <!-- Work 2 -->
           <article class="work-card group flex flex-col justify-between space-y-4">
             <div class="space-y-4">
               <div class="relative h-60 sm:h-64 rounded-2xl overflow-hidden bg-[#141B17] border border-[#EFECE4]/10">
-                <img
-                  src="" data-asset="brutalist"
-                  alt="Mosman monolithic concrete and Corten steel sloped coastal garden"
-                  data-i18n-alt="altCard2"
-                  class="work-card-img w-full h-full object-cover"
-                />
+                <img src="" data-asset="brutalist" alt="Mosman monolithic concrete and Corten steel sloped coastal garden" data-i18n-alt="altCard2" class="work-card-img w-full h-full object-cover" />
               </div>
               <div class="space-y-2">
                 <div class="flex items-baseline justify-between gap-3">
-                  <h3 data-i18n="card2Title" class="font-serif-au text-[26px] leading-[1.15] text-[#EFECE4] group-hover:text-[#D49B54] transition">
-                    Headland Corten Terrace
-                  </h3>
+                  <h3 data-i18n="card2Title" class="font-serif-au text-[26px] leading-[1.15] text-[#EFECE4] group-hover:text-[#D49B54] transition">Headland Corten Terrace</h3>
                   <span data-i18n="card2Loc" class="text-[13px] text-[#A9B2AA] shrink-0">Mosman</span>
                 </div>
-                <p data-i18n="card2Desc" class="text-[14px] text-[#A9B2AA] leading-relaxed">
-                  Steep harbourside slope tiered with 6mm weathered Corten retaining walls, raw concrete ledges, and grass trees.
-                </p>
+                <p data-i18n="card2Desc" class="text-[14px] text-[#A9B2AA] leading-relaxed">Steep harbourside slope tiered with 6mm weathered Corten retaining walls, raw concrete ledges, and grass trees.</p>
               </div>
             </div>
             <div class="pt-3 border-t border-[#EFECE4]/10 flex items-center justify-between">
@@ -398,27 +389,17 @@
             </div>
           </article>
 
-          <!-- Work 3 -->
           <article class="work-card group flex flex-col justify-between space-y-4">
             <div class="space-y-4">
               <div class="relative h-60 sm:h-64 rounded-2xl overflow-hidden bg-[#141B17] border border-[#EFECE4]/10">
-                <img
-                  src="" data-asset="coastal"
-                  alt="Bondi Beach curved sandstone infinity plunge pool courtyard"
-                  data-i18n-alt="altCard3"
-                  class="work-card-img w-full h-full object-cover"
-                />
+                <img src="" data-asset="coastal" alt="Bondi Beach curved Sydney sandstone infinity plunge pool courtyard" data-i18n-alt="altCard3" class="work-card-img w-full h-full object-cover" />
               </div>
               <div class="space-y-2">
                 <div class="flex items-baseline justify-between gap-3">
-                  <h3 data-i18n="card3Title" class="font-serif-au text-[26px] leading-[1.15] text-[#EFECE4] group-hover:text-[#D49B54] transition">
-                    Sandstone Infinity Plunge
-                  </h3>
+                  <h3 data-i18n="card3Title" class="font-serif-au text-[26px] leading-[1.15] text-[#EFECE4] group-hover:text-[#D49B54] transition">Sandstone Infinity Plunge</h3>
                   <span data-i18n="card3Loc" class="text-[13px] text-[#A9B2AA] shrink-0">Bondi</span>
                 </div>
-                <p data-i18n="card3Desc" class="text-[14px] text-[#A9B2AA] leading-relaxed">
-                  Barefoot-cool honed Sydney sandstone flowing from coastal living rooms into a curved wet-edge plunge pool.
-                </p>
+                <p data-i18n="card3Desc" class="text-[14px] text-[#A9B2AA] leading-relaxed">Barefoot-cool honed Sydney sandstone flowing from coastal living rooms into a curved wet-edge plunge pool.</p>
               </div>
             </div>
             <div class="pt-3 border-t border-[#EFECE4]/10 flex items-center justify-between">
@@ -432,6 +413,314 @@
         </div>
       </div>
     </section>
+
+    <!-- V3: 5-LAYER ENGINEERING CROSS-SECTION -->
+    <section id="engineering-layers" class="py-14 sm:py-24 border-b border-[#EFECE4]/10 bg-[#101613]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-8">
+        <div class="max-w-2xl space-y-3 mb-10 sm:mb-14">
+          <h2 data-i18n="craftHeading" class="font-serif-au text-[36px] sm:text-[50px] leading-[1.06] text-[#EFECE4]">
+            Engineered Beneath the Surface
+          </h2>
+          <p data-i18n="craftSub" class="text-[15px] text-[#A9B2AA] leading-relaxed">
+            Coastal storms and clay soils destroy surface-only landscaping. Inspect each of our five NSW structural build layers.
+          </p>
+        </div>
+
+        <!-- Mobile Pills -->
+        <div class="lg:hidden flex items-center gap-2 overflow-x-auto no-scrollbar pb-4" role="tablist" aria-label="Construction layers" data-i18n-aria-label="ariaLayers">
+          <button type="button" data-layer="4" class="layer-pill shrink-0 px-3.5 py-2 rounded-full border border-[#EFECE4]/15 bg-[#141B17] text-[13px] text-[#EFECE4]/80 transition" data-i18n="layer5Short">Canopy &amp; Flora</button>
+          <button type="button" data-layer="3" class="layer-pill shrink-0 px-3.5 py-2 rounded-full border border-[#EFECE4]/15 bg-[#141B17] text-[13px] text-[#EFECE4]/80 transition" data-i18n="layer4Short">Pavilion &amp; 12V</button>
+          <button type="button" data-layer="2" class="layer-pill shrink-0 px-3.5 py-2 rounded-full border border-[#EFECE4]/15 bg-[#141B17] text-[13px] text-[#EFECE4]/80 transition" data-i18n="layer3Short">Sandstone Paving</button>
+          <button type="button" data-layer="1" class="layer-pill shrink-0 px-3.5 py-2 rounded-full border border-[#D49B54] bg-[#D49B54]/15 text-[13px] font-medium text-[#D49B54] transition" data-i18n="layer2Short">NSW Drainage</button>
+          <button type="button" data-layer="0" class="layer-pill shrink-0 px-3.5 py-2 rounded-full border border-[#EFECE4]/15 bg-[#141B17] text-[13px] text-[#EFECE4]/80 transition" data-i18n="layer1Short">Sub-Base Earthworks</button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          <!-- Interactive Stack -->
+          <div class="lg:col-span-6 space-y-2.5">
+            <button type="button" data-layer="4" class="layer-slice w-full text-left px-5 py-4 rounded-xl border border-[#EFECE4]/12 bg-[#141B17] hover:border-[#D49B54]/50 flex items-center justify-between gap-4">
+              <div>
+                <div data-i18n="layer5Title" class="text-[15px] font-medium text-[#EFECE4]">Native Canopy, Grass Trees &amp; Smart Drip</div>
+                <div data-i18n="layer5Depth" class="font-data-au text-[12px] text-[#A9B2AA] mt-0.5">+150 mm – +4.5 m</div>
+              </div>
+              <span class="w-2.5 h-2.5 rounded-full bg-[#4F6D5A] shrink-0"></span>
+            </button>
+            <button type="button" data-layer="3" class="layer-slice w-full text-left px-5 py-4 rounded-xl border border-[#EFECE4]/12 bg-[#141B17] hover:border-[#D49B54]/50 flex items-center justify-between gap-4">
+              <div>
+                <div data-i18n="layer4Title" class="text-[15px] font-medium text-[#EFECE4]">Charred Timber Pavilion &amp; 2700K Lighting</div>
+                <div data-i18n="layer4Depth" class="font-data-au text-[12px] text-[#A9B2AA] mt-0.5">0 mm – +3.0 m</div>
+              </div>
+              <span class="w-2.5 h-2.5 rounded-full bg-[#D49B54] shrink-0"></span>
+            </button>
+            <button type="button" data-layer="2" class="layer-slice w-full text-left px-5 py-4 rounded-xl border border-[#EFECE4]/12 bg-[#141B17] hover:border-[#D49B54]/50 flex items-center justify-between gap-4">
+              <div>
+                <div data-i18n="layer3Title" class="text-[15px] font-medium text-[#EFECE4]">40mm Honed Sydney Sandstone &amp; Pool Coping</div>
+                <div data-i18n="layer3Depth" class="font-data-au text-[12px] text-[#A9B2AA] mt-0.5">-40 mm – 0 mm</div>
+              </div>
+              <span class="w-2.5 h-2.5 rounded-full bg-[#C7B596] shrink-0"></span>
+            </button>
+            <button type="button" data-layer="1" class="layer-slice w-full text-left px-5 py-4 rounded-xl border border-[#D49B54] bg-[#1A241F] flex items-center justify-between gap-4">
+              <div>
+                <div data-i18n="layer2Title" class="text-[15px] font-medium text-[#EFECE4]">Concealed NSW Stormwater &amp; Ag-Pipe Matrix</div>
+                <div data-i18n="layer2Depth" class="font-data-au text-[12px] text-[#D49B54] mt-0.5">-350 mm – -40 mm</div>
+              </div>
+              <span class="w-2.5 h-2.5 rounded-full bg-[#6B9AC4] shrink-0"></span>
+            </button>
+            <button type="button" data-layer="0" class="layer-slice w-full text-left px-5 py-4 rounded-xl border border-[#EFECE4]/12 bg-[#141B17] hover:border-[#D49B54]/50 flex items-center justify-between gap-4">
+              <div>
+                <div data-i18n="layer1Title" class="text-[15px] font-medium text-[#EFECE4]">Laser-Graded Earthworks &amp; Roadbase Compaction</div>
+                <div data-i18n="layer1Depth" class="font-data-au text-[12px] text-[#A9B2AA] mt-0.5">-600 mm – -350 mm</div>
+              </div>
+              <span class="w-2.5 h-2.5 rounded-full bg-[#6C6A61] shrink-0"></span>
+            </button>
+          </div>
+
+          <!-- Active Layer Spec Card -->
+          <div class="lg:col-span-6 rounded-2xl border border-[#EFECE4]/12 bg-[#141B17] p-6 sm:p-8 space-y-5">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <h3 id="layerSpecTitle" class="font-serif-au text-[28px] sm:text-[32px] leading-tight text-[#EFECE4]"></h3>
+                <div id="layerSpecStandard" class="font-data-au text-[12.5px] text-[#D49B54] mt-1"></div>
+              </div>
+              <span id="layerSpecDepth" class="font-data-au text-[12px] px-3 py-1 rounded-md bg-[#0E1310] border border-[#EFECE4]/10 text-[#A9B2AA] shrink-0"></span>
+            </div>
+            <p id="layerSpecDesc" class="text-[14.5px] text-[#A9B2AA] leading-relaxed"></p>
+            <dl class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-[#EFECE4]/10 text-[13.5px]">
+              <div>
+                <dt data-i18n="layerSpecMatLabel" class="text-[12px] text-[#A9B2AA]">Primary Specification</dt>
+                <dd id="layerSpecMaterial" class="text-[#EFECE4] font-medium mt-1"></dd>
+              </div>
+              <div>
+                <dt data-i18n="layerSpecWarrantyLabel" class="text-[12px] text-[#A9B2AA]">Inspection &amp; Coverage</dt>
+                <dd id="layerSpecWarranty" class="text-[#EFECE4] font-medium mt-1"></dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- V3: BEFORE / AFTER TRANSFORMATION SLIDER -->
+    <section id="before-after" class="py-14 sm:py-24 border-b border-[#EFECE4]/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 sm:mb-12">
+          <div class="space-y-2">
+            <h2 data-i18n="baHeading" class="font-serif-au text-[36px] sm:text-[50px] leading-[1.06] text-[#EFECE4]">From Bare Slope to Sanctuary</h2>
+            <p data-i18n="baSub" class="text-[15px] text-[#A9B2AA]">Drag across the frame to compare original site conditions against completed handover.</p>
+          </div>
+          <div class="inline-flex items-center rounded-lg border border-[#EFECE4]/15 bg-[#141B17] p-1 gap-1 self-start">
+            <button type="button" data-ba="0" class="ba-switch-btn px-3.5 py-1.5 rounded-md bg-[#D49B54] text-[#0E1310] text-[13px] font-medium transition" data-i18n="baTab1">Bondi Coastal</button>
+            <button type="button" data-ba="1" class="ba-switch-btn px-3.5 py-1.5 rounded-md text-[#EFECE4]/75 hover:text-[#EFECE4] text-[13px] transition" data-i18n="baTab2">Red Hill Bushland</button>
+          </div>
+        </div>
+
+        <div id="baContainer" class="relative h-[280px] sm:h-[420px] lg:h-[480px] rounded-2xl overflow-hidden border border-[#EFECE4]/15 bg-[#141B17] select-none touch-none">
+          <!-- After (Bottom full layer) -->
+          <img id="baAfterImg" src="" data-asset="coastal" alt="Completed Bondi Beach curved sandstone infinity plunge pool courtyard" data-i18n-alt="altBaAfter1" class="absolute inset-0 w-full h-full object-cover" />
+          <span data-i18n="baAfterLabel" class="absolute top-4 right-4 z-10 px-3 py-1 rounded-md bg-[#0E1310]/80 text-[12px] font-medium text-[#D49B54]">Completed Handover</span>
+
+          <!-- Before (Clipped top layer) -->
+          <div id="baBeforeWrap" class="absolute inset-0 overflow-hidden" style="clip-path: inset(0 50% 0 0);">
+            <img id="baBeforeImg" src="" data-asset="coastal" alt="Pre-construction raw site condition at Bondi Beach" data-i18n-alt="altBaBefore1" class="w-full h-full object-cover ba-before-filter" />
+            <span data-i18n="baBeforeLabel" class="absolute top-4 left-4 z-10 px-3 py-1 rounded-md bg-[#0E1310]/80 text-[12px] font-medium text-[#EFECE4]">Existing Site</span>
+          </div>
+
+          <!-- Divider Line & Handle -->
+          <div id="baHandle" class="absolute top-0 bottom-0 w-0.5 bg-[#D49B54] z-20 pointer-events-none" style="left: 50%;">
+            <div class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-[#0E1310] border-2 border-[#D49B54] flex items-center justify-center shadow-lg">
+              <svg class="w-4 h-4 text-[#D49B54]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 7l-5 5 5 5M16 7l5 5-5 5" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- Accessible Range Control -->
+          <input id="baRange" type="range" min="4" max="96" value="50" aria-label="Before and after comparison slider" data-i18n-aria-label="ariaBaSlider" class="absolute inset-0 w-full h-full opacity-0 cursor-ew-resize z-30" />
+        </div>
+      </div>
+    </section>
+
+    <!-- V3: 30S AI YARD PREVIEW (STATIC INTERACTIVE FLOW) -->
+    <section id="ai-preview" class="py-14 sm:py-24 border-b border-[#EFECE4]/10 bg-[#101613]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          <div class="lg:col-span-5 space-y-6">
+            <div class="space-y-3">
+              <h2 data-i18n="aiHeading" class="font-serif-au text-[36px] sm:text-[48px] leading-[1.06] text-[#EFECE4]">Preview Your Yard in 30 Seconds</h2>
+              <p data-i18n="aiSub" class="text-[14.5px] text-[#A9B2AA] leading-relaxed">Select a typical Australian lot and preferred material palette to generate an instant concept preview before booking a site measure.</p>
+            </div>
+
+            <div class="space-y-2.5">
+              <div data-i18n="aiStep1Label" class="text-[13px] font-medium text-[#EFECE4]">1. Choose Lot Profile</div>
+              <div class="grid grid-cols-3 gap-2">
+                <button type="button" data-lot="0" class="ai-lot-btn px-3 py-2.5 rounded-lg border border-[#D49B54] bg-[#D49B54]/15 text-[12.5px] font-medium text-[#D49B54] transition" data-i18n="aiLot1">Bushland</button>
+                <button type="button" data-lot="1" class="ai-lot-btn px-3 py-2.5 rounded-lg border border-[#EFECE4]/15 bg-[#141B17] text-[12.5px] text-[#EFECE4]/80 transition" data-i18n="aiLot2">Sloped</button>
+                <button type="button" data-lot="2" class="ai-lot-btn px-3 py-2.5 rounded-lg border border-[#EFECE4]/15 bg-[#141B17] text-[12.5px] text-[#EFECE4]/80 transition" data-i18n="aiLot3">Coastal</button>
+              </div>
+            </div>
+
+            <div class="space-y-2.5">
+              <div data-i18n="aiStep2Label" class="text-[13px] font-medium text-[#EFECE4]">2. Choose Material Direction</div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <button type="button" data-style="0" class="ai-style-btn px-3 py-2.5 rounded-lg border border-[#D49B54] bg-[#D49B54]/15 text-[12.5px] font-medium text-[#D49B54] transition" data-i18n="aiStyle1">Twilight Timber</button>
+                <button type="button" data-style="1" class="ai-style-btn px-3 py-2.5 rounded-lg border border-[#EFECE4]/15 bg-[#141B17] text-[12.5px] text-[#EFECE4]/80 transition" data-i18n="aiStyle2">Corten &amp; Stone</button>
+                <button type="button" data-style="2" class="ai-style-btn px-3 py-2.5 rounded-lg border border-[#EFECE4]/15 bg-[#141B17] text-[12.5px] text-[#EFECE4]/80 transition" data-i18n="aiStyle3">Honed Sandstone</button>
+              </div>
+            </div>
+
+            <button type="button" id="aiGenerateBtn" data-i18n="aiGenBtn" class="min-h-[48px] w-full rounded-lg bg-[#D49B54] hover:bg-[#E0AC67] text-[#0E1310] text-[14.5px] font-semibold transition">
+              Generate Concept Preview
+            </button>
+          </div>
+
+          <div class="lg:col-span-7 space-y-4">
+            <div class="relative h-[260px] sm:h-[360px] rounded-2xl overflow-hidden border border-[#EFECE4]/15 bg-[#141B17]">
+              <img id="aiPreviewImg" src="" data-asset="twilight" alt="Generated Australian landscape concept preview" data-i18n-alt="altAiPreview" class="hero-img-stage w-full h-full object-cover" />
+              <div id="aiScanOverlay" class="hidden absolute inset-0 bg-[#0E1310]/40 overflow-hidden pointer-events-none">
+                <div class="scan-line w-full h-1 bg-[#D49B54] shadow-[0_0_24px_rgba(212,155,84,0.85)]"></div>
+              </div>
+              <div class="absolute bottom-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2">
+                <span id="aiStatusTag" class="px-3 py-1 rounded-md bg-[#0E1310]/85 text-[12px] text-[#EFECE4] font-data-au">720p Preview</span>
+                <span id="aiWatermark" data-i18n="aiWatermarkText" class="px-3 py-1 rounded-md bg-[#0E1310]/85 text-[12px] text-[#A9B2AA]">Watermarked Concept</span>
+              </div>
+            </div>
+
+            <!-- Dual Track Conversion Hook -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <form id="aiUnlockForm" class="flex gap-2">
+                <input id="aiUnlockEmail" type="email" required placeholder="you@domain.com.au" data-i18n-placeholder="aiEmailPh" aria-label="Email for free preview" data-i18n-aria-label="ariaAiEmail" class="flex-1 min-w-0 px-3.5 py-2.5 rounded-lg bg-[#141B17] border border-[#EFECE4]/20 text-[13.5px] text-[#EFECE4] placeholder:text-[#A9B2AA]/60 focus:border-[#D49B54] outline-none" />
+                <button type="submit" data-i18n="aiFreeBtn" class="px-4 py-2.5 rounded-lg border border-[#EFECE4]/25 hover:border-[#D49B54] text-[13px] font-medium text-[#EFECE4] shrink-0 transition">Send Free</button>
+              </form>
+              <button type="button" id="aiPaidUnlockBtn" data-i18n="aiPaidBtn" class="px-4 py-2.5 rounded-lg border border-[#D49B54]/60 bg-[#D49B54]/12 hover:bg-[#D49B54]/20 text-[13px] font-semibold text-[#D49B54] transition">
+                Unlock 4K + Bill of Materials ($19 AUD)
+              </button>
+            </div>
+            <div id="aiUnlockConfirm" class="hidden text-[13px] text-[#D49B54]"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- V3: PROCESS & HOMEOWNER REVIEWS -->
+    <section id="process-reviews" class="py-14 sm:py-24 border-b border-[#EFECE4]/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-8 space-y-16">
+        <div>
+          <h2 data-i18n="processHeading" class="font-serif-au text-[36px] sm:text-[50px] leading-[1.06] text-[#EFECE4] mb-10">Four Transparent Stages</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+            <div class="space-y-2 border-t border-[#EFECE4]/15 pt-5">
+              <div class="font-data-au text-[12px] text-[#D49B54]">01</div>
+              <h3 data-i18n="proc1Title" class="font-serif-au text-[24px] text-[#EFECE4]">Site Measure &amp; Brief</h3>
+              <p data-i18n="proc1Desc" class="text-[14px] text-[#A9B2AA] leading-relaxed">Laser topography, drainage assessment, sun-path mapping, and transparent budget banding.</p>
+            </div>
+            <div class="space-y-2 border-t border-[#EFECE4]/15 pt-5">
+              <div class="font-data-au text-[12px] text-[#D49B54]">02</div>
+              <h3 data-i18n="proc2Title" class="font-serif-au text-[24px] text-[#EFECE4]">3D &amp; DA / CDC Approval</h3>
+              <p data-i18n="proc2Desc" class="text-[14px] text-[#A9B2AA] leading-relaxed">Material board sign-off, council-ready engineering drawings, and structural certification.</p>
+            </div>
+            <div class="space-y-2 border-t border-[#EFECE4]/15 pt-5">
+              <div class="font-data-au text-[12px] text-[#D49B54]">03</div>
+              <h3 data-i18n="proc3Title" class="font-serif-au text-[24px] text-[#EFECE4]">Layered Construction</h3>
+              <p data-i18n="proc3Desc" class="text-[14px] text-[#A9B2AA] leading-relaxed">In-house structural landscapers managing excavation, Ag-pipe drainage, stonework, and lighting.</p>
+            </div>
+            <div class="space-y-2 border-t border-[#EFECE4]/15 pt-5">
+              <div class="font-data-au text-[12px] text-[#D49B54]">04</div>
+              <h3 data-i18n="proc4Title" class="font-serif-au text-[24px] text-[#EFECE4]">Handover &amp; 10-Year Care</h3>
+              <p data-i18n="proc4Desc" class="text-[14px] text-[#A9B2AA] leading-relaxed">Seasonal irrigation calibration, native flora establishment checks, and NSW structural warranty.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 pt-6 border-t border-[#EFECE4]/10">
+          <blockquote class="space-y-3">
+            <p data-i18n="rev1Text" class="text-[14.5px] text-[#EFECE4]/90 leading-relaxed">“Our Mosman slope used to flood every winter. Their Corten terracing and concealed drainage stayed spotless through three days of east coast lows.”</p>
+            <footer data-i18n="rev1Author" class="text-[13px] text-[#A9B2AA]">Claire &amp; David H. · Mosman, NSW</footer>
+          </blockquote>
+          <blockquote class="space-y-3">
+            <p data-i18n="rev2Text" class="text-[14.5px] text-[#EFECE4]/90 leading-relaxed">“Seeing the twilight concept before committing made everything effortless. The honed Sydney sandstone stays cool barefoot even in January.”</p>
+            <footer data-i18n="rev2Author" class="text-[13px] text-[#A9B2AA]">Lachlan M. · Bondi Beach, NSW</footer>
+          </blockquote>
+          <blockquote class="space-y-3">
+            <p data-i18n="rev3Text" class="text-[14.5px] text-[#EFECE4]/90 leading-relaxed">“Zero surprises on schedule or budget. The charred timber pavilion and sunken firepit are where our family spends every Friday night.”</p>
+            <footer data-i18n="rev3Author" class="text-[13px] text-[#A9B2AA]">Hannah R. · Red Hill, VIC</footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- V3: STATIC 3-STEP LOW-FRICTION BOOKING FORM -->
+    <section id="booking" class="py-14 sm:py-24 border-b border-[#EFECE4]/10 bg-[#101613]">
+      <div class="max-w-3xl mx-auto px-4 sm:px-8">
+        <div class="space-y-3 mb-8">
+          <h2 data-i18n="bookHeading" class="font-serif-au text-[36px] sm:text-[50px] leading-[1.06] text-[#EFECE4]">Book an On-Site Measure</h2>
+          <p data-i18n="bookSub" class="text-[15px] text-[#A9B2AA]">Takes under 45 seconds. Two residential build slots remain for Q1 2027.</p>
+        </div>
+
+        <div id="bookingCard" class="rounded-2xl border border-[#EFECE4]/15 bg-[#141B17] p-6 sm:p-8 space-y-6">
+          <!-- Step Indicator -->
+          <div class="flex items-center gap-3 font-data-au text-[12px]">
+            <span id="bkInd1" class="px-2.5 py-1 rounded bg-[#D49B54] text-[#0E1310] font-medium" data-i18n="bkStep1">1. Scope</span>
+            <span class="h-px flex-1 bg-[#EFECE4]/12"></span>
+            <span id="bkInd2" class="px-2.5 py-1 rounded bg-[#0E1310] text-[#A9B2AA]" data-i18n="bkStep2">2. Budget</span>
+            <span class="h-px flex-1 bg-[#EFECE4]/12"></span>
+            <span id="bkInd3" class="px-2.5 py-1 rounded bg-[#0E1310] text-[#A9B2AA]" data-i18n="bkStep3">3. Details</span>
+          </div>
+
+          <!-- Step 1 -->
+          <div id="bkPanel1" class="space-y-4">
+            <div data-i18n="bkQ1" class="text-[15px] font-medium text-[#EFECE4]">What are you planning to transform?</div>
+            <div class="grid grid-cols-1 gap-2.5">
+              <button type="button" data-scope="Full Garden & Pool" class="bk-scope-btn text-left px-4 py-3.5 rounded-xl border border-[#D49B54] bg-[#D49B54]/12 text-[14px] text-[#EFECE4] transition" data-i18n="bkScope1">Full Garden, Terrace &amp; Pool</button>
+              <button type="button" data-scope="Pavilion & Firepit" class="bk-scope-btn text-left px-4 py-3.5 rounded-xl border border-[#EFECE4]/15 bg-[#0E1310] text-[14px] text-[#EFECE4]/85 hover:border-[#EFECE4]/35 transition" data-i18n="bkScope2">Alfresco Pavilion &amp; Sunken Firepit</button>
+              <button type="button" data-scope="Slope & Retaining" class="bk-scope-btn text-left px-4 py-3.5 rounded-xl border border-[#EFECE4]/15 bg-[#0E1310] text-[14px] text-[#EFECE4]/85 hover:border-[#EFECE4]/35 transition" data-i18n="bkScope3">Sloped Retaining, Drainage &amp; Natives</button>
+            </div>
+            <button type="button" id="bkNext1" data-i18n="bkNext" class="min-h-[46px] px-6 rounded-lg bg-[#D49B54] hover:bg-[#E0AC67] text-[#0E1310] text-[14px] font-semibold transition">Continue</button>
+          </div>
+
+          <!-- Step 2 -->
+          <div id="bkPanel2" class="hidden space-y-4">
+            <div data-i18n="bkQ2" class="text-[15px] font-medium text-[#EFECE4]">Estimated project investment (AUD)?</div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <button type="button" data-budget="$80k–$140k" class="bk-budget-btn px-4 py-3.5 rounded-xl border border-[#EFECE4]/15 bg-[#0E1310] font-data-au text-[13.5px] text-[#EFECE4]/85 hover:border-[#EFECE4]/35 transition">$80k–$140k</button>
+              <button type="button" data-budget="$140k–$220k" class="bk-budget-btn px-4 py-3.5 rounded-xl border border-[#D49B54] bg-[#D49B54]/12 font-data-au text-[13.5px] text-[#EFECE4] transition">$140k–$220k</button>
+              <button type="button" data-budget="$220k+" class="bk-budget-btn px-4 py-3.5 rounded-xl border border-[#EFECE4]/15 bg-[#0E1310] font-data-au text-[13.5px] text-[#EFECE4]/85 hover:border-[#EFECE4]/35 transition">$220k+</button>
+            </div>
+            <div class="flex items-center gap-3">
+              <button type="button" id="bkBack2" data-i18n="bkBack" class="min-h-[46px] px-5 rounded-lg border border-[#EFECE4]/20 text-[14px] text-[#EFECE4]">Back</button>
+              <button type="button" id="bkNext2" data-i18n="bkNext" class="min-h-[46px] px-6 rounded-lg bg-[#D49B54] hover:bg-[#E0AC67] text-[#0E1310] text-[14px] font-semibold transition">Continue</button>
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <form id="bkForm3" class="hidden space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <label class="block space-y-1.5">
+                <span data-i18n="bkNameLabel" class="text-[12.5px] text-[#A9B2AA]">Your Name</span>
+                <input id="bkName" type="text" required placeholder="James Wilson" data-i18n-placeholder="bkNamePh" class="w-full px-3.5 py-2.5 rounded-lg bg-[#0E1310] border border-[#EFECE4]/20 text-[14px] text-[#EFECE4] placeholder:text-[#A9B2AA]/50 focus:border-[#D49B54] outline-none" />
+              </label>
+              <label class="block space-y-1.5">
+                <span data-i18n="bkSuburbLabel" class="text-[12.5px] text-[#A9B2AA]">Suburb / Postcode</span>
+                <input id="bkSuburb" type="text" required placeholder="Mosman 2088" data-i18n-placeholder="bkSuburbPh" class="w-full px-3.5 py-2.5 rounded-lg bg-[#0E1310] border border-[#EFECE4]/20 text-[14px] text-[#EFECE4] placeholder:text-[#A9B2AA]/50 focus:border-[#D49B54] outline-none" />
+              </label>
+            </div>
+            <label class="block space-y-1.5">
+              <span data-i18n="bkEmailLabel" class="text-[12.5px] text-[#A9B2AA]">Email Address</span>
+              <input id="bkEmail" type="email" required placeholder="james@example.com.au" data-i18n-placeholder="bkEmailPh" class="w-full px-3.5 py-2.5 rounded-lg bg-[#0E1310] border border-[#EFECE4]/20 text-[14px] text-[#EFECE4] placeholder:text-[#A9B2AA]/50 focus:border-[#D49B54] outline-none" />
+            </label>
+            <div class="flex items-center gap-3 pt-1">
+              <button type="button" id="bkBack3" data-i18n="bkBack" class="min-h-[46px] px-5 rounded-lg border border-[#EFECE4]/20 text-[14px] text-[#EFECE4]">Back</button>
+              <button type="submit" data-i18n="bkSubmit" class="min-h-[46px] flex-1 sm:flex-none px-6 rounded-lg bg-[#D49B54] hover:bg-[#E0AC67] text-[#0E1310] text-[14px] font-semibold transition">Request Site Measure</button>
+            </div>
+          </form>
+
+          <!-- Confirmation -->
+          <div id="bkSuccess" class="hidden space-y-3 py-2">
+            <h3 id="bkSuccessTitle" class="font-serif-au text-[26px] text-[#EFECE4]"></h3>
+            <p id="bkSuccessMsg" class="text-[14.5px] text-[#A9B2AA] leading-relaxed"></p>
+            <button type="button" id="bkResetBtn" data-i18n="bkReset" class="text-[13.5px] font-medium text-[#D49B54] hover:text-[#EFECE4] transition">Submit another inquiry</button>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- FOOTER -->
@@ -439,24 +728,53 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
       <div>
         <div data-i18n="brandName" class="font-serif-au text-[22px] text-[#EFECE4]">Eucalyptus &amp; Stone</div>
-        <div data-i18n="footerSuburbs" class="text-[13px] text-[#A9B2AA] mt-1">
-          Mosman · Bondi · Paddington · Byron Bay · Red Hill
-        </div>
+        <div data-i18n="footerSuburbs" class="text-[13px] text-[#A9B2AA] mt-1">Mosman · Bondi · Paddington · Byron Bay · Red Hill</div>
       </div>
-      <div data-i18n="footerLegal" class="text-[13px] text-[#A9B2AA]/80">
-        NSW Structural Licence #394812C · © 2026 Eucalyptus &amp; Stone Pty Ltd
-      </div>
+      <div data-i18n="footerLegal" class="text-[13px] text-[#A9B2AA]/80">NSW Structural Licence #394812C · © 2026 Eucalyptus &amp; Stone Pty Ltd</div>
     </div>
   </footer>
 
+  <!-- FLOATING AI CONCIERGE TRIGGER -->
+  <button type="button" id="conciergeOpenBtn" aria-label="Open studio concierge" data-i18n-aria-label="ariaOpenConcierge" class="fixed bottom-20 sm:bottom-6 right-4 sm:right-6 z-40 inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#141B17] hover:bg-[#1A241F] border border-[#D49B54]/60 text-[13px] font-medium text-[#EFECE4] shadow-2xl transition">
+    <svg class="w-4 h-4 text-[#D49B54]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" />
+    </svg>
+    <span data-i18n="conciergeBtn">Ask Studio</span>
+  </button>
+
+  <!-- 24/7 AI STUDIO CONCIERGE DRAWER -->
+  <div id="conciergeDrawer" class="hidden fixed inset-y-0 right-0 z-50 w-full sm:w-[390px] bg-[#141B17] border-l border-[#EFECE4]/15 shadow-2xl flex flex-col" role="dialog" aria-modal="true" aria-label="Studio Concierge" data-i18n-aria-label="ariaConciergeDialog">
+    <div class="px-5 py-4 border-b border-[#EFECE4]/10 flex items-center justify-between">
+      <div>
+        <div data-i18n="conciergeTitle" class="font-serif-au text-[22px] text-[#EFECE4] leading-tight">Studio Concierge</div>
+        <div data-i18n="conciergeSub" class="text-[12px] text-[#A9B2AA]">Instant answers on DA/CDC, budgets &amp; build schedules</div>
+      </div>
+      <button type="button" id="conciergeCloseBtn" aria-label="Close concierge" data-i18n-aria-label="ariaCloseConcierge" class="w-9 h-9 rounded-lg border border-[#EFECE4]/20 flex items-center justify-center text-[#EFECE4] hover:bg-[#EFECE4] hover:text-[#0E1310] transition">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <div id="conciergeMessages" class="flex-1 overflow-y-auto p-5 space-y-3 text-[13.5px]"></div>
+
+    <div class="px-5 pb-3 flex flex-wrap gap-1.5">
+      <button type="button" data-q="timeline" class="concierge-chip px-3 py-1.5 rounded-full border border-[#EFECE4]/15 bg-[#0E1310] text-[12px] text-[#EFECE4]/85 hover:border-[#D49B54] transition" data-i18n="chipTimeline">Build timeline?</button>
+      <button type="button" data-q="approval" class="concierge-chip px-3 py-1.5 rounded-full border border-[#EFECE4]/15 bg-[#0E1310] text-[12px] text-[#EFECE4]/85 hover:border-[#D49B54] transition" data-i18n="chipApproval">DA / CDC approvals?</button>
+      <button type="button" data-q="budget" class="concierge-chip px-3 py-1.5 rounded-full border border-[#EFECE4]/15 bg-[#0E1310] text-[12px] text-[#EFECE4]/85 hover:border-[#D49B54] transition" data-i18n="chipBudget">Typical budget?</button>
+      <button type="button" data-q="warranty" class="concierge-chip px-3 py-1.5 rounded-full border border-[#EFECE4]/15 bg-[#0E1310] text-[12px] text-[#EFECE4]/85 hover:border-[#D49B54] transition" data-i18n="chipWarranty">10-year warranty?</button>
+    </div>
+
+    <form id="conciergeForm" class="p-4 border-t border-[#EFECE4]/10 flex gap-2">
+      <input id="conciergeInput" type="text" placeholder="Ask about your site..." data-i18n-placeholder="conciergePh" aria-label="Ask a question" data-i18n-aria-label="ariaConciergeInput" class="flex-1 min-w-0 px-3.5 py-2.5 rounded-lg bg-[#0E1310] border border-[#EFECE4]/20 text-[13.5px] text-[#EFECE4] placeholder:text-[#A9B2AA]/55 focus:border-[#D49B54] outline-none" />
+      <button type="submit" data-i18n="conciergeSend" class="px-4 py-2.5 rounded-lg bg-[#D49B54] text-[#0E1310] text-[13px] font-semibold shrink-0">Send</button>
+    </form>
+  </div>
+
   <!-- MOBILE STICKY ACTION BAR -->
   <div class="sm:hidden fixed bottom-0 inset-x-0 z-40 header-surface border-t border-[#EFECE4]/15 px-3.5 pt-2.5 safe-bottom-bar flex items-center gap-2.5">
-    <button type="button" id="mobileBarAiBtn" data-i18n="mobileBarAi" class="flex-1 min-h-[44px] rounded-lg border border-[#D49B54]/50 bg-[#141B17] text-[#D49B54] text-[13.5px] font-medium">
-      30s Preview
-    </button>
-    <button type="button" id="mobileBarBookBtn" data-i18n="mobileBarBook" class="flex-1 min-h-[44px] rounded-lg bg-[#D49B54] text-[#0E1310] text-[13.5px] font-semibold">
-      Book Measure
-    </button>
+    <a href="#ai-preview" id="mobileBarAiBtn" data-i18n="mobileBarAi" class="flex-1 min-h-[44px] rounded-lg border border-[#D49B54]/50 bg-[#141B17] text-[#D49B54] text-[13.5px] font-medium flex items-center justify-center">30s Preview</a>
+    <a href="#booking" id="mobileBarBookBtn" data-i18n="mobileBarBook" class="flex-1 min-h-[44px] rounded-lg bg-[#D49B54] text-[#0E1310] text-[13.5px] font-semibold flex items-center justify-center">Book Measure</a>
   </div>
 
   <!-- MATERIAL SPECIFICATIONS MODAL -->
@@ -467,7 +785,7 @@
           <h3 id="dossierTitle" class="font-serif-au text-[26px] leading-tight"></h3>
           <div id="dossierSuburb" class="text-[13px] text-[#A9B2AA] mt-0.5"></div>
         </div>
-        <button type="button" id="closeDossierBtn" aria-label="Close specifications" data-i18n-aria-label="ariaCloseSpecs" class="w-9 h-9 shrink-0 rounded-lg border border-[#EFECE4]/20 flex items-center justify-center text-[#EFECE4] hover:bg-[#EFECE4] hover:text-[#0E1310] transition">
+        <button type="button" id="closeDossierBtn" aria-label="Close material specifications" data-i18n-aria-label="ariaCloseSpecs" class="w-9 h-9 shrink-0 rounded-lg border border-[#EFECE4]/20 flex items-center justify-center text-[#EFECE4] hover:bg-[#EFECE4] hover:text-[#0E1310] transition">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
@@ -497,15 +815,13 @@
     </div>
   </div>
 
-  <!-- FULLSCREEN STAGE LIGHTBOX (Edge-to-edge mount point for future 3D scene) -->
+  <!-- FULLSCREEN STAGE LIGHTBOX (Edge-to-edge mount point for future Three.js 3D scene) -->
   <div id="stageFullscreenModal" class="hidden fixed inset-0 z-50 bg-[#000] overflow-hidden" role="dialog" aria-modal="true" aria-label="Full screen project view" data-i18n-aria-label="ariaFullscreenDialog">
     <div id="fsViewport" class="absolute inset-0 w-full h-full">
       <img id="fsStageImg" src="" alt="" data-i18n-alt="altCard1" class="hero-img-stage hero-mode-dusk w-full h-full object-cover select-none" />
       <div class="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-black/55 to-transparent"></div>
       <div class="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black/65 to-transparent"></div>
     </div>
-
-    <!-- Floating top-right controls -->
     <div class="absolute top-4 right-4 sm:top-6 sm:right-6 z-20 flex items-center gap-2.5">
       <button type="button" id="fsLightingBtn" aria-label="Cycle lighting filter" data-i18n-aria-label="ariaCycleFilter" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#0E1310]/75 hover:bg-[#0E1310]/95 border border-[#EFECE4]/25 hover:border-[#D49B54]/70 text-[12.5px] font-medium text-[#EFECE4] transition" style="-webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);">
         <span id="fsLightingLabel">Twilight 2700K</span>
@@ -517,8 +833,6 @@
         </svg>
       </button>
     </div>
-
-    <!-- Floating bottom metadata overlay -->
     <div class="pointer-events-none absolute inset-x-0 bottom-0 z-20 p-5 sm:p-8 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
       <div class="min-w-0">
         <div id="fsTitle" class="font-serif-au text-[26px] sm:text-[34px] text-[#EFECE4] leading-tight"></div>
@@ -554,6 +868,13 @@
         ariaCycleFilter: 'Cycle lighting filter',
         ariaFullscreenDialog: 'Full screen project view',
         ariaCloseFullscreen: 'Close full screen view',
+        ariaLayers: 'Construction layers',
+        ariaBaSlider: 'Before and after comparison slider',
+        ariaAiEmail: 'Email for free preview',
+        ariaOpenConcierge: 'Open studio concierge',
+        ariaConciergeDialog: 'Studio concierge',
+        ariaCloseConcierge: 'Close concierge',
+        ariaConciergeInput: 'Ask a question',
         fsEscHint: 'Press Esc to close',
         filterDusk: 'Twilight 2700K',
         filterDay: 'Sydney Daylight',
@@ -564,9 +885,14 @@
         altCard1: 'Red Hill twilight charred timber pavilion and sunken basalt firepit',
         altCard2: 'Mosman monolithic concrete and Corten steel sloped coastal garden',
         altCard3: 'Bondi Beach curved Sydney sandstone infinity plunge pool courtyard',
-        navSanctuaries: 'Sanctuaries',
-        navCredentials: 'Practice',
+        altBaAfter1: 'Completed Bondi Beach curved sandstone infinity plunge pool courtyard',
+        altBaBefore1: 'Pre-construction raw site condition at Bondi Beach',
+        altAiPreview: 'Generated Australian landscape concept preview',
         navWorks: 'Selected Works',
+        navCraft: 'Construction',
+        navTransform: 'Before & After',
+        navAi: 'AI Preview',
+        navProcess: 'Process',
         btnLogin: 'Client Login',
         btnBook: 'Book Site Measure',
         heroTitleLine1: 'Gardens Built for',
@@ -574,8 +900,6 @@
         heroSubtitle: 'Charred timber pavilions, sunken basalt firepits, and NSW-engineered drainage across Sydney, Byron Bay, and the Mornington Peninsula.',
         heroPrimaryCta: 'Preview Your Yard in 30s',
         heroSecondaryCta: 'Book Site Measure',
-        lightDusk: 'Twilight 2700K',
-        lightDay: 'Sydney Daylight',
         metaBudgetLabel: 'Est. build',
         metaDurationLabel: 'Schedule',
         trust1Val: 'NSW Licence #394812C',
@@ -602,6 +926,87 @@
         card3Desc: 'Barefoot-cool honed Sydney sandstone flowing from coastal living rooms into a curved wet-edge plunge pool.',
         card3Meta: '420 m² · 14 Weeks',
         btnInspectDossier: 'Material Specs',
+        craftHeading: 'Engineered Beneath the Surface',
+        craftSub: 'Coastal storms and clay soils destroy surface-only landscaping. Inspect each of our five NSW structural build layers.',
+        layer5Short: 'Canopy & Flora',
+        layer4Short: 'Pavilion & 12V',
+        layer3Short: 'Sandstone Paving',
+        layer2Short: 'NSW Drainage',
+        layer1Short: 'Sub-Base Earthworks',
+        layer5Title: 'Native Canopy, Grass Trees & Smart Drip',
+        layer5Depth: '+150 mm – +4.5 m',
+        layer4Title: 'Charred Timber Pavilion & 2700K Lighting',
+        layer4Depth: '0 mm – +3.0 m',
+        layer3Title: '40mm Honed Sydney Sandstone & Pool Coping',
+        layer3Depth: '-40 mm – 0 mm',
+        layer2Title: 'Concealed NSW Stormwater & Ag-Pipe Matrix',
+        layer2Depth: '-350 mm – -40 mm',
+        layer1Title: 'Laser-Graded Earthworks & Roadbase Compaction',
+        layer1Depth: '-600 mm – -350 mm',
+        layerSpecMatLabel: 'Primary Specification',
+        layerSpecWarrantyLabel: 'Inspection & Coverage',
+        baHeading: 'From Bare Slope to Sanctuary',
+        baSub: 'Drag across the frame to compare original site conditions against completed handover.',
+        baTab1: 'Bondi Coastal',
+        baTab2: 'Red Hill Bushland',
+        baAfterLabel: 'Completed Handover',
+        baBeforeLabel: 'Existing Site',
+        aiHeading: 'Preview Your Yard in 30 Seconds',
+        aiSub: 'Select a typical Australian lot and preferred material palette to generate an instant concept preview before booking a site measure.',
+        aiStep1Label: '1. Choose Lot Profile',
+        aiLot1: 'Bushland',
+        aiLot2: 'Sloped',
+        aiLot3: 'Coastal',
+        aiStep2Label: '2. Choose Material Direction',
+        aiStyle1: 'Twilight Timber',
+        aiStyle2: 'Corten & Stone',
+        aiStyle3: 'Honed Sandstone',
+        aiGenBtn: 'Generate Concept Preview',
+        aiWatermarkText: 'Watermarked Concept',
+        aiEmailPh: 'you@domain.com.au',
+        aiFreeBtn: 'Send Free',
+        aiPaidBtn: 'Unlock 4K + Bill of Materials ($19 AUD)',
+        aiUnlockedMsg: 'Concept preview link reserved for ',
+        aiPaidToast: '4K + BOM Pack ($19 AUD) selected — Stripe Payment Link checkout opens in the full commercial release.',
+        aiReadyTag: 'Concept Ready · 720p',
+        aiScanningTag: 'Analysing site slope…',
+        processHeading: 'Four Transparent Stages',
+        proc1Title: 'Site Measure & Brief',
+        proc1Desc: 'Laser topography, drainage assessment, sun-path mapping, and transparent budget banding.',
+        proc2Title: '3D & DA / CDC Approval',
+        proc2Desc: 'Material board sign-off, council-ready engineering drawings, and structural certification.',
+        proc3Title: 'Layered Construction',
+        proc3Desc: 'In-house structural landscapers managing excavation, Ag-pipe drainage, stonework, and lighting.',
+        proc4Title: 'Handover & 10-Year Care',
+        proc4Desc: 'Seasonal irrigation calibration, native flora establishment checks, and NSW structural warranty.',
+        rev1Text: '“Our Mosman slope used to flood every winter. Their Corten terracing and concealed drainage stayed spotless through three days of east coast lows.”',
+        rev1Author: 'Claire & David H. · Mosman, NSW',
+        rev2Text: '“Seeing the twilight concept before committing made everything effortless. The honed Sydney sandstone stays cool barefoot even in January.”',
+        rev2Author: 'Lachlan M. · Bondi Beach, NSW',
+        rev3Text: '“Zero surprises on schedule or budget. The charred timber pavilion and sunken firepit are where our family spends every Friday night.”',
+        rev3Author: 'Hannah R. · Red Hill, VIC',
+        bookHeading: 'Book an On-Site Measure',
+        bookSub: 'Takes under 45 seconds. Two residential build slots remain for Q1 2027.',
+        bkStep1: '1. Scope',
+        bkStep2: '2. Budget',
+        bkStep3: '3. Details',
+        bkQ1: 'What are you planning to transform?',
+        bkScope1: 'Full Garden, Terrace & Pool',
+        bkScope2: 'Alfresco Pavilion & Sunken Firepit',
+        bkScope3: 'Sloped Retaining, Drainage & Natives',
+        bkQ2: 'Estimated project investment (AUD)?',
+        bkNext: 'Continue',
+        bkBack: 'Back',
+        bkNameLabel: 'Your Name',
+        bkNamePh: 'James Wilson',
+        bkSuburbLabel: 'Suburb / Postcode',
+        bkSuburbPh: 'Mosman 2088',
+        bkEmailLabel: 'Email Address',
+        bkEmailPh: 'james@example.com.au',
+        bkSubmit: 'Request Site Measure',
+        bkReset: 'Submit another inquiry',
+        bkSuccessTitlePrefix: 'Thank you, ',
+        bkSuccessMsgTemplate: 'We have logged your site measure request for {suburb} ({scope}, {budget} AUD). Our principal architect replies within 1 business day.',
         footerSuburbs: 'Mosman · Bondi · Paddington · Byron Bay · Red Hill',
         footerLegal: 'NSW Structural Licence #394812C · © 2026 Eucalyptus & Stone Pty Ltd',
         mobileBarAi: '30s Preview',
@@ -610,8 +1015,16 @@
         dossierDrainLabel: 'Drainage & Base',
         dossierFloraLabel: 'Native Planting',
         dossierMetaLabel: 'Investment & Schedule',
-        toastAi: 'Upload a photo of your yard to preview a tailored architectural redesign in 30 seconds.',
-        toastMeasure: 'On-site architectural measures open for Q1 2027 across Sydney and Byron Bay.',
+        conciergeBtn: 'Ask Studio',
+        conciergeTitle: 'Studio Concierge',
+        conciergeSub: 'Instant answers on DA/CDC, budgets & build schedules',
+        chipTimeline: 'Build timeline?',
+        chipApproval: 'DA / CDC approvals?',
+        chipBudget: 'Typical budget?',
+        chipWarranty: '10-year warranty?',
+        conciergePh: 'Ask about your site...',
+        conciergeSend: 'Send',
+        conciergeWelcome: 'G’day — ask about typical project durations, NSW DA/CDC approvals, drainage standards, or budget ranges.',
         toastPortal: 'Client portal — sign in with your studio project code.'
       },
       zh: {
@@ -626,6 +1039,13 @@
         ariaCycleFilter: '切换光线滤镜',
         ariaFullscreenDialog: '全屏场景预览',
         ariaCloseFullscreen: '关闭全屏预览',
+        ariaLayers: '五层施工结构',
+        ariaBaSlider: '改造前后对比滑块',
+        ariaAiEmail: '接收免费预览的邮箱',
+        ariaOpenConcierge: '打开工作室顾问',
+        ariaConciergeDialog: '工作室 AI 顾问',
+        ariaCloseConcierge: '关闭顾问抽屉',
+        ariaConciergeInput: '输入你的庭院问题',
         fsEscHint: '按 Esc 键关闭',
         filterDusk: '暮色 2700K',
         filterDay: '悉尼日光',
@@ -636,9 +1056,14 @@
         altCard1: '莫宁顿红山暮色炭烧木凉亭与下沉式玄武岩火塘',
         altCard2: '悉尼莫斯曼清水混凝土与耐候钢坡地海岸庭院',
         altCard3: '悉尼邦迪海滩曲线砂岩无边泳池庭院',
-        navSanctuaries: '暮色庭院',
-        navCredentials: '澳洲资质',
+        altBaAfter1: '邦迪海滩曲线砂岩无边泳池竣工实景',
+        altBaBefore1: '邦迪海滩改造前原始场地状态',
+        altAiPreview: '生成的澳洲庭院概念预览图',
         navWorks: '精选案例',
+        navCraft: '五层工艺',
+        navTransform: '前后对比',
+        navAi: 'AI 预览',
+        navProcess: '施工流程',
         btnLogin: '客户登录',
         btnBook: '预约上门测量',
         heroTitleLine1: '专为暮色降临而筑的',
@@ -646,8 +1071,6 @@
         heroSubtitle: '炭烧木户外凉亭、下沉式玄武岩火塘与 NSW 规范隐蔽排水工程，服务悉尼、拜伦湾与莫宁顿半岛。',
         heroPrimaryCta: '30 秒预见我家院子',
         heroSecondaryCta: '预约上门测量',
-        lightDusk: '暮色 2700K',
-        lightDay: '悉尼日光',
         metaBudgetLabel: '预估造价',
         metaDurationLabel: '施工周期',
         trust1Val: 'NSW 结构牌照 #394812C',
@@ -674,6 +1097,87 @@
         card3Desc: '赤脚清凉的哑光悉尼砂岩从客厅无缝延伸至曲线溢水泳池与耐盐雾原生植栽。',
         card3Meta: '420 m² · 14 周',
         btnInspectDossier: '材料与工艺',
+        craftHeading: '隐藏在地表之下的工程级结构',
+        craftSub: '海岸暴雨与黏土膨胀会摧毁表面式造园。点选查看我们的五层 NSW 结构施工标准。',
+        layer5Short: '原生植栽',
+        layer4Short: '凉亭与灯光',
+        layer3Short: '砂岩铺装',
+        layer2Short: 'NSW 排水',
+        layer1Short: '土方压实',
+        layer5Title: '澳洲原生树冠、草树与智能滴灌',
+        layer5Depth: '+150 mm – +4.5 m',
+        layer4Title: '炭烧木凉亭与 2700K 低压夜景灯光',
+        layer4Depth: '0 mm – +3.0 m',
+        layer3Title: '40mm 哑光悉尼砂岩与泳池压顶',
+        layer3Depth: '-40 mm – 0 mm',
+        layer2Title: 'NSW 隐蔽暴雨管网与 Ag-Pipe 盲管层',
+        layer2Depth: '-350 mm – -40 mm',
+        layer1Title: '激光整平土方与碎石基层压实',
+        layer1Depth: '-600 mm – -350 mm',
+        layerSpecMatLabel: '核心施工标准',
+        layerSpecWarrantyLabel: '验收与质保范围',
+        baHeading: '从裸露坡地到静奢庭院',
+        baSub: '拖动滑块直观对比原始场地状态与竣工交付实景。',
+        baTab1: '邦迪海岸',
+        baTab2: '红山林地',
+        baAfterLabel: '竣工实景',
+        baBeforeLabel: '原始场地',
+        aiHeading: '30 秒生成你家院子概念预览',
+        aiSub: '选择澳洲典型地块与材质方向，无需留电接推销即可立即预览改造氛围。',
+        aiStep1Label: '1. 选择地块类型',
+        aiLot1: '林地院落',
+        aiLot2: '坡地海岬',
+        aiLot3: '海岸庭院',
+        aiStep2Label: '2. 选择材质风格',
+        aiStyle1: '暮色炭烧木',
+        aiStyle2: '耐候钢与石',
+        aiStyle3: '哑光悉尼砂岩',
+        aiGenBtn: '生成概念预览',
+        aiWatermarkText: '概念水印预览',
+        aiEmailPh: 'you@domain.com.au',
+        aiFreeBtn: '免费发送',
+        aiPaidBtn: '解锁 4K 高清 + 材料清单 ($19 AUD)',
+        aiUnlockedMsg: '免费概念预览链接已预留至：',
+        aiPaidToast: '已选择 4K + BOM 材料清单包（$19 AUD）——正式商业版将跳转 Stripe 托管结账页。',
+        aiReadyTag: '概念已生成 · 720p',
+        aiScanningTag: '正在解析坡地与光影…',
+        processHeading: '透明化四步交付流程',
+        proc1Title: '上门测量与需求沟通',
+        proc1Desc: '激光测绘坡度、排水评估、日照路径分析与清晰预算区间。',
+        proc2Title: '3D 方案与 DA / CDC 审批',
+        proc2Desc: '材质板确认、市政审批级结构图纸与工程师签字备案。',
+        proc3Title: '分层结构施工',
+        proc3Desc: '自有持牌团队统筹土方、Ag-Pipe 排水、石材铺装与低压照明。',
+        proc4Title: '验收交付与 10 年养护',
+        proc4Desc: '季节性灌溉校准、原生植物定植回访与 NSW 10 年结构质保。',
+        rev1Text: '“莫斯曼的坡地以前每到冬天就积水，这套耐候钢阶梯和隐蔽排水经历了连续三天暴雨依然干爽。”',
+        rev1Author: 'Claire & David H. · 悉尼莫斯曼',
+        rev2Text: '“动工前先看到暮色效果非常安心。40mm 悉尼砂岩即使在一月烈日下赤脚踩也很清凉。”',
+        rev2Author: 'Lachlan M. · 邦迪海滩',
+        rev3Text: '“工期与预算全程零增项，炭烧木凉亭和下沉火塘现在是全家每周五晚最常待的地方。”',
+        rev3Author: 'Hannah R. · 莫宁顿红山',
+        bookHeading: '预约上门建筑测量',
+        bookSub: '不到 45 秒完成登记。2027 Q1 仅剩 2 个住宅施工档期。',
+        bkStep1: '1. 改造范围',
+        bkStep2: '2. 预算区间',
+        bkStep3: '3. 联系信息',
+        bkQ1: '你计划改造哪类空间？',
+        bkScope1: '全院庭院、露台与泳池',
+        bkScope2: '炭烧木凉亭与下沉式火塘',
+        bkScope3: '坡地挡土墙、排水与原生植栽',
+        bkQ2: '预估项目投资范围（AUD）？',
+        bkNext: '下一步',
+        bkBack: '返回',
+        bkNameLabel: '您的姓名',
+        bkNamePh: 'James Wilson',
+        bkSuburbLabel: '所在城区 / 邮编',
+        bkSuburbPh: 'Mosman 2088',
+        bkEmailLabel: '电子邮箱',
+        bkEmailPh: 'james@example.com.au',
+        bkSubmit: '提交上门测量预约',
+        bkReset: '提交新的咨询',
+        bkSuccessTitlePrefix: '感谢您的预约，',
+        bkSuccessMsgTemplate: '已记录 {suburb} 的上门测量请求（{scope}，预算 {budget} AUD）。主创设计师将在 1 个工作日内与您联系。',
         footerSuburbs: '莫斯曼 · 邦迪 · 帕丁顿 · 拜伦湾 · 红山',
         footerLegal: 'NSW 结构牌照 #394812C · © 2026 Eucalyptus & Stone Pty Ltd',
         mobileBarAi: '30秒预览',
@@ -682,144 +1186,98 @@
         dossierDrainLabel: '排水与地基规范',
         dossierFloraLabel: '澳洲原生植栽',
         dossierMetaLabel: '造价与工期',
-        toastAi: '上传你家院子实拍图，30 秒即可生成专属建筑级改造预览。',
-        toastMeasure: '悉尼与拜伦湾 2027 Q1 上门建筑测量档期开放预约中。',
+        conciergeBtn: '顾问问答',
+        conciergeTitle: '工作室 AI 顾问',
+        conciergeSub: '快速解答 DA/CDC 审批、预算区间与施工周期',
+        chipTimeline: '一般工期多久？',
+        chipApproval: 'DA / CDC 怎么批？',
+        chipBudget: '常见预算范围？',
+        chipWarranty: '10 年质保保什么？',
+        conciergePh: '输入关于你家院子的问题...',
+        conciergeSend: '发送',
+        conciergeWelcome: '你好！可以直接询问施工周期、NSW DA/CDC 审批、隐蔽排水标准或造价区间。',
         toastPortal: '客户项目门户 — 请使用工作室项目访问码登录。'
       }
     };
 
     const HERO_CASES = [
       {
-        en: {
-          pill: 'Red Hill',
-          sub: 'Red Hill',
-          location: 'Red Hill, VIC · 680 m²',
-          title: 'Charred Timber Pavilion & Firepit',
-          alt: 'Red Hill twilight charred timber pavilion and sunken basalt firepit',
-          budget: '$165k–$230k',
-          duration: '14 Weeks'
-        },
-        zh: {
-          pill: '莫宁顿红山',
-          sub: '红山',
-          location: '莫宁顿红山 · 680 m²',
-          title: '炭烧木凉亭与下沉式火塘',
-          alt: '莫宁顿红山暮色炭烧木凉亭与下沉式玄武岩火塘',
-          budget: '$165k–$230k',
-          duration: '14 周'
-        },
+        en: { pill: 'Red Hill', sub: 'Red Hill', location: 'Red Hill, VIC · 680 m²', title: 'Charred Timber Pavilion & Firepit', alt: 'Red Hill twilight charred timber pavilion and sunken basalt firepit', budget: '$165k–$230k', duration: '14 Weeks' },
+        zh: { pill: '莫宁顿红山', sub: '红山', location: '莫宁顿红山 · 680 m²', title: '炭烧木凉亭与下沉式火塘', alt: '莫宁顿红山暮色炭烧木凉亭与下沉式玄武岩火塘', budget: '$165k–$230k', duration: '14 周' },
         img: ASSETS.twilight
       },
       {
-        en: {
-          pill: 'Mosman',
-          sub: 'Mosman',
-          location: 'Mosman, NSW · 610 m²',
-          title: 'Monolithic Concrete & Corten Slope',
-          alt: 'Mosman monolithic concrete and Corten steel sloped coastal garden',
-          budget: '$180k–$260k',
-          duration: '16 Weeks'
-        },
-        zh: {
-          pill: '悉尼莫斯曼',
-          sub: '莫斯曼',
-          location: '悉尼莫斯曼 · 610 m²',
-          title: '清水混凝土与耐候钢坡地庭院',
-          alt: '悉尼莫斯曼清水混凝土与耐候钢坡地海岸庭院',
-          budget: '$180k–$260k',
-          duration: '16 周'
-        },
+        en: { pill: 'Mosman', sub: 'Mosman', location: 'Mosman, NSW · 610 m²', title: 'Monolithic Concrete & Corten Slope', alt: 'Mosman monolithic concrete and Corten steel sloped coastal garden', budget: '$180k–$260k', duration: '16 Weeks' },
+        zh: { pill: '悉尼莫斯曼', sub: '莫斯曼', location: '悉尼莫斯曼 · 610 m²', title: '清水混凝土与耐候钢坡地庭院', alt: '悉尼莫斯曼清水混凝土与耐候钢坡地海岸庭院', budget: '$180k–$260k', duration: '16 周' },
         img: ASSETS.brutalist
       },
       {
-        en: {
-          pill: 'Bondi',
-          sub: 'Bondi',
-          location: 'Bondi Beach, NSW · 420 m²',
-          title: 'Curved Sandstone & Infinity Plunge',
-          alt: 'Bondi Beach curved Sydney sandstone infinity plunge pool courtyard',
-          budget: '$145k–$190k',
-          duration: '14 Weeks'
-        },
-        zh: {
-          pill: '邦迪海滩',
-          sub: '邦迪',
-          location: '悉尼邦迪海滩 · 420 m²',
-          title: '悉尼砂岩与曲线无边泳池',
-          alt: '悉尼邦迪海滩曲线砂岩无边泳池庭院',
-          budget: '$145k–$190k',
-          duration: '14 周'
-        },
+        en: { pill: 'Bondi', sub: 'Bondi', location: 'Bondi Beach, NSW · 420 m²', title: 'Curved Sandstone & Infinity Plunge', alt: 'Bondi Beach curved Sydney sandstone infinity plunge pool courtyard', budget: '$145k–$190k', duration: '14 Weeks' },
+        zh: { pill: '邦迪海滩', sub: '邦迪', location: '悉尼邦迪海滩 · 420 m²', title: '悉尼砂岩与曲线无边泳池', alt: '悉尼邦迪海滩曲线砂岩无边泳池庭院', budget: '$145k–$190k', duration: '14 周' },
         img: ASSETS.coastal
       }
     ];
 
     const DOSSIERS = [
       {
-        en: {
-          suburb: 'Red Hill, VIC · 680 m²',
-          title: 'Bushland Firepit Sanctuary',
-          summary: 'Built for cool Mornington Peninsula evenings: a sheltered charred-timber pavilion anchored to a sunken basalt firepit and reflective dark-tiled plunge pool.',
-          stone: 'Bluestone & Charred Blackbutt',
-          drainage: '100mm Ag-Pipe + 20mm Blue Metal',
-          flora: 'Tree Ferns, Eucalyptus & Lomandra',
-          meta: '$165k–$230k · 14 Weeks'
-        },
-        zh: {
-          suburb: '莫宁顿红山 · 680 m²',
-          title: '林地炭烧木火塘庭院',
-          summary: '专为莫宁顿半岛微凉夜晚打造：避风炭烧黑木凉亭衔接下沉式玄武岩火塘与深色倒影泳池，兼具建筑雕塑感与围炉温度。',
-          stone: '澳洲青石 + 炭烧硬木',
-          drainage: '100mm Ag-Pipe 盲管 + 20mm 碎石滤层',
-          flora: '澳洲树蕨、原生桉树与耐旱山菅兰',
-          meta: '$165k–$230k AUD · 14 周'
-        }
+        en: { suburb: 'Red Hill, VIC · 680 m²', title: 'Bushland Firepit Sanctuary', summary: 'Built for cool Mornington Peninsula evenings: a sheltered charred-timber pavilion anchored to a sunken basalt firepit and reflective dark-tiled plunge pool.', stone: 'Bluestone & Charred Blackbutt', drainage: '100mm Ag-Pipe + 20mm Blue Metal', flora: 'Tree Ferns, Eucalyptus & Lomandra', meta: '$165k–$230k · 14 Weeks' },
+        zh: { suburb: '莫宁顿红山 · 680 m²', title: '林地炭烧木火塘庭院', summary: '专为莫宁顿半岛微凉夜晚打造：避风炭烧黑木凉亭衔接下沉式玄武岩火塘与深色倒影泳池，兼具建筑雕塑感与围炉温度。', stone: '澳洲青石 + 炭烧硬木', drainage: '100mm Ag-Pipe 盲管 + 20mm 碎石滤层', flora: '澳洲树蕨、原生桉树与耐旱山菅兰', meta: '$165k–$230k AUD · 14 周' }
       },
       {
-        en: {
-          suburb: 'Mosman, NSW · 610 m²',
-          title: 'Headland Corten Terrace',
-          summary: 'Engineered to stabilize a steep coastal headland with cantilevered raw concrete platforms, weathered Corten planters, and salt-resilient native flora.',
-          stone: 'Off-Form Concrete + 6mm Corten',
-          drainage: 'Sub-Surface Stormwater Retention',
-          flora: 'Xanthorrhoea, Banksia & Westringia',
-          meta: '$180k–$260k · 16 Weeks'
-        },
-        zh: {
-          suburb: '悉尼莫斯曼 · 610 m²',
-          title: '海岬耐候钢坡地露台',
-          summary: '以结构级悬挑清水混凝土平台与 6mm 耐候钢挡土墙稳固陡峭海景坡地，配置抗海风盐雾的本土原生植物群落。',
-          stone: '现浇清水混凝土 + 6mm 耐候钢',
-          drainage: 'NSW 地下暴雨滞蓄与分级导流',
-          flora: '澳洲草树、佛塔树与海岸迷迭香',
-          meta: '$180k–$260k AUD · 16 周'
-        }
+        en: { suburb: 'Mosman, NSW · 610 m²', title: 'Headland Corten Terrace', summary: 'Engineered to stabilize a steep coastal headland with cantilevered raw concrete platforms, weathered Corten planters, and salt-resilient native flora.', stone: 'Off-Form Concrete + 6mm Corten', drainage: 'Sub-Surface Stormwater Retention', flora: 'Xanthorrhoea, Banksia & Westringia', meta: '$180k–$260k · 16 Weeks' },
+        zh: { suburb: '悉尼莫斯曼 · 610 m²', title: '海岬耐候钢坡地露台', summary: '以结构级悬挑清水混凝土平台与 6mm 耐候钢挡土墙稳固陡峭海景坡地，配置抗海风盐雾的本土原生植物群落。', stone: '现浇清水混凝土 + 6mm 耐候钢', drainage: 'NSW 地下暴雨滞蓄与分级导流', flora: '澳洲草树、佛塔树与海岸迷迭香', meta: '$180k–$260k AUD · 16 周' }
       },
       {
-        en: {
-          suburb: 'Bondi Beach, NSW · 420 m²',
-          title: 'Sandstone Infinity Plunge',
-          summary: 'Seamless indoor-outdoor coastal living featuring P5 slip-rated honed Sydney sandstone that stays cool underfoot beside a sculptural curved plunge pool.',
-          stone: '40mm Honed Sydney Sandstone',
-          drainage: 'Concealed Slot Drains + Sump',
-          flora: 'Coastal Rosemary & Silver Gum',
-          meta: '$145k–$190k · 14 Weeks'
-        },
-        zh: {
-          suburb: '悉尼邦迪海滩 · 420 m²',
-          title: '悉尼砂岩无边泳池庭院',
-          summary: '采用 P5 级防滑 40mm 哑光悉尼砂岩铺装，夏日烈日下依然赤脚清凉，无缝衔接曲线溢水泳池与室内客厅动线。',
-          stone: '40mm P5 防滑悉尼原生砂岩',
-          drainage: '隐藏式线性缝隙排水沟 + 集水井',
-          flora: '耐盐雾海岸迷迭香与银叶桉',
-          meta: '$145k–$190k AUD · 14 周'
-        }
+        en: { suburb: 'Bondi Beach, NSW · 420 m²', title: 'Sandstone Infinity Plunge', summary: 'Seamless indoor-outdoor coastal living featuring P5 slip-rated honed Sydney sandstone that stays cool underfoot beside a sculptural curved plunge pool.', stone: '40mm Honed Sydney Sandstone', drainage: 'Concealed Slot Drains + Sump', flora: 'Coastal Rosemary & Silver Gum', meta: '$145k–$190k · 14 Weeks' },
+        zh: { suburb: '悉尼邦迪海滩 · 420 m²', title: '悉尼砂岩无边泳池庭院', summary: '采用 P5 级防滑 40mm 哑光悉尼砂岩铺装，夏日烈日下依然赤脚清凉，无缝衔接曲线溢水泳池与室内客厅动线。', stone: '40mm P5 防滑悉尼原生砂岩', drainage: '隐藏式线性缝隙排水沟 + 集水井', flora: '耐盐雾海岸迷迭香与银叶桉', meta: '$145k–$190k AUD · 14 周' }
       }
     ];
 
-    let currentLang = 'en';
-    let currentCaseIdx = 0;
-    let activeDossierIdx = null;
+    const LAYERS = [
+      {
+        en: { title: 'Sub-Base Earthworks', standard: 'AS 3798 Compaction', depth: '-600 mm – -350 mm', desc: 'Laser-graded excavation over Sydney clay or sandy coastal beds, stabilized with 20mm DGB20 roadbase compacted in 150mm lifts.', material: '20mm DGB20 Roadbase + Geotextile Fabric', warranty: '10-Year Structural Warranty' },
+        zh: { title: '激光整平与土方压实层', standard: 'AS 3798 压实标准', depth: '-600 mm – -350 mm', desc: '针对悉尼黏土或海岸沙层进行激光放坡开挖，分层摊铺压实 20mm DGB20 碎石级配基层。', material: '20mm DGB20 级配碎石 + 土工布隔离层', warranty: '10 年结构主体质保' }
+      },
+      {
+        en: { title: 'Concealed NSW Drainage', standard: 'NSW Stormwater Spec', depth: '-350 mm – -40 mm', desc: 'Continuous 100mm slotted Ag-pipe wrapped in geofabric and bedded inside washed 20mm Blue Metal gravel, discharging cleanly to council stormwater points.', material: '100mm Ag-Pipe + 20mm Blue Metal Gravel', warranty: 'Pressure-tested before slab pour' },
+        zh: { title: 'NSW 隐蔽暴雨排水矩阵', standard: 'NSW 暴雨导流规范', depth: '-350 mm – -40 mm', desc: '沿挡土墙与低洼处埋设包裹土工布的 100mm Ag-Pipe 穿孔盲管，回填 20mm Blue Metal 碎石滤层并接入市政排水点。', material: '100mm Ag-Pipe 盲管 + 20mm Blue Metal 碎石', warranty: '覆层前全段水压疏通验收' }
+      },
+      {
+        en: { title: 'Sydney Sandstone Paving', standard: 'P5 Coastal Slip Rating', depth: '-40 mm – 0 mm', desc: 'Quarried 40mm honed Sydney sandstone or dark basalt laid on full wet mortar beds with breathable mineral sealers suited to salt spray.', material: '40mm Honed Sandstone / Basalt + Sealant', warranty: '2-Year Sealant & Joint Care' },
+        zh: { title: '40mm 悉尼砂岩铺装层', standard: 'P5 海岸防滑等级', depth: '-40 mm – 0 mm', desc: '本土开采 40mm 哑光悉尼砂岩或玄武岩全湿浆铺贴，搭配抗盐雾透气型矿物石材防护剂。', material: '40mm 哑光悉尼砂岩 / 玄武岩 + 防护剂', warranty: '2 年密封与勾缝养护' }
+      },
+      {
+        en: { title: 'Pavilion & 2700K Lighting', standard: 'AS/NZS 3000 12V IP67', depth: '0 mm – +3.0 m', desc: 'Charred Shou Sugi Ban blackbutt framing paired with marine-grade brass 12V low-voltage fixtures tuned to warm 2700K twilight colour temperature.', material: 'Charred Blackbutt + IP67 Brass LEDs', warranty: '5-Year Fixture & Timber Check' },
+        zh: { title: '炭烧木凉亭与 2700K 灯光', standard: 'AS/NZS 3000 12V IP67', depth: '0 mm – +3.0 m', desc: '炭烧黑木结构搭配船用级黄铜 12V 低压庭院灯具，精准调校至温暖静谧的 2700K 暮色色温。', material: '炭烧硬木 + IP67 黄铜低压灯具', warranty: '5 年灯具与木材回访检查' }
+      },
+      {
+        en: { title: 'Native Flora & Smart Drip', standard: 'Salt & Drought Tolerant', depth: '+150 mm – +4.5 m', desc: 'Mature Australian canopy species including Xanthorrhoea, Banksia, and Lomandra watered via weather-sensing subsurface drip lines.', material: 'Native Tube & Ex-Ground Specimens + Drip', warranty: '12-Month Establishment Check' },
+        zh: { title: '澳洲原生植栽与智能滴灌', standard: '耐盐雾与低耗水配植', depth: '+150 mm – +4.5 m', desc: '甄选澳洲草树、佛塔树与山菅兰等成型原生苗木，配合湿度感应地下滴灌管网大幅降低养护耗水。', material: '澳洲本土原生大苗 + 智能地下滴灌', warranty: '12 个月定植存活率跟踪' }
+      }
+    ];
+
+    const BA_CASES = [
+      { img: ASSETS.coastal, enAfterAlt: 'Completed Bondi Beach curved sandstone infinity plunge pool courtyard', enBeforeAlt: 'Pre-construction raw site condition at Bondi Beach', zhAfterAlt: '邦迪海滩曲线砂岩无边泳池竣工实景', zhBeforeAlt: '邦迪海滩改造前原始场地状态' },
+      { img: ASSETS.twilight, enAfterAlt: 'Completed Red Hill charred timber pavilion and sunken firepit', enBeforeAlt: 'Pre-construction raw bushland lot at Red Hill', zhAfterAlt: '莫宁顿红山炭烧木凉亭竣工实景', zhBeforeAlt: '莫宁顿红山改造前原始林地' }
+    ];
+
+    const CONCIERGE_QA = {
+      en: {
+        timeline: 'Most full garden and pool builds take 14–16 weeks on site after DA or CDC approval is issued.',
+        approval: 'Yes — we manage full NSW DA and CDC documentation, structural engineering sign-off, and council lodgement in-house.',
+        budget: 'Signature architectural transformations typically start from $80k AUD, with full pool and pavilion builds ranging $145k–$260k AUD.',
+        warranty: 'Retaining walls, structural concrete, and concealed Ag-pipe drainage carry a 10-year NSW structural warranty.',
+        fallback: 'Thanks for asking. For site-specific advice, use the Book an On-Site Measure form below and our principal architect will reply within 1 business day.'
+      },
+      zh: {
+        timeline: '在 DA 或 CDC 审批通过后，大多数含泳池的完整庭院项目现场施工周期为 14–16 周。',
+        approval: '我们内部团队全程负责 NSW DA / CDC 图纸深化、结构工程师签字及市政递交。',
+        budget: '高定庭院改造通常 $80k AUD 起，含无边泳池与炭烧木凉亭的完整项目区间多为 $145k–$260k AUD。',
+        warranty: '挡土墙、现浇结构混凝土与隐蔽 Ag-Pipe 排水系统均享有 10 年 NSW 结构工程质保。',
+        fallback: '收到你的问题！涉及具体地块坡度与审批建议，欢迎填写下方预约测量表单，主创设计师将在 1 个工作日内联系你。'
+      }
+    };
+
     const LIGHTING_MODES = [
       { key: 'filterDusk', cls: 'hero-mode-dusk' },
       { key: 'filterDay', cls: 'hero-mode-day' },
@@ -828,7 +1286,17 @@
       { key: 'filterMist', cls: 'hero-mode-mist' },
       { key: 'filterMono', cls: 'hero-mode-mono' }
     ];
+
+    let currentLang = 'en';
+    let currentCaseIdx = 0;
+    let currentLayerIdx = 1;
     let currentFilterIdx = 0;
+    let currentBaIdx = 0;
+    let currentAiLot = 0;
+    let currentAiStyle = 0;
+    let activeDossierIdx = null;
+    let selectedScope = 'Full Garden & Pool';
+    let selectedBudget = '$140k–$220k';
     let toastTimer = null;
 
     try {
@@ -841,7 +1309,7 @@
       el.textContent = text;
       el.classList.remove('hidden');
       if (toastTimer) clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.add('hidden'), 3000);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
     }
 
     function renderHeroCase(index) {
@@ -857,14 +1325,12 @@
       stageImg.alt = copy.alt;
 
       const fsImg = document.getElementById('fsStageImg');
-      if (fsImg) {
-        fsImg.src = item.img;
-        fsImg.alt = copy.alt;
-        document.getElementById('fsTitle').textContent = copy.title;
-        document.getElementById('fsLocation').textContent = copy.location;
-        document.getElementById('fsBudget').textContent = copy.budget;
-        document.getElementById('fsDuration').textContent = copy.duration;
-      }
+      fsImg.src = item.img;
+      fsImg.alt = copy.alt;
+      document.getElementById('fsTitle').textContent = copy.title;
+      document.getElementById('fsLocation').textContent = copy.location;
+      document.getElementById('fsBudget').textContent = copy.budget;
+      document.getElementById('fsDuration').textContent = copy.duration;
 
       document.querySelectorAll('.hero-case-btn').forEach((btn, i) => {
         const active = i === index;
@@ -873,14 +1339,8 @@
         btn.classList.toggle('border-transparent', !active);
         const titleEl = btn.querySelector('[data-case-title]');
         const subEl = btn.querySelector('[data-case-sub]');
-        if (titleEl) {
-          titleEl.classList.toggle('text-[#EFECE4]', active);
-          titleEl.classList.toggle('text-[#EFECE4]/75', !active);
-        }
-        if (subEl) {
-          subEl.classList.toggle('text-[#D49B54]', active);
-          subEl.classList.toggle('text-[#A9B2AA]', !active);
-        }
+        if (titleEl) { titleEl.classList.toggle('text-[#EFECE4]', active); titleEl.classList.toggle('text-[#EFECE4]/75', !active); }
+        if (subEl) { subEl.classList.toggle('text-[#D49B54]', active); subEl.classList.toggle('text-[#A9B2AA]', !active); }
       });
 
       document.querySelectorAll('.hero-case-pill').forEach((pill, i) => {
@@ -892,6 +1352,55 @@
         pill.classList.toggle('border-[#EFECE4]/15', !active);
         pill.classList.toggle('bg-[#141B17]', !active);
         pill.classList.toggle('text-[#EFECE4]/80', !active);
+      });
+    }
+
+    function renderLayer(idx) {
+      currentLayerIdx = idx;
+      const d = LAYERS[idx][currentLang];
+      document.getElementById('layerSpecTitle').textContent = d.title;
+      document.getElementById('layerSpecStandard').textContent = d.standard;
+      document.getElementById('layerSpecDepth').textContent = d.depth;
+      document.getElementById('layerSpecDesc').textContent = d.desc;
+      document.getElementById('layerSpecMaterial').textContent = d.material;
+      document.getElementById('layerSpecWarranty').textContent = d.warranty;
+
+      document.querySelectorAll('.layer-slice').forEach(btn => {
+        const active = Number(btn.dataset.layer) === idx;
+        btn.classList.toggle('border-[#D49B54]', active);
+        btn.classList.toggle('bg-[#1A241F]', active);
+        btn.classList.toggle('border-[#EFECE4]/12', !active);
+        btn.classList.toggle('bg-[#141B17]', !active);
+      });
+
+      document.querySelectorAll('.layer-pill').forEach(pill => {
+        const active = Number(pill.dataset.layer) === idx;
+        pill.classList.toggle('border-[#D49B54]', active);
+        pill.classList.toggle('bg-[#D49B54]/15', active);
+        pill.classList.toggle('text-[#D49B54]', active);
+        pill.classList.toggle('font-medium', active);
+        pill.classList.toggle('border-[#EFECE4]/15', !active);
+        pill.classList.toggle('bg-[#141B17]', !active);
+        pill.classList.toggle('text-[#EFECE4]/80', !active);
+      });
+    }
+
+    function renderBaCase(idx) {
+      currentBaIdx = idx;
+      const c = BA_CASES[idx];
+      const afterImg = document.getElementById('baAfterImg');
+      const beforeImg = document.getElementById('baBeforeImg');
+      afterImg.src = c.img;
+      beforeImg.src = c.img;
+      afterImg.alt = currentLang === 'en' ? c.enAfterAlt : c.zhAfterAlt;
+      beforeImg.alt = currentLang === 'en' ? c.enBeforeAlt : c.zhBeforeAlt;
+
+      document.querySelectorAll('.ba-switch-btn').forEach(btn => {
+        const active = Number(btn.dataset.ba) === idx;
+        btn.classList.toggle('bg-[#D49B54]', active);
+        btn.classList.toggle('text-[#0E1310]', active);
+        btn.classList.toggle('font-medium', active);
+        btn.classList.toggle('text-[#EFECE4]/75', !active);
       });
     }
 
@@ -907,22 +1416,30 @@
       document.getElementById('dossierMeta').textContent = d.meta;
     }
 
+    function applyLightingMode(idx) {
+      currentFilterIdx = (idx + LIGHTING_MODES.length) % LIGHTING_MODES.length;
+      const mode = LIGHTING_MODES[currentFilterIdx];
+      const label = I18N[currentLang][mode.key];
+      const step = (currentFilterIdx + 1) + '/' + LIGHTING_MODES.length;
+      const heroStageImg = document.getElementById('heroStageImg');
+      const fsStageImg = document.getElementById('fsStageImg');
+
+      LIGHTING_MODES.forEach(m => {
+        heroStageImg.classList.toggle(m.cls, m.cls === mode.cls);
+        fsStageImg.classList.toggle(m.cls, m.cls === mode.cls);
+      });
+      document.getElementById('lightingToggleLabel').textContent = label;
+      document.getElementById('lightingStepIndicator').textContent = step;
+      document.getElementById('fsLightingLabel').textContent = label;
+      document.getElementById('fsLightingStep').textContent = step;
+    }
+
     function applyLanguage(lang) {
       currentLang = lang;
       try { sessionStorage.setItem('es_lang', lang); } catch (e) {}
       const dict = I18N[lang];
       document.documentElement.lang = dict.htmlLang;
       document.title = dict.pageTitle;
-
-      document.querySelectorAll('[data-i18n-aria-label]').forEach(el => {
-        const key = el.getAttribute('data-i18n-aria-label');
-        if (dict[key] !== undefined) el.setAttribute('aria-label', dict[key]);
-      });
-
-      document.querySelectorAll('[data-i18n-alt]').forEach(el => {
-        const key = el.getAttribute('data-i18n-alt');
-        if (dict[key] !== undefined) el.setAttribute('alt', dict[key]);
-      });
 
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.dataset.i18n;
@@ -935,18 +1452,30 @@
         }
       });
 
+      document.querySelectorAll('[data-i18n-aria-label]').forEach(el => {
+        const key = el.getAttribute('data-i18n-aria-label');
+        if (dict[key] !== undefined) el.setAttribute('aria-label', dict[key]);
+      });
+
+      document.querySelectorAll('[data-i18n-alt]').forEach(el => {
+        const key = el.getAttribute('data-i18n-alt');
+        if (dict[key] !== undefined) el.setAttribute('alt', dict[key]);
+      });
+
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (dict[key] !== undefined) el.setAttribute('placeholder', dict[key]);
+      });
+
       HERO_CASES.forEach((c, idx) => {
         const subEl = document.querySelector('[data-case-sub="' + idx + '"]');
         const titleEl = document.querySelector('[data-case-title="' + idx + '"]');
         if (subEl) subEl.textContent = c[lang].sub;
         if (titleEl) titleEl.textContent = c[lang].title;
       });
-
       document.querySelectorAll('.hero-case-pill').forEach((pill, idx) => {
         pill.textContent = HERO_CASES[idx][lang].pill;
       });
-
-      applyLightingMode(currentFilterIdx);
 
       document.querySelectorAll('.lang-btn').forEach(btn => {
         const active = btn.dataset.lang === lang;
@@ -956,128 +1485,209 @@
         btn.classList.toggle('text-[#EFECE4]/75', !active);
       });
 
+      applyLightingMode(currentFilterIdx);
       renderHeroCase(currentCaseIdx);
+      renderLayer(currentLayerIdx);
+      renderBaCase(currentBaIdx);
       if (activeDossierIdx !== null && !document.getElementById('dossierModal').classList.contains('hidden')) {
         renderDossierModal(activeDossierIdx);
       }
+
+      const msgBox = document.getElementById('conciergeMessages');
+      if (msgBox.children.length === 0) appendConciergeMsg('studio', dict.conciergeWelcome);
     }
 
-    document.querySelectorAll('.lang-btn').forEach(btn => {
-      btn.addEventListener('click', () => applyLanguage(btn.dataset.lang));
+    function appendConciergeMsg(role, text) {
+      const box = document.getElementById('conciergeMessages');
+      const div = document.createElement('div');
+      div.textContent = text;
+      div.className = role === 'user'
+        ? 'ml-8 px-3.5 py-2.5 rounded-xl bg-[#D49B54]/18 text-[#EFECE4] border border-[#D49B54]/30'
+        : 'mr-6 px-3.5 py-2.5 rounded-xl bg-[#0E1310] text-[#A9B2AA] border border-[#EFECE4]/10 leading-relaxed';
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function answerConcierge(raw) {
+      const q = raw.toLowerCase();
+      const kb = CONCIERGE_QA[currentLang];
+      if (q.includes('time') || q.includes('week') || q.includes('工期') || q.includes('多久')) return kb.timeline;
+      if (q.includes('da') || q.includes('cdc') || q.includes('council') || q.includes('审批')) return kb.approval;
+      if (q.includes('budget') || q.includes('cost') || q.includes('price') || q.includes('预算') || q.includes('造价')) return kb.budget;
+      if (q.includes('warrant') || q.includes('qualit') || q.includes('质保')) return kb.warranty;
+      return kb.fallback;
+    }
+
+    // Bind language, hero, lighting, drawer, modal
+    document.querySelectorAll('.lang-btn').forEach(btn => btn.addEventListener('click', () => applyLanguage(btn.dataset.lang)));
+    document.querySelectorAll('.hero-case-btn, .hero-case-pill').forEach(btn => btn.addEventListener('click', () => renderHeroCase(Number(btn.dataset.case))));
+    document.querySelectorAll('.layer-slice, .layer-pill').forEach(btn => btn.addEventListener('click', () => renderLayer(Number(btn.dataset.layer))));
+    document.querySelectorAll('.ba-switch-btn').forEach(btn => btn.addEventListener('click', () => renderBaCase(Number(btn.dataset.ba))));
+
+    const baRange = document.getElementById('baRange');
+    const baBeforeWrap = document.getElementById('baBeforeWrap');
+    const baHandle = document.getElementById('baHandle');
+    baRange.addEventListener('input', () => {
+      const pct = Number(baRange.value);
+      baBeforeWrap.style.clipPath = 'inset(0 ' + (100 - pct) + '% 0 0)';
+      baHandle.style.left = pct + '%';
     });
 
-    document.querySelectorAll('.hero-case-btn, .hero-case-pill').forEach(btn => {
-      btn.addEventListener('click', () => renderHeroCase(Number(btn.dataset.case)));
-    });
-
-    const lightingToggleBtn = document.getElementById('lightingToggleBtn');
-    const heroStageImg = document.getElementById('heroStageImg');
-    const fsStageImg = document.getElementById('fsStageImg');
-    const fsModal = document.getElementById('stageFullscreenModal');
-    const heroStageOpenBtn = document.getElementById('heroStageOpenBtn');
-
-    function applyLightingMode(idx) {
-      currentFilterIdx = (idx + LIGHTING_MODES.length) % LIGHTING_MODES.length;
-      const mode = LIGHTING_MODES[currentFilterIdx];
-      const label = I18N[currentLang][mode.key];
-      const step = (currentFilterIdx + 1) + '/' + LIGHTING_MODES.length;
-
-      LIGHTING_MODES.forEach(m => {
-        heroStageImg.classList.toggle(m.cls, m.cls === mode.cls);
-        fsStageImg.classList.toggle(m.cls, m.cls === mode.cls);
+    // AI Preview controls
+    const aiPreviewImg = document.getElementById('aiPreviewImg');
+    const aiScanOverlay = document.getElementById('aiScanOverlay');
+    const aiStatusTag = document.getElementById('aiStatusTag');
+    document.querySelectorAll('.ai-lot-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentAiLot = Number(btn.dataset.lot);
+        document.querySelectorAll('.ai-lot-btn').forEach((b, i) => {
+          const active = i === currentAiLot;
+          b.classList.toggle('border-[#D49B54]', active); b.classList.toggle('bg-[#D49B54]/15', active); b.classList.toggle('text-[#D49B54]', active); b.classList.toggle('font-medium', active);
+          b.classList.toggle('border-[#EFECE4]/15', !active); b.classList.toggle('bg-[#141B17]', !active); b.classList.toggle('text-[#EFECE4]/80', !active);
+        });
       });
+    });
+    document.querySelectorAll('.ai-style-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentAiStyle = Number(btn.dataset.style);
+        document.querySelectorAll('.ai-style-btn').forEach((b, i) => {
+          const active = i === currentAiStyle;
+          b.classList.toggle('border-[#D49B54]', active); b.classList.toggle('bg-[#D49B54]/15', active); b.classList.toggle('text-[#D49B54]', active); b.classList.toggle('font-medium', active);
+          b.classList.toggle('border-[#EFECE4]/15', !active); b.classList.toggle('bg-[#141B17]', !active); b.classList.toggle('text-[#EFECE4]/80', !active);
+        });
+      });
+    });
+    document.getElementById('aiGenerateBtn').addEventListener('click', () => {
+      aiStatusTag.textContent = I18N[currentLang].aiScanningTag;
+      aiScanOverlay.classList.remove('hidden');
+      const scanLine = aiScanOverlay.querySelector('.scan-line');
+      scanLine.style.animation = 'none';
+      void scanLine.offsetWidth;
+      scanLine.style.animation = '';
+      setTimeout(() => {
+        aiPreviewImg.src = HERO_CASES[(currentAiStyle + currentAiLot) % HERO_CASES.length].img;
+        aiScanOverlay.classList.add('hidden');
+        aiStatusTag.textContent = I18N[currentLang].aiReadyTag;
+      }, 900);
+    });
+    document.getElementById('aiUnlockForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('aiUnlockEmail').value.trim();
+      const confirm = document.getElementById('aiUnlockConfirm');
+      confirm.textContent = I18N[currentLang].aiUnlockedMsg + email;
+      confirm.classList.remove('hidden');
+      document.getElementById('aiUnlockEmail').value = '';
+    });
+    document.getElementById('aiPaidUnlockBtn').addEventListener('click', () => showToast(I18N[currentLang].aiPaidToast));
 
-      document.getElementById('lightingToggleLabel').textContent = label;
-      document.getElementById('lightingStepIndicator').textContent = step;
-      document.getElementById('fsLightingLabel').textContent = label;
-      document.getElementById('fsLightingStep').textContent = step;
+    // Booking 3-step form
+    function showBookingStep(step) {
+      [1, 2, 3].forEach(n => {
+        document.getElementById('bkPanel' + n)?.classList.toggle('hidden', n !== step);
+        const ind = document.getElementById('bkInd' + n);
+        ind.classList.toggle('bg-[#D49B54]', n === step);
+        ind.classList.toggle('text-[#0E1310]', n === step);
+        ind.classList.toggle('font-medium', n === step);
+        ind.classList.toggle('bg-[#0E1310]', n !== step);
+        ind.classList.toggle('text-[#A9B2AA]', n !== step);
+      });
+      document.getElementById('bkForm3').classList.toggle('hidden', step !== 3);
+      document.getElementById('bkSuccess').classList.add('hidden');
     }
-
-    lightingToggleBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      applyLightingMode(currentFilterIdx + 1);
+    document.querySelectorAll('.bk-scope-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectedScope = btn.dataset.scope;
+        document.querySelectorAll('.bk-scope-btn').forEach(b => {
+          const active = b === btn;
+          b.classList.toggle('border-[#D49B54]', active); b.classList.toggle('bg-[#D49B54]/12', active);
+          b.classList.toggle('border-[#EFECE4]/15', !active); b.classList.toggle('bg-[#0E1310]', !active);
+        });
+      });
     });
-
-    document.getElementById('fsLightingBtn').addEventListener('click', (e) => {
-      e.stopPropagation();
-      applyLightingMode(currentFilterIdx + 1);
+    document.querySelectorAll('.bk-budget-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectedBudget = btn.dataset.budget;
+        document.querySelectorAll('.bk-budget-btn').forEach(b => {
+          const active = b === btn;
+          b.classList.toggle('border-[#D49B54]', active); b.classList.toggle('bg-[#D49B54]/12', active);
+          b.classList.toggle('border-[#EFECE4]/15', !active); b.classList.toggle('bg-[#0E1310]', !active);
+        });
+      });
     });
+    document.getElementById('bkNext1').addEventListener('click', () => showBookingStep(2));
+    document.getElementById('bkBack2').addEventListener('click', () => showBookingStep(1));
+    document.getElementById('bkNext2').addEventListener('click', () => showBookingStep(3));
+    document.getElementById('bkBack3').addEventListener('click', () => showBookingStep(2));
+    document.getElementById('bkForm3').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('bkName').value.trim();
+      const suburb = document.getElementById('bkSuburb').value.trim();
+      const dict = I18N[currentLang];
+      document.getElementById('bkForm3').classList.add('hidden');
+      document.getElementById('bkSuccessTitle').textContent = dict.bkSuccessTitlePrefix + name;
+      document.getElementById('bkSuccessMsg').textContent = dict.bkSuccessMsgTemplate
+        .replace('{suburb}', suburb)
+        .replace('{scope}', selectedScope)
+        .replace('{budget}', selectedBudget);
+      document.getElementById('bkSuccess').classList.remove('hidden');
+    });
+    document.getElementById('bkResetBtn').addEventListener('click', () => showBookingStep(1));
 
+    // Lighting & Fullscreen Lightbox
+    const fsModal = document.getElementById('stageFullscreenModal');
     function openFullscreenStage() {
       renderHeroCase(currentCaseIdx);
       applyLightingMode(currentFilterIdx);
       fsModal.classList.remove('hidden');
       document.body.style.overflow = 'hidden';
-      try {
-        if (fsModal.requestFullscreen && !document.fullscreenElement) {
-          fsModal.requestFullscreen().catch(() => {});
-        }
-      } catch (e) {}
+      try { if (fsModal.requestFullscreen && !document.fullscreenElement) fsModal.requestFullscreen().catch(() => {}); } catch (e) {}
     }
-
     function closeFullscreenStage() {
       fsModal.classList.add('hidden');
       document.body.style.overflow = '';
-      try {
-        if (document.fullscreenElement && document.exitFullscreen) {
-          document.exitFullscreen().catch(() => {});
-        }
-      } catch (e) {}
+      try { if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {}); } catch (e) {}
     }
-
-    heroStageOpenBtn.addEventListener('click', openFullscreenStage);
-    heroStageOpenBtn.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        openFullscreenStage();
-      }
-    });
+    document.getElementById('lightingToggleBtn').addEventListener('click', (e) => { e.stopPropagation(); applyLightingMode(currentFilterIdx + 1); });
+    document.getElementById('fsLightingBtn').addEventListener('click', (e) => { e.stopPropagation(); applyLightingMode(currentFilterIdx + 1); });
+    document.getElementById('heroStageOpenBtn').addEventListener('click', openFullscreenStage);
+    document.getElementById('heroStageOpenBtn').addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openFullscreenStage(); } });
     document.getElementById('closeFullscreenBtn').addEventListener('click', closeFullscreenStage);
-    fsModal.addEventListener('click', (e) => {
-      if (e.target === fsModal || e.target.id === 'fsViewport') closeFullscreenStage();
+
+    // Concierge drawer
+    const conciergeDrawer = document.getElementById('conciergeDrawer');
+    document.getElementById('conciergeOpenBtn').addEventListener('click', () => conciergeDrawer.classList.remove('hidden'));
+    document.getElementById('conciergeCloseBtn').addEventListener('click', () => conciergeDrawer.classList.add('hidden'));
+    document.querySelectorAll('.concierge-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        const text = chip.textContent;
+        appendConciergeMsg('user', text);
+        appendConciergeMsg('studio', CONCIERGE_QA[currentLang][chip.dataset.q]);
+      });
+    });
+    document.getElementById('conciergeForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('conciergeInput');
+      const val = input.value.trim();
+      if (!val) return;
+      appendConciergeMsg('user', val);
+      appendConciergeMsg('studio', answerConcierge(val));
+      input.value = '';
     });
 
+    // Dossier Modal, Mobile Nav & Login toast
     const mobileMenuDrawer = document.getElementById('mobileMenuDrawer');
-    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
-      mobileMenuDrawer.classList.toggle('hidden');
-    });
-    document.querySelectorAll('.mobile-nav-link').forEach(link => {
-      link.addEventListener('click', () => mobileMenuDrawer.classList.add('hidden'));
-    });
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => mobileMenuDrawer.classList.toggle('hidden'));
+    document.querySelectorAll('.mobile-nav-link').forEach(link => link.addEventListener('click', () => mobileMenuDrawer.classList.add('hidden')));
 
     const dossierModal = document.getElementById('dossierModal');
-    document.querySelectorAll('.open-dossier-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        renderDossierModal(Number(btn.dataset.dossier));
-        dossierModal.classList.remove('hidden');
-      });
-    });
+    document.querySelectorAll('.open-dossier-btn').forEach(btn => btn.addEventListener('click', () => { renderDossierModal(Number(btn.dataset.dossier)); dossierModal.classList.remove('hidden'); }));
     document.getElementById('closeDossierBtn').addEventListener('click', () => dossierModal.classList.add('hidden'));
-    dossierModal.addEventListener('click', (e) => {
-      if (e.target === dossierModal) dossierModal.classList.add('hidden');
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        dossierModal.classList.add('hidden');
-        closeFullscreenStage();
-      }
-    });
+    dossierModal.addEventListener('click', (e) => { if (e.target === dossierModal) dossierModal.classList.add('hidden'); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { dossierModal.classList.add('hidden'); closeFullscreenStage(); conciergeDrawer.classList.add('hidden'); } });
 
-    const bindToast = (id, key) => {
-      const el = document.getElementById(id);
-      if (el) el.addEventListener('click', () => {
-        mobileMenuDrawer.classList.add('hidden');
-        showToast(I18N[currentLang][key]);
-      });
-    };
-    bindToast('heroAiCta', 'toastAi');
-    bindToast('heroMeasureCta', 'toastMeasure');
-    bindToast('headerBookBtn', 'toastMeasure');
-    bindToast('clientPortalBtn', 'toastPortal');
-    bindToast('drawerLoginBtn', 'toastPortal');
-    bindToast('drawerBookBtn', 'toastMeasure');
-    bindToast('mobileBarAiBtn', 'toastAi');
-    bindToast('mobileBarBookBtn', 'toastMeasure');
+    ['clientPortalBtn', 'drawerLoginBtn'].forEach(id => {
+      document.getElementById(id)?.addEventListener('click', () => { mobileMenuDrawer.classList.add('hidden'); showToast(I18N[currentLang].toastPortal); });
+    });
 
     document.querySelectorAll("img[data-asset]").forEach(img => { img.src = ASSETS[img.dataset.asset]; });
     applyLanguage(currentLang);
