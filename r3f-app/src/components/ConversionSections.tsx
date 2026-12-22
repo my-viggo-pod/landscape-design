@@ -123,7 +123,7 @@ export const ConversionSections: React.FC<ConversionProps> = ({
   return (
     <>
       {/* Before / After Transformation Slider */}
-      <section id="transformation" className="py-16 sm:py-24 border-b border-[#EFECE4]/10">
+      <section id="transformation" className="scroll-mt-16 py-16 sm:py-24 border-b border-[#EFECE4]/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-8">
           <div className="max-w-2xl space-y-2.5 mb-10">
             <h2 className="font-serif-au text-[36px] sm:text-[50px] leading-[1.06] text-[#EFECE4]">
@@ -183,7 +183,7 @@ export const ConversionSections: React.FC<ConversionProps> = ({
       </section>
 
       {/* AI 30-Second Yard Preview + $19 AUD 4K & BOM Pack */}
-      <section id="ai-preview" className="py-16 sm:py-24 border-b border-[#EFECE4]/10 bg-[#101613]">
+      <section id="ai-preview" className="scroll-mt-16 py-16 sm:py-24 border-b border-[#EFECE4]/10 bg-[#101613]">
         <div className="max-w-7xl mx-auto px-4 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-5 space-y-5">
             <h2 className="font-serif-au text-[36px] sm:text-[48px] leading-[1.06] text-[#EFECE4]">
@@ -297,7 +297,7 @@ export const ConversionSections: React.FC<ConversionProps> = ({
       </section>
 
       {/* 4-Step Process & Client Reviews */}
-      <section id="process" className="py-16 sm:py-24 border-b border-[#EFECE4]/10">
+      <section id="process" className="scroll-mt-16 py-16 sm:py-24 border-b border-[#EFECE4]/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-12">
           <div className="max-w-2xl space-y-2.5">
             <h2 className="font-serif-au text-[36px] sm:text-[50px] leading-[1.06] text-[#EFECE4]">
@@ -379,7 +379,7 @@ export const ConversionSections: React.FC<ConversionProps> = ({
       </section>
 
       {/* Static 3-Step Booking Wizard */}
-      <section id="booking" className="py-16 sm:py-24 border-b border-[#EFECE4]/10 bg-[#101613]">
+      <section id="booking" className="scroll-mt-16 py-16 sm:py-24 border-b border-[#EFECE4]/10 bg-[#101613]">
         <div className="max-w-3xl mx-auto px-4 sm:px-8">
           <div className="rounded-2xl border border-[#EFECE4]/12 bg-[#141B17] p-6 sm:p-10 space-y-6">
             <div className="flex items-center justify-between gap-4">
@@ -532,7 +532,7 @@ export const ConversionSections: React.FC<ConversionProps> = ({
 
       {/* 24/7 AI Concierge Drawer */}
       {conciergeOpen && (
-        <div className="fixed inset-0 z-50 flex justify-end bg-black/60 backdrop-blur-sm">
+        <div onWheel={(e) => e.stopPropagation()} className="fixed inset-0 z-50 flex justify-end bg-black/60 backdrop-blur-sm overscroll-contain">
           <div className="w-full max-w-md bg-[#111714] border-l border-[#EFECE4]/15 h-full flex flex-col">
             <div className="p-4 border-b border-[#EFECE4]/12 flex items-center justify-between">
               <div className="flex items-center gap-2 text-[#EFECE4] font-medium">
@@ -547,7 +547,7 @@ export const ConversionSections: React.FC<ConversionProps> = ({
                 <X className="w-4 h-4" />
               </button>
             </div>
-            <div className="flex-1 overflow-y-auto p-4 space-y-3">
+            <div className="flex-1 overflow-y-auto overscroll-contain p-4 space-y-3">
               {messages.map((m, i) => (
                 <div
                   key={i}
@@ -582,7 +582,7 @@ export const ConversionSections: React.FC<ConversionProps> = ({
 
       {/* B2B Pricing & Client Portal Modal */}
       {pricingOpen && (
-        <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div onWheel={(e) => e.stopPropagation()} className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 overscroll-contain">
           <div className="w-full max-w-2xl rounded-2xl bg-[#111714] border border-[#EFECE4]/15 p-6 sm:p-8 space-y-6">
             <div className="flex items-start justify-between gap-4">
               <div>

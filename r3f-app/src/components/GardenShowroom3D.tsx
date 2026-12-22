@@ -265,6 +265,14 @@ export const GardenShowroom3D: React.FC<ShowroomProps> = ({
 
   useEffect(() => {
     if (!open) return;
+    const isHttpOrigin =
+      typeof window !== 'undefined' &&
+      (window.location.protocol === 'http:' || window.location.protocol === 'https:');
+    const isRelativeUrl = project.glbUrl.startsWith('/');
+    if (isRelativeUrl && !isHttpOrigin) {
+      setGlbAvailable(false);
+      return;
+    }
     let alive = true;
     fetch(project.glbUrl, { method: 'HEAD' })
       .then((res) => {
@@ -295,7 +303,7 @@ export const GardenShowroom3D: React.FC<ShowroomProps> = ({
       ref={containerRef}
       role="dialog"
       aria-modal="true"
-      className="fixed inset-0 z-50 bg-[#0A0E0C] overflow-hidden"
+      onWheel={(e) => e.stopPropagation()} className="fixed inset-0 z-50 bg-[#0A0E0C] overflow-hidden overscroll-contain"
     >
       {/* Fullscreen Viewport */}
       <div className="absolute inset-0 w-full h-full">

@@ -1,16 +1,21 @@
-import React, { useState } from 'react';
-import { MessageSquare, ArrowUpRight, Box, ShieldCheck } from 'lucide-react';
+import React, { Suspense, lazy, useEffect, useState } from 'react';
+import { ArrowLeft, ArrowUpRight, Box, MessageSquare, ShieldCheck } from 'lucide-react';
 import { SITE_CONFIG, type Lang } from './config/site.config';
 import { ParallaxHeroStage } from './components/ParallaxHeroStage';
-import { ExplodedLayers3D } from './components/ExplodedLayers3D';
+import { ExplodedLayersMaskCard } from './components/ExplodedLayersMaskCard';
 import { GardenShowroom3D } from './components/GardenShowroom3D';
 import { ConversionSections } from './components/ConversionSections';
+
+const LazyExplodedLayers3D = lazy(() =>
+  import('./components/ExplodedLayers3D').then((m) => ({ default: m.ExplodedLayers3D }))
+);
 
 export function App() {
   const [lang, setLang] = useState<Lang>('en');
   const [projectIndex, setProjectIndex] = useState(0);
   const [lightingIndex, setLightingIndex] = useState(0);
   const [showroomOpen, setShowroomOpen] = useState(false);
+  const [explodedOpen, setExplodedOpen] = useState(false);
   const [conciergeOpen, setConciergeOpen] = useState(false);
   const [pricingOpen, setPricingOpen] = useState(false);
 
@@ -21,8 +26,52 @@ export function App() {
     setLightingIndex((prev) => (prev + 1) % SITE_CONFIG.lightingModes.length);
   };
 
+  // Lock outer page scrolling whenever any fullscreen 3D view, drawer, or modal is active
+  useEffect(() => {
+    const overlayActive = showroomOpen || explodedOpen || conciergeOpen || pricingOpen;
+    document.body.dataset.modalOpen = overlayActive ? 'true' : 'false';
+    if (overlayActive) {
+      document.documentElement.style.overflow = 'hidden';
+      document.body.style.overflow = 'hidden';
+      document.documentElement.style.overscrollBehavior = 'none';
+    } else {
+      document.documentElement.style.overflow = '';
+      document.body.style.overflow = '';
+      document.documentElement.style.overscrollBehavior = '';
+    }
+    return () => {
+      document.body.dataset.modalOpen = 'false';
+      document.documentElement.style.overflow = '';
+      document.body.style.overflow = '';
+      document.documentElement.style.overscrollBehavior = '';
+    };
+  }, [showroomOpen, explodedOpen, conciergeOpen, pricingOpen]);
+
+  // Esc key closes fullscreen exploded overlay
+  useEffect(() => {
+    if (!explodedOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setExplodedOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [explodedOpen]);
+
   const scrollToSection = (id: string) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+    window.dispatchEvent(new CustomEvent('release-scroll-lock'));
+    if (id === 'top') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    const target = document.getElementById(id);
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
+  const handleAnchorClick = (id: string) => (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    scrollToSection(id);
   };
 
   return (
@@ -30,18 +79,34 @@ export function App() {
       {/* Header */}
       <header className="sticky top-0 z-40 bg-[#0E1310]/85 backdrop-blur-md border-b border-[#EFECE4]/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-4">
-          <a href="#top" className="font-serif-au text-[23px] text-[#EFECE4] tracking-wide">
+          <a
+            href="#top"
+            onClick={handleAnchorClick('top')}
+            className="font-serif-au text-[23px] text-[#EFECE4] tracking-wide"
+          >
             {SITE_CONFIG.brand.name}
           </a>
 
           <nav className="hidden md:flex items-center gap-7 text-[13.5px] text-[#A9B2AA]">
-            <a href="#selected-works" className="hover:text-[#EFECE4] transition">
+            <a
+              href="#selected-works"
+              onClick={handleAnchorClick('selected-works')}
+              className="hover:text-[#EFECE4] transition"
+            >
               {lang === 'en' ? 'Works' : '精选作品'}
             </a>
-            <a href="#engineering-layers" className="hover:text-[#EFECE4] transition">
+            <a
+              href="#engineering-layers"
+              onClick={handleAnchorClick('engineering-layers')}
+              className="hover:text-[#EFECE4] transition"
+            >
               {lang === 'en' ? '3D Engineering' : '三维工艺'}
             </a>
-            <a href="#ai-preview" className="hover:text-[#EFECE4] transition">
+            <a
+              href="#ai-preview"
+              onClick={handleAnchorClick('ai-preview')}
+              className="hover:text-[#EFECE4] transition"
+            >
               {lang === 'en' ? 'AI Preview' : 'AI 预览'}
             </a>
             <button
@@ -168,7 +233,7 @@ export function App() {
         </section>
 
         {/* Selected Works Gallery */}
-        <section id="selected-works" className="py-16 sm:py-24 border-b border-[#EFECE4]/10">
+        <section id="selected-works" className="py-16 sm:py-24 border-b border-[#EFECE4]/10 scroll-mt-16">
           <div className="max-w-7xl mx-auto px-4 sm:px-8">
             <div className="max-w-2xl space-y-2.5 mb-10">
               <h2 className="font-serif-au text-[36px] sm:text-[50px] leading-[1.06] text-[#EFECE4]">
@@ -223,8 +288,8 @@ export function App() {
           </div>
         </section>
 
-        {/* Pillar 2: Scroll-Driven 3D Isometric Exploded Engineering View */}
-        <ExplodedLayers3D lang={lang} />
+        {/* Pillar 2: Lightweight Mask Card -> Standalone Page or Fullscreen Overlay */}
+        <ExplodedLayersMaskCard lang={lang} onOpenExploded={() => setExplodedOpen(true)} />
 
         {/* Conversion Sections + Modals */}
         <ConversionSections
@@ -272,6 +337,42 @@ export function App() {
           {lang === 'en' ? 'Book Site Walk' : '预约勘测'}
         </button>
       </div>
+
+      {/* Pillar 2 Fallback Fullscreen Overlay (active in single-file / Canvas preview) */}
+      {explodedOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          className="fixed inset-0 z-50 w-screen h-[100svh] overflow-hidden bg-[#090E0B] text-[#EFECE4]"
+        >
+          <div className="pointer-events-none fixed top-4 left-4 sm:top-6 sm:left-8 z-50 flex items-center gap-2.5">
+            <button
+              type="button"
+              onClick={() => setExplodedOpen(false)}
+              className="pointer-events-auto inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#0E1310]/85 hover:bg-[#0E1310] backdrop-blur-md border border-[#EFECE4]/20 hover:border-[#D49B54] text-[12.5px] font-medium text-[#EFECE4] transition shadow-lg"
+            >
+              <ArrowLeft className="w-3.5 h-3.5 text-[#D49B54]" />
+              <span>{lang === 'en' ? 'Back to Landing' : '返回落地页'}</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setLang(lang === 'en' ? 'zh' : 'en')}
+              className="pointer-events-auto px-3 py-2 rounded-xl bg-[#0E1310]/85 hover:bg-[#0E1310] backdrop-blur-md border border-[#EFECE4]/20 hover:border-[#D49B54] text-[12px] font-medium text-[#EFECE4] transition shadow-lg"
+            >
+              {lang === 'en' ? '中文' : 'EN'}
+            </button>
+          </div>
+          <Suspense
+            fallback={
+              <div className="w-full h-full flex items-center justify-center text-[14px] text-[#A9B2AA]">
+                {lang === 'en' ? 'Loading 3D Exploded Engineering View...' : '正在加载 3D 五层施工拆解...'}
+              </div>
+            }
+          >
+            <LazyExplodedLayers3D lang={lang} standalone />
+          </Suspense>
+        </div>
+      )}
 
       {/* Pillar 3: Fullscreen R3F + Drei 3D Garden Showroom */}
       <GardenShowroom3D

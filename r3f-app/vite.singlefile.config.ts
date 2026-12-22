@@ -4,6 +4,9 @@ import { viteSingleFile } from 'vite-plugin-singlefile';
 
 export default defineConfig({
   plugins: [react(), viteSingleFile()],
+  define: {
+    __SINGLEFILE__: true,
+  },
   build: {
     outDir: 'dist-single',
     emptyOutDir: true,
