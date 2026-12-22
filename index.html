@@ -2,8 +2,8 @@
 <html lang="en-AU">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EUCALYPTUS &amp; STONE — Australian Architectural Landscapes (v2 · Front 40% UI)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>EUCALYPTUS &amp; STONE — Australian Architectural Landscapes (v2 · Mobile &amp; Cross-OS Polished)</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -16,7 +16,6 @@
       --ink-oat: #EFECE4;
       --ink-muted: #A1ABA3;
       --accent-amber: #D49B54;
-      --accent-amber-soft: rgba(212, 155, 84, 0.14);
       --line-hairline: rgba(239, 236, 228, 0.11);
       color-scheme: dark;
     }
@@ -44,27 +43,23 @@
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
       text-rendering: optimizeLegibility;
-      font-feature-settings: "kern" 1, "liga" 1;
+      -webkit-tap-highlight-color: transparent;
     }
 
-    /* Unified thin dark scrollbar (eliminates Windows 17px white scrollbar jump) */
-    ::-webkit-scrollbar {
-      width: 8px;
-      height: 8px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #0E1310;
-    }
+    /* Unified thin dark scrollbar (Windows & macOS parity) */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #0E1310; }
     ::-webkit-scrollbar-thumb {
       background: rgba(212, 155, 84, 0.32);
       border-radius: 9999px;
       border: 2px solid #0E1310;
     }
-    ::-webkit-scrollbar-thumb:hover {
-      background: rgba(212, 155, 84, 0.55);
-    }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(212, 155, 84, 0.55); }
 
-    /* Unified accessible focus ring across Windows Chrome/Edge & macOS Safari */
+    /* Hide horizontal scrollbar on mobile case pill scroller */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
     :focus-visible {
       outline: 2px solid var(--accent-amber);
       outline-offset: 2px;
@@ -74,6 +69,7 @@
       font-family: inherit;
       -webkit-appearance: none;
       appearance: none;
+      touch-action: manipulation;
     }
 
     .font-serif-au {
@@ -84,7 +80,7 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* CJK typography refinement when switched to zh-CN (tighten excessive EN uppercase tracking) */
+    /* CJK typography refinement */
     html[lang="zh-CN"] .cjk-tracking-reset {
       letter-spacing: 0.04em !important;
       text-transform: none !important;
@@ -94,74 +90,86 @@
       letter-spacing: 0.01em;
     }
 
-    /* Glass blur with solid fallback for Windows software-rendered GPUs */
     .glass-dark {
-      background-color: rgba(14, 19, 16, 0.90);
+      background-color: rgba(14, 19, 16, 0.92);
       -webkit-backdrop-filter: blur(12px);
       backdrop-filter: blur(12px);
     }
 
-    /* Atmospheric twilight firelight radial glow */
     .twilight-aura {
       background:
         radial-gradient(circle at 75% 32%, rgba(212, 155, 84, 0.13), transparent 52%),
         radial-gradient(circle at 18% 78%, rgba(47, 66, 56, 0.24), transparent 50%);
     }
 
-    /* Hero stage fluid height (fits Windows 125%/150% DPI laptops & macOS Retina alike) */
-    .hero-stage-height {
-      height: clamp(360px, 56vh, 540px);
+    /* Hero stage fluid height on desktop; compact dedicated frame on mobile */
+    .hero-stage-img-wrap {
+      height: 250px;
+    }
+    @media (min-width: 640px) {
+      .hero-stage-img-wrap { height: 360px; }
+    }
+    @media (min-width: 1024px) {
+      .hero-stage-img-wrap { height: clamp(380px, 54vh, 520px); }
     }
 
-    /* Subtle hero lighting filter transitions */
     .hero-img-stage {
-      transition: filter 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: filter 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
       will-change: filter, transform;
     }
-    .hero-mode-day {
-      filter: brightness(1.16) contrast(1.03) saturate(1.06);
+    .hero-mode-day { filter: brightness(1.16) contrast(1.03) saturate(1.06); }
+    .hero-mode-dusk { filter: brightness(0.92) contrast(1.08) saturate(0.96); }
+
+    .depth-card {
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease;
     }
-    .hero-mode-dusk {
-      filter: brightness(0.92) contrast(1.08) saturate(0.96);
+    .depth-card:hover { border-color: rgba(212, 155, 84, 0.42); }
+    .depth-card-img { transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1); }
+    @media (hover: hover) {
+      .depth-card:hover .depth-card-img { transform: scale(1.045); }
     }
 
-    /* 2.5D depth card hover */
-    .depth-card {
-      transform-style: preserve-3d;
-      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease;
-    }
-    .depth-card:hover {
-      border-color: rgba(212, 155, 84, 0.42);
-    }
-    .depth-card-img {
-      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .depth-card:hover .depth-card-img {
-      transform: scale(1.045);
+    /* Safe-area bottom bar padding for iPhone notch/home bar */
+    .safe-bottom-bar {
+      padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
     }
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .hero-img-stage, .depth-card, .depth-card-img { transition: none !important; }
-      .reveal-hero { animation: none !important; }
     }
 
-    @keyframes gentleReveal {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .reveal-hero {
-      animation: gentleReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-
-    /* 390px Mobile Simulation Frame */
+    /* ======================================================================
+       TRUE 390px MOBILE SIMULATOR OVERRIDES
+       Forces genuine mobile layout even when previewed on a 1440px desktop!
+       ====================================================================== */
     .mobile-sim-frame {
-      max-width: 404px;
-      margin: 20px auto 48px;
-      border: 7px solid #242C27;
-      border-radius: 36px;
-      box-shadow: 0 32px 90px rgba(0, 0, 0, 0.7);
-      overflow: hidden;
+      max-width: 390px;
+      margin: 18px auto 48px;
+      border: 8px solid #222A25;
+      border-radius: 38px;
+      box-shadow: 0 32px 90px rgba(0, 0, 0, 0.75);
+      overflow-x: hidden;
+      overflow-y: auto;
+      max-height: calc(100vh - 76px);
+      position: relative;
+      background: #0E1310;
+    }
+    .mobile-sim-frame .desktop-only { display: none !important; }
+    .mobile-sim-frame .mobile-only { display: flex !important; }
+    .mobile-sim-frame .mobile-only-block { display: block !important; }
+    .mobile-sim-frame .mobile-grid-1 { grid-template-columns: repeat(1, minmax(0, 1fr)) !important; }
+    .mobile-sim-frame .mobile-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+    .mobile-sim-frame .hero-stage-img-wrap { height: 235px !important; }
+    .mobile-sim-frame .mobile-h1 { font-size: 32px !important; line-height: 1.1 !important; }
+    .mobile-sim-frame .mobile-h2 { font-size: 28px !important; line-height: 1.15 !important; }
+    .mobile-sim-frame .mobile-pad { padding-left: 16px !important; padding-right: 16px !important; }
+    .mobile-sim-frame .mobile-hero-order-visual { order: 1 !important; }
+    .mobile-sim-frame .mobile-hero-order-copy { order: 2 !important; }
+    .mobile-sim-frame .mobile-sticky-bar {
+      display: flex !important;
+      position: sticky !important;
+      bottom: 0 !important;
     }
   </style>
 </head>
@@ -169,13 +177,13 @@
 
   <!-- DISCREET v2 REVIEW BAR -->
   <div id="v2ReviewBar" class="sticky top-0 z-50 glass-dark border-b border-white/10">
-    <div class="max-w-7xl mx-auto px-4 py-2 flex flex-wrap items-center justify-between gap-2 text-[11px]">
-      <div class="flex items-center gap-2">
-        <span class="px-2 py-0.5 rounded bg-[#D49B54] text-[#0E1310] font-mono-au font-semibold">v2 · 40% UI</span>
-        <span data-i18n="reviewBarDesc" class="text-[#EFECE4]/85">Mainline Theme C · EN/ZH i18n &amp; Win/macOS Cross-OS Parity</span>
+    <div class="max-w-7xl mx-auto px-3.5 sm:px-4 py-2 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="px-2 py-0.5 rounded bg-[#D49B54] text-[#0E1310] font-mono-au font-semibold shrink-0">v2 · 40% UI</span>
+        <span data-i18n="reviewBarDesc" class="text-[#EFECE4]/85 truncate">Mainline Theme C · Mobile-First + EN/ZH + Win/macOS</span>
       </div>
-      <div class="flex items-center gap-2">
-        <button type="button" id="toggleMobileSimBtn" class="px-2.5 py-1 rounded border border-white/20 font-mono-au text-[#EFECE4]/85 hover:bg-white/10 transition">
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button type="button" id="toggleMobileSimBtn" class="px-2.5 py-1 rounded border border-white/20 font-mono-au text-[#EFECE4]/90 hover:bg-white/10 transition">
           Viewport: Desktop
         </button>
         <button type="button" id="hideReviewBarBtn" class="px-2 py-1 rounded text-[#A1ABA3] hover:text-[#EFECE4] font-mono-au transition">
@@ -186,34 +194,36 @@
   </div>
 
   <!-- MAIN SITE SHELL -->
-  <div id="siteShell" class="transition-all duration-300">
+  <div id="siteShell" class="transition-all duration-300 pb-20 sm:pb-0">
 
-    <!-- 01. TOP GEO & AVAILABILITY STRIP + HEADER NAVIGATION -->
+    <!-- 01. TOP GEO & AVAILABILITY STRIP (Clean single-line compact on mobile) -->
     <div class="bg-[#131916] border-b border-[#EFECE4]/10">
-      <div class="max-w-7xl mx-auto px-5 sm:px-8 py-2 flex flex-wrap items-center justify-between gap-2 font-mono-au text-[10px] tracking-[0.18em] uppercase text-[#A1ABA3] cjk-tracking-reset">
-        <div class="flex items-center gap-2">
-          <span class="w-1.5 h-1.5 rounded-full bg-[#D49B54]"></span>
-          <span data-i18n="geoStrip">SYDNEY NORTH SHORE · BYRON BAY · MORNINGTON PENINSULA</span>
+      <div class="max-w-7xl mx-auto px-4 sm:px-8 mobile-pad py-2 flex items-center justify-between gap-2 font-mono-au text-[10px] tracking-[0.14em] sm:tracking-[0.18em] uppercase text-[#A1ABA3] cjk-tracking-reset">
+        <div class="flex items-center gap-1.5 min-w-0">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#D49B54] shrink-0"></span>
+          <span data-i18n="geoStripDesktop" class="hidden sm:inline desktop-only truncate">SYDNEY NORTH SHORE · BYRON BAY · MORNINGTON PENINSULA</span>
+          <span data-i18n="geoStripMobile" class="sm:hidden mobile-only-block truncate">SYDNEY · BYRON · MORNINGTON</span>
         </div>
-        <span data-i18n="slotStrip" class="text-[#D49B54]">Q1 2027 BUILD SLOTS: 2 REMAINING</span>
+        <span data-i18n="slotStrip" class="text-[#D49B54] shrink-0">Q1 2027: 2 SLOTS</span>
       </div>
     </div>
 
+    <!-- HEADER NAVIGATION (Uncrowded on 390px: Brand + EN/中文 + 44px Hamburger) -->
     <header class="sticky top-0 z-40 glass-dark border-b border-[#EFECE4]/10">
-      <div class="max-w-7xl mx-auto px-5 sm:px-8 py-3.5 flex items-center justify-between gap-4">
+      <div class="max-w-7xl mx-auto px-4 sm:px-8 mobile-pad py-3 sm:py-3.5 flex items-center justify-between gap-2">
         <!-- Brand Mark -->
-        <a href="#hero-sanctuary" class="flex items-center gap-3 group shrink-0">
-          <div class="w-9 h-9 rounded-full border border-[#D49B54]/60 bg-[#151C18] flex items-center justify-center font-serif-au text-lg text-[#D49B54] group-hover:border-[#D49B54] transition">
+        <a href="#hero-sanctuary" class="flex items-center gap-2.5 group min-w-0">
+          <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-[#D49B54]/60 bg-[#151C18] flex items-center justify-center font-serif-au text-base sm:text-lg text-[#D49B54] shrink-0">
             E
           </div>
-          <div>
-            <div class="font-serif-au text-lg sm:text-xl tracking-wide text-[#EFECE4] leading-none">EUCALYPTUS &amp; STONE</div>
-            <div data-i18n="brandSub" class="font-mono-au text-[9px] tracking-[0.22em] uppercase text-[#A1ABA3] mt-1 cjk-tracking-reset">Architectural Landscape Studio</div>
+          <div class="min-w-0">
+            <div class="font-serif-au text-[15px] sm:text-xl tracking-wide text-[#EFECE4] leading-none truncate">EUCALYPTUS &amp; STONE</div>
+            <div data-i18n="brandSub" class="hidden sm:block desktop-only font-mono-au text-[9px] tracking-[0.22em] uppercase text-[#A1ABA3] mt-1 cjk-tracking-reset">Architectural Landscape Studio</div>
           </div>
         </a>
 
         <!-- Desktop Navigation -->
-        <nav class="hidden lg:flex items-center gap-7 text-xs tracking-[0.14em] uppercase text-[#EFECE4]/75 cjk-tracking-reset">
+        <nav class="hidden lg:flex desktop-only items-center gap-7 text-xs tracking-[0.14em] uppercase text-[#EFECE4]/75 cjk-tracking-reset">
           <a href="#hero-sanctuary" data-i18n="navSanctuaries" class="hover:text-[#D49B54] transition">Sanctuaries</a>
           <a href="#trust-anchors" data-i18n="navCredentials" class="hover:text-[#D49B54] transition">Credentials</a>
           <a href="#parallax-gallery" data-i18n="navWorks" class="hover:text-[#D49B54] transition">Selected Works</a>
@@ -221,21 +231,23 @@
         </nav>
 
         <!-- Actions + i18n Switcher -->
-        <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+        <div class="flex items-center gap-2 shrink-0">
           <!-- EN / 中文 Language Switcher -->
           <div class="inline-flex items-center rounded-md border border-[#EFECE4]/20 bg-[#151C18] p-0.5 text-[11px] font-mono-au" role="group" aria-label="Language Switcher">
             <button type="button" data-lang="en" class="lang-btn px-2 py-1 rounded bg-[#D49B54] text-[#0E1310] font-semibold transition">EN</button>
             <button type="button" data-lang="zh" class="lang-btn px-2 py-1 rounded text-[#EFECE4]/75 hover:text-[#EFECE4] transition">中文</button>
           </div>
 
-          <button type="button" id="clientPortalBtn" data-i18n="btnLogin" class="hidden sm:inline-flex px-3.5 py-2 rounded border border-[#EFECE4]/20 text-[11px] font-mono-au tracking-wider uppercase text-[#EFECE4]/85 hover:border-[#D49B54] hover:text-[#D49B54] transition cjk-tracking-reset">
+          <button type="button" id="clientPortalBtn" data-i18n="btnLogin" class="hidden sm:inline-flex desktop-only px-3.5 py-2 rounded border border-[#EFECE4]/20 text-[11px] font-mono-au tracking-wider uppercase text-[#EFECE4]/85 hover:border-[#D49B54] hover:text-[#D49B54] transition cjk-tracking-reset">
             Client Login
           </button>
-          <button type="button" id="headerBookBtn" data-i18n="btnBook" class="px-3.5 sm:px-4 py-2 rounded bg-[#D49B54] hover:bg-[#E0AC67] text-[#0E1310] text-xs font-semibold tracking-wide transition">
+          <button type="button" id="headerBookBtn" data-i18n="btnBook" class="hidden sm:inline-flex desktop-only px-4 py-2 rounded bg-[#D49B54] hover:bg-[#E0AC67] text-[#0E1310] text-xs font-semibold tracking-wide transition">
             Book Site Measure
           </button>
-          <button type="button" id="mobileMenuBtn" aria-label="Toggle navigation menu" class="lg:hidden p-2 rounded border border-[#EFECE4]/20 text-[#EFECE4]">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+
+          <!-- 44x44px Tap-Friendly Mobile Menu Toggle -->
+          <button type="button" id="mobileMenuBtn" aria-label="Toggle navigation menu" class="lg:hidden mobile-only w-10 h-10 flex items-center justify-center rounded-lg border border-[#EFECE4]/20 text-[#EFECE4] hover:border-[#D49B54] transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
             </svg>
           </button>
@@ -243,56 +255,60 @@
       </div>
 
       <!-- Mobile Dropdown Drawer -->
-      <div id="mobileMenuDrawer" class="hidden lg:hidden border-t border-[#EFECE4]/10 bg-[#131A16] px-5 py-4 space-y-3 text-xs tracking-[0.14em] uppercase cjk-tracking-reset">
-        <a href="#hero-sanctuary" data-i18n="navSanctuaries" class="mobile-nav-link block py-1.5 text-[#EFECE4]/85 hover:text-[#D49B54]">Sanctuaries</a>
-        <a href="#trust-anchors" data-i18n="navCredentials" class="mobile-nav-link block py-1.5 text-[#EFECE4]/85 hover:text-[#D49B54]">Credentials</a>
-        <a href="#parallax-gallery" data-i18n="navWorks" class="mobile-nav-link block py-1.5 text-[#EFECE4]/85 hover:text-[#D49B54]">Selected Works</a>
-        <a href="#v3-boundary" data-i18n="navBuild" class="mobile-nav-link block py-1.5 text-[#EFECE4]/85 hover:text-[#D49B54]">5-Layer Build</a>
+      <div id="mobileMenuDrawer" class="hidden border-t border-[#EFECE4]/10 bg-[#131A16] px-4 py-4 space-y-1 text-xs tracking-[0.14em] uppercase cjk-tracking-reset">
+        <a href="#hero-sanctuary" data-i18n="navSanctuaries" class="mobile-nav-link block py-2.5 px-2 rounded-lg text-[#EFECE4]/90 hover:bg-white/5 hover:text-[#D49B54]">Sanctuaries</a>
+        <a href="#trust-anchors" data-i18n="navCredentials" class="mobile-nav-link block py-2.5 px-2 rounded-lg text-[#EFECE4]/90 hover:bg-white/5 hover:text-[#D49B54]">Credentials</a>
+        <a href="#parallax-gallery" data-i18n="navWorks" class="mobile-nav-link block py-2.5 px-2 rounded-lg text-[#EFECE4]/90 hover:bg-white/5 hover:text-[#D49B54]">Selected Works</a>
+        <a href="#v3-boundary" data-i18n="navBuild" class="mobile-nav-link block py-2.5 px-2 rounded-lg text-[#EFECE4]/90 hover:bg-white/5 hover:text-[#D49B54]">5-Layer Build</a>
+        <div class="pt-3 mt-2 border-t border-[#EFECE4]/10 grid grid-cols-2 gap-2.5">
+          <button type="button" id="drawerLoginBtn" data-i18n="btnLogin" class="py-2.5 rounded-lg border border-[#EFECE4]/20 text-[#EFECE4]/90 font-mono-au text-[11px] text-center">Client Login</button>
+          <button type="button" id="drawerBookBtn" data-i18n="btnBook" class="py-2.5 rounded-lg bg-[#D49B54] text-[#0E1310] font-semibold text-[11px] text-center">Book Site Measure</button>
+        </div>
       </div>
     </header>
 
-    <!-- 02. HERO SECTION — TWILIGHT BUSHLAND SANCTUARY -->
+    <!-- 02. HERO SECTION — MOBILE-OPTIMIZED VISUAL HIERARCHY -->
     <section id="hero-sanctuary" class="relative twilight-aura border-b border-[#EFECE4]/10">
-      <div class="max-w-7xl mx-auto px-5 sm:px-8 pt-8 pb-12 lg:pt-12 lg:pb-18">
+      <div class="max-w-7xl mx-auto px-4 sm:px-8 mobile-pad pt-5 pb-10 sm:pt-10 sm:pb-16 lg:pt-12 lg:pb-18">
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          <!-- Left: Quiet Luxury Editorial Copy & 3-Demo Switcher -->
-          <div class="lg:col-span-5 space-y-5 reveal-hero">
-            <div class="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full border border-[#D49B54]/35 bg-[#151C18]">
+        <div class="grid grid-cols-1 lg:grid-cols-12 mobile-grid-1 gap-6 lg:gap-12 items-center">
+
+          <!-- Left on Desktop / Second on Mobile: Copy, CTAs & Case Switcher -->
+          <div class="lg:col-span-5 order-2 lg:order-1 mobile-hero-order-copy space-y-4 sm:space-y-5">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#D49B54]/35 bg-[#151C18]">
               <span class="w-1.5 h-1.5 rounded-full bg-[#D49B54]"></span>
-              <span data-i18n="heroBadge" class="font-mono-au text-[10px] tracking-[0.2em] uppercase text-[#D49B54] cjk-tracking-reset">Architectural Australian Landscapes</span>
+              <span data-i18n="heroBadge" class="font-mono-au text-[10px] tracking-[0.18em] uppercase text-[#D49B54] cjk-tracking-reset">Architectural Australian Landscapes</span>
             </div>
 
-            <h1 class="font-serif-au text-4xl sm:text-5xl lg:text-[56px] leading-[1.06] font-normal tracking-tight text-[#EFECE4]">
+            <h1 class="font-serif-au text-[34px] sm:text-5xl lg:text-[54px] mobile-h1 leading-[1.08] font-normal tracking-tight text-[#EFECE4]">
               <span data-i18n="heroTitleLine1">Gardens Built for</span>
-              <span data-i18n="heroTitleLine2" class="italic text-[#D49B54] block mt-1">the Hour After Dusk.</span>
+              <span data-i18n="heroTitleLine2" class="italic text-[#D49B54] block mt-0.5">the Hour After Dusk.</span>
             </h1>
 
-            <p data-i18n="heroSubtitle" class="text-sm sm:text-[15px] text-[#A1ABA3] leading-relaxed max-w-lg">
+            <p data-i18n="heroSubtitle" class="text-[13px] sm:text-[15px] text-[#A1ABA3] leading-relaxed max-w-lg">
               Charred Shou Sugi Ban pavilions, sunken architectural firepits, dark basalt reflection pools, and NSW-engineered drainage—visualised for your own lot in 30 seconds before groundbreak.
             </p>
 
-            <!-- Primary & Secondary Conversion Actions -->
-            <div class="flex flex-wrap items-center gap-3 pt-1">
-              <button type="button" id="heroAiCta" data-i18n="heroPrimaryCta" class="px-6 py-3.5 rounded bg-[#D49B54] hover:bg-[#E0AC67] text-[#0E1310] text-xs sm:text-sm font-semibold tracking-wide transition shadow-lg shadow-[#D49B54]/15">
+            <!-- Primary & Secondary Conversion Actions (Full-width 48px touch targets on mobile) -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3 pt-1">
+              <button type="button" id="heroAiCta" data-i18n="heroPrimaryCta" class="min-h-[48px] px-6 py-3 rounded-lg bg-[#D49B54] hover:bg-[#E0AC67] text-[#0E1310] text-sm font-semibold tracking-wide transition shadow-lg shadow-[#D49B54]/15 text-center">
                 Visualise Your Yard in 30s (Free)
               </button>
-              <button type="button" id="heroMeasureCta" data-i18n="heroSecondaryCta" class="px-5 py-3.5 rounded border border-[#EFECE4]/25 hover:border-[#D49B54] text-[#EFECE4] text-xs sm:text-sm tracking-wide transition">
+              <button type="button" id="heroMeasureCta" data-i18n="heroSecondaryCta" class="min-h-[48px] px-5 py-3 rounded-lg border border-[#EFECE4]/25 hover:border-[#D49B54] text-[#EFECE4] text-sm tracking-wide transition text-center">
                 Book Site Measure →
               </button>
             </div>
-            <div data-i18n="heroAssurance" class="font-mono-au text-[11px] text-[#A1ABA3]/85">
+            <div data-i18n="heroAssurance" class="font-mono-au text-[11px] text-[#A1ABA3]/85 text-center sm:text-left">
               No sales call required to preview · 10-year NSW structural warranty
             </div>
 
-            <!-- 3 Core Hero Showcase Switcher -->
-            <div class="pt-4 border-t border-[#EFECE4]/10 space-y-2.5">
+            <!-- Desktop Stacked 3-Case Switcher -->
+            <div class="hidden lg:block desktop-only pt-4 border-t border-[#EFECE4]/10 space-y-2.5">
               <div class="flex items-center justify-between font-mono-au text-[10px] uppercase tracking-[0.18em] text-[#A1ABA3] cjk-tracking-reset">
                 <span data-i18n="heroCasesHeading">03 SIGNATURE ENVIRONMENTS</span>
                 <span data-i18n="heroCasesTag" class="text-[#D49B54]">v4 THREE.JS + GLSL READY</span>
               </div>
-
-              <div class="space-y-2" id="heroCaseSwitcher">
+              <div class="space-y-2">
                 <button type="button" data-case="0" class="hero-case-btn w-full text-left px-4 py-3 rounded-xl border border-[#D49B54]/60 bg-[#1A241F] transition flex items-center justify-between gap-3">
                   <div>
                     <div data-case-sub="0" class="font-mono-au text-[10px] text-[#D49B54] tracking-wider cjk-tracking-reset">01 · RED HILL BUSHLAND</div>
@@ -300,7 +316,6 @@
                   </div>
                   <span class="font-mono-au text-[10px] text-[#A1ABA3] shrink-0">GLSL DUSK</span>
                 </button>
-
                 <button type="button" data-case="1" class="hero-case-btn w-full text-left px-4 py-3 rounded-xl border border-[#EFECE4]/10 bg-[#141A17]/70 hover:border-[#EFECE4]/30 transition flex items-center justify-between gap-3">
                   <div>
                     <div data-case-sub="1" class="font-mono-au text-[10px] text-[#A1ABA3] tracking-wider cjk-tracking-reset">02 · MOSMAN HEADLAND</div>
@@ -308,7 +323,6 @@
                   </div>
                   <span class="font-mono-au text-[10px] text-[#A1ABA3] shrink-0">GLSL WIND</span>
                 </button>
-
                 <button type="button" data-case="2" class="hero-case-btn w-full text-left px-4 py-3 rounded-xl border border-[#EFECE4]/10 bg-[#141A17]/70 hover:border-[#EFECE4]/30 transition flex items-center justify-between gap-3">
                   <div>
                     <div data-case-sub="2" class="font-mono-au text-[10px] text-[#A1ABA3] tracking-wider cjk-tracking-reset">03 · BONDI COASTAL</div>
@@ -320,134 +334,149 @@
             </div>
           </div>
 
-          <!-- Right: Widescreen Architectural Showcase Frame -->
-          <div class="lg:col-span-7">
-            <div class="relative rounded-2xl overflow-hidden border border-[#EFECE4]/15 bg-[#131916] shadow-2xl">
-              <!-- Top Subtle Telemetry Overlay -->
-              <div class="absolute top-4 left-4 right-4 z-20 flex flex-wrap items-center justify-between gap-2">
-                <div class="px-3 py-1.5 rounded-lg glass-dark border border-white/10 font-mono-au text-[10px] tracking-wider uppercase text-[#EFECE4]/90">
-                  <span id="stageCoords">38.3742° S, 145.0195° E · LOT 680m²</span>
-                </div>
-                <div class="flex items-center gap-2">
-                  <button type="button" id="lightingToggleBtn" class="px-3 py-1.5 rounded-lg glass-dark hover:bg-[#1B2520] border border-[#D49B54]/45 font-mono-au text-[10px] tracking-wider uppercase text-[#D49B54] transition cjk-tracking-reset">
-                    ☾ Twilight 2700K
-                  </button>
-                </div>
-              </div>
-
-              <!-- Visual Stage Image -->
-              <div class="relative hero-stage-height overflow-hidden">
+          <!-- Right on Desktop / First on Mobile: Visual Stage + Clean Non-Overlapping Mobile Plinth -->
+          <div class="lg:col-span-7 order-1 lg:order-2 mobile-hero-order-visual space-y-3">
+            <div class="rounded-2xl overflow-hidden border border-[#EFECE4]/15 bg-[#141B17] shadow-2xl">
+              <!-- Image Container -->
+              <div class="relative hero-stage-img-wrap overflow-hidden">
                 <img
                   id="heroStageImg"
                   src="./templates/assets/twilight-sanctuary.jpg"
                   alt="Charred timber pavilion and glowing sunken firepit in Australian bushland at twilight"
                   class="hero-img-stage hero-mode-dusk w-full h-full object-cover"
                 />
-                <div class="absolute inset-0 bg-gradient-to-t from-[#0E1310] via-[#0E1310]/20 to-transparent"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-[#141B17] via-transparent to-black/25"></div>
+
+                <!-- Top Floating Telemetry: Coords hidden on narrow mobile so toggle never collides -->
+                <div class="absolute top-3 left-3 right-3 z-20 flex items-center justify-between gap-2">
+                  <div class="hidden sm:block desktop-only px-3 py-1.5 rounded-lg glass-dark border border-white/10 font-mono-au text-[10px] tracking-wider uppercase text-[#EFECE4]/90">
+                    <span id="stageCoords">38.3742° S, 145.0195° E · LOT 680m²</span>
+                  </div>
+                  <span class="sm:hidden mobile-only-block px-2.5 py-1 rounded-md glass-dark border border-white/10 font-mono-au text-[10px] text-[#EFECE4]/85" id="stageShortLoc">RED HILL · 680m²</span>
+                  <button type="button" id="lightingToggleBtn" class="px-3 py-1.5 rounded-lg glass-dark hover:bg-[#1B2520] border border-[#D49B54]/50 font-mono-au text-[10px] tracking-wider uppercase text-[#D49B54] transition cjk-tracking-reset">
+                    ☾ Twilight 2700K
+                  </button>
+                </div>
               </div>
 
-              <!-- Bottom Architectural Spec Footer Inside Stage -->
-              <div class="absolute bottom-0 inset-x-0 z-20 p-5 sm:p-6">
-                <div class="flex flex-wrap items-end justify-between gap-4">
-                  <div>
-                    <div id="stageMaterialTag" class="font-mono-au text-[10px] uppercase tracking-[0.2em] text-[#D49B54] cjk-tracking-reset">
+              <!-- Dedicated Architectural Plinth Below Image (Zero Text Collision on Any Screen Width!) -->
+              <div class="p-4 sm:p-5 bg-[#141B17] border-t border-[#EFECE4]/10 space-y-3.5">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                  <div class="min-w-0">
+                    <div id="stageMaterialTag" class="font-mono-au text-[10px] uppercase tracking-[0.16em] text-[#D49B54] cjk-tracking-reset truncate">
                       SHOU SUGI BAN · DARK BASALT · NATIVE EUCALYPTUS
                     </div>
-                    <h2 id="stageTitle" class="font-serif-au text-2xl sm:text-3xl text-[#EFECE4] mt-1">
+                    <h2 id="stageTitle" class="font-serif-au text-xl sm:text-2xl text-[#EFECE4] mt-0.5 leading-snug">
                       Charred Timber Pavilion &amp; Sunken Firepit
                     </h2>
                   </div>
-                  <div class="grid grid-cols-3 gap-3 glass-dark border border-white/10 rounded-xl px-4 py-2.5 font-mono-au text-[10px]">
-                    <div>
-                      <div data-i18n="metaBudgetLabel" class="text-[#A1ABA3]">EST. BUILD</div>
-                      <div id="stageBudget" class="text-[#EFECE4] font-medium mt-0.5">$165k–$230k</div>
-                    </div>
-                    <div class="border-l border-white/10 pl-3">
-                      <div data-i18n="metaDurationLabel" class="text-[#A1ABA3]">DURATION</div>
-                      <div id="stageDuration" class="text-[#EFECE4] font-medium mt-0.5">14 Weeks</div>
-                    </div>
-                    <div class="border-l border-white/10 pl-3">
-                      <div data-i18n="metaShaderLabel" class="text-[#A1ABA3]">SHADER</div>
-                      <div id="stageShader" class="text-[#D49B54] font-medium mt-0.5">Dusk Glow</div>
-                    </div>
+                </div>
+
+                <!-- 3-Column Compact Metrics Grid -->
+                <div class="grid grid-cols-3 gap-2 pt-3 border-t border-[#EFECE4]/10 font-mono-au text-[10px]">
+                  <div class="rounded-lg bg-[#0E1310]/80 px-2.5 py-2 border border-white/5">
+                    <div data-i18n="metaBudgetLabel" class="text-[#A1ABA3] text-[9px]">EST. BUILD</div>
+                    <div id="stageBudget" class="text-[#EFECE4] font-medium mt-0.5 truncate">$165k–$230k</div>
+                  </div>
+                  <div class="rounded-lg bg-[#0E1310]/80 px-2.5 py-2 border border-white/5">
+                    <div data-i18n="metaDurationLabel" class="text-[#A1ABA3] text-[9px]">DURATION</div>
+                    <div id="stageDuration" class="text-[#EFECE4] font-medium mt-0.5 truncate">14 Weeks</div>
+                  </div>
+                  <div class="rounded-lg bg-[#0E1310]/80 px-2.5 py-2 border border-white/5">
+                    <div data-i18n="metaShaderLabel" class="text-[#A1ABA3] text-[9px]">SHADER</div>
+                    <div id="stageShader" class="text-[#D49B54] font-medium mt-0.5 truncate">Dusk Glow</div>
                   </div>
                 </div>
               </div>
             </div>
-          </div>
-        </div>
 
+            <!-- Mobile Horizontal Pill Switcher for the 3 Core Environments (Zero Vertical Bloat!) -->
+            <div class="lg:hidden mobile-only-block">
+              <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" role="tablist" aria-label="Mobile 3D Environment Switcher">
+                <button type="button" data-case="0" class="hero-case-pill shrink-0 px-3.5 py-2 rounded-full border border-[#D49B54] bg-[#D49B54]/15 font-mono-au text-[11px] text-[#D49B54] transition cjk-tracking-reset">
+                  01 · Red Hill
+                </button>
+                <button type="button" data-case="1" class="hero-case-pill shrink-0 px-3.5 py-2 rounded-full border border-[#EFECE4]/15 bg-[#151C18] font-mono-au text-[11px] text-[#EFECE4]/75 transition cjk-tracking-reset">
+                  02 · Mosman
+                </button>
+                <button type="button" data-case="2" class="hero-case-pill shrink-0 px-3.5 py-2 rounded-full border border-[#EFECE4]/15 bg-[#151C18] font-mono-au text-[11px] text-[#EFECE4]/75 transition cjk-tracking-reset">
+                  03 · Bondi
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
       </div>
     </section>
 
-    <!-- 03. AUSTRALIAN CREDENTIALS TRUST BAR -->
-    <section id="trust-anchors" class="bg-[#141C18] border-b border-[#EFECE4]/10">
-      <div class="max-w-7xl mx-auto px-5 sm:px-8 py-6 grid grid-cols-2 lg:grid-cols-4 gap-6">
-        <div class="space-y-1">
-          <div data-i18n="trust1Label" class="font-mono-au text-[10px] uppercase tracking-[0.18em] text-[#D49B54] cjk-tracking-reset">NSW Structural Licence</div>
-          <div data-i18n="trust1Val" class="text-sm sm:text-base font-medium text-[#EFECE4]">Fair Trading #394812C</div>
-          <div data-i18n="trust1Sub" class="text-xs text-[#A1ABA3]">Full DA &amp; CDC engineering sign-off</div>
+    <!-- 03. AUSTRALIAN CREDENTIALS TRUST BAR (Clean 2x2 Card Grid on Mobile) -->
+    <section id="trust-anchors" class="bg-[#121915] border-b border-[#EFECE4]/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-8 mobile-pad py-6 grid grid-cols-2 lg:grid-cols-4 mobile-grid-2 gap-3 sm:gap-6">
+        <div class="p-3.5 sm:p-0 rounded-xl sm:rounded-none bg-[#17201B] sm:bg-transparent border border-[#EFECE4]/8 sm:border-0 space-y-1">
+          <div data-i18n="trust1Label" class="font-mono-au text-[9px] sm:text-[10px] uppercase tracking-[0.14em] text-[#D49B54] cjk-tracking-reset">NSW Structural Licence</div>
+          <div data-i18n="trust1Val" class="text-[13px] sm:text-base font-medium text-[#EFECE4]">Fair Trading #394812C</div>
+          <div data-i18n="trust1Sub" class="text-[11px] sm:text-xs text-[#A1ABA3] leading-snug">Full DA &amp; CDC engineering sign-off</div>
         </div>
-        <div class="space-y-1">
-          <div data-i18n="trust2Label" class="font-mono-au text-[10px] uppercase tracking-[0.18em] text-[#D49B54] cjk-tracking-reset">Verified Homeowner Rating</div>
-          <div data-i18n="trust2Val" class="text-sm sm:text-base font-medium text-[#EFECE4]">4.9 ★ Google (128 Reviews)</div>
-          <div data-i18n="trust2Sub" class="text-xs text-[#A1ABA3]">North Shore, Eastern Suburbs &amp; Byron</div>
+        <div class="p-3.5 sm:p-0 rounded-xl sm:rounded-none bg-[#17201B] sm:bg-transparent border border-[#EFECE4]/8 sm:border-0 space-y-1">
+          <div data-i18n="trust2Label" class="font-mono-au text-[9px] sm:text-[10px] uppercase tracking-[0.14em] text-[#D49B54] cjk-tracking-reset">Verified Owner Rating</div>
+          <div data-i18n="trust2Val" class="text-[13px] sm:text-base font-medium text-[#EFECE4]">4.9 ★ Google (128)</div>
+          <div data-i18n="trust2Sub" class="text-[11px] sm:text-xs text-[#A1ABA3] leading-snug">North Shore, East &amp; Byron</div>
         </div>
-        <div class="space-y-1">
-          <div data-i18n="trust3Label" class="font-mono-au text-[10px] uppercase tracking-[0.18em] text-[#D49B54] cjk-tracking-reset">Structural Peace of Mind</div>
-          <div data-i18n="trust3Val" class="text-sm sm:text-base font-medium text-[#EFECE4]">10-Year Build Guarantee</div>
-          <div data-i18n="trust3Sub" class="text-xs text-[#A1ABA3]">Retaining walls, pools &amp; stormwater</div>
+        <div class="p-3.5 sm:p-0 rounded-xl sm:rounded-none bg-[#17201B] sm:bg-transparent border border-[#EFECE4]/8 sm:border-0 space-y-1">
+          <div data-i18n="trust3Label" class="font-mono-au text-[9px] sm:text-[10px] uppercase tracking-[0.14em] text-[#D49B54] cjk-tracking-reset">Structural Assurance</div>
+          <div data-i18n="trust3Val" class="text-[13px] sm:text-base font-medium text-[#EFECE4]">10-Year Guarantee</div>
+          <div data-i18n="trust3Sub" class="text-[11px] sm:text-xs text-[#A1ABA3] leading-snug">Retaining walls &amp; drainage</div>
         </div>
-        <div class="space-y-1">
-          <div data-i18n="trust4Label" class="font-mono-au text-[10px] uppercase tracking-[0.18em] text-[#D49B54] cjk-tracking-reset">Material Provenance</div>
-          <div data-i18n="trust4Val" class="text-sm sm:text-base font-medium text-[#EFECE4]">100% Australian Quarried</div>
-          <div data-i18n="trust4Sub" class="text-xs text-[#A1ABA3]">Sydney sandstone, basalt &amp; coastal natives</div>
+        <div class="p-3.5 sm:p-0 rounded-xl sm:rounded-none bg-[#17201B] sm:bg-transparent border border-[#EFECE4]/8 sm:border-0 space-y-1">
+          <div data-i18n="trust4Label" class="font-mono-au text-[9px] sm:text-[10px] uppercase tracking-[0.14em] text-[#D49B54] cjk-tracking-reset">Material Provenance</div>
+          <div data-i18n="trust4Val" class="text-[13px] sm:text-base font-medium text-[#EFECE4]">100% AU Quarried</div>
+          <div data-i18n="trust4Sub" class="text-[11px] sm:text-xs text-[#A1ABA3] leading-snug">Sydney sandstone &amp; basalt</div>
         </div>
       </div>
     </section>
 
     <!-- 04. 2.5D PARALLAX SIGNATURE GALLERY -->
-    <section id="parallax-gallery" class="py-16 lg:py-24 border-b border-[#EFECE4]/10">
-      <div class="max-w-7xl mx-auto px-5 sm:px-8">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-          <div class="max-w-2xl space-y-3">
-            <div data-i18n="galleryEyebrow" class="font-mono-au text-[11px] uppercase tracking-[0.22em] text-[#D49B54] cjk-tracking-reset">01 / SELECTED AUSTRALIAN SANCTUARIES</div>
-            <h2 class="font-serif-au text-3xl sm:text-5xl leading-[1.08] font-normal text-[#EFECE4]">
+    <section id="parallax-gallery" class="py-12 sm:py-20 border-b border-[#EFECE4]/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-8 mobile-pad">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 mb-8 sm:mb-12">
+          <div class="max-w-2xl space-y-2.5">
+            <div data-i18n="galleryEyebrow" class="font-mono-au text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-[#D49B54] cjk-tracking-reset">01 / SELECTED AUSTRALIAN SANCTUARIES</div>
+            <h2 class="font-serif-au text-3xl sm:text-5xl mobile-h2 leading-[1.1] font-normal text-[#EFECE4]">
               <span data-i18n="galleryTitle1">Crafted for Salt Air,</span>
               <span data-i18n="galleryTitle2" class="italic text-[#D49B54]">Bushland &amp; Evening Light.</span>
             </h2>
           </div>
           <p data-i18n="gallerySub" class="text-xs sm:text-sm text-[#A1ABA3] max-w-sm leading-relaxed">
-            Every site responds to local microclimate, slope drainage, and the way Australians actually entertain outdoors after sunset. Click any project to inspect its material dossier.
+            Every site responds to local microclimate, slope drainage, and how Australians entertain after sunset. Tap any project to inspect its material dossier.
           </p>
         </div>
 
-        <!-- 3 High-Craft 2.5D Depth Cards -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+        <div class="grid grid-cols-1 md:grid-cols-3 mobile-grid-1 gap-5 sm:gap-7">
           <!-- Card 1 -->
           <article class="depth-card group rounded-2xl overflow-hidden border border-[#EFECE4]/12 bg-[#151C18] flex flex-col justify-between">
             <div>
-              <div class="relative h-64 overflow-hidden">
+              <div class="relative h-52 sm:h-64 overflow-hidden">
                 <img
                   src="./templates/assets/twilight-sanctuary.jpg"
                   alt="Red Hill twilight charred timber pavilion and sunken firepit"
                   class="depth-card-img w-full h-full object-cover"
                 />
                 <div class="absolute inset-0 bg-gradient-to-t from-[#151C18] via-transparent to-transparent"></div>
-                <span data-i18n="card1Badge" class="absolute top-3.5 left-3.5 px-2.5 py-1 rounded glass-dark font-mono-au text-[10px] tracking-wider uppercase text-[#D49B54] cjk-tracking-reset">
+                <span data-i18n="card1Badge" class="absolute top-3 left-3 px-2.5 py-1 rounded glass-dark font-mono-au text-[10px] tracking-wider uppercase text-[#D49B54] cjk-tracking-reset">
                   RED HILL · 680m²
                 </span>
               </div>
-              <div class="p-6 space-y-2.5">
+              <div class="p-5 sm:p-6 space-y-2">
                 <div data-i18n="card1Meta" class="font-mono-au text-[10px] text-[#A1ABA3] tracking-wider uppercase">14 WEEKS · $165K–$230K AUD</div>
-                <h3 data-i18n="card1Title" class="font-serif-au text-2xl text-[#EFECE4] group-hover:text-[#D49B54] transition">Bushland Firepit &amp; Basalt Sanctuary</h3>
+                <h3 data-i18n="card1Title" class="font-serif-au text-xl sm:text-2xl text-[#EFECE4] group-hover:text-[#D49B54] transition">Bushland Firepit &amp; Basalt Sanctuary</h3>
                 <p data-i18n="card1Desc" class="text-xs text-[#A1ABA3] leading-relaxed">
                   Charred Shou Sugi Ban alfresco pavilion paired with a sunken hearth, reflective dark basalt plunge pool, and 2700K low-voltage canopy uplighting.
                 </p>
               </div>
             </div>
-            <div class="px-6 pb-6 pt-3 border-t border-[#EFECE4]/10">
-              <button type="button" data-dossier="0" data-i18n="btnInspectDossier" class="open-dossier-btn w-full py-2.5 rounded-lg border border-[#EFECE4]/15 hover:border-[#D49B54] hover:text-[#D49B54] font-mono-au text-[11px] uppercase tracking-wider text-[#EFECE4]/85 transition cjk-tracking-reset">
+            <div class="px-5 sm:px-6 pb-5 sm:pb-6 pt-3 border-t border-[#EFECE4]/10">
+              <button type="button" data-dossier="0" data-i18n="btnInspectDossier" class="open-dossier-btn min-h-[44px] w-full py-2.5 rounded-lg border border-[#EFECE4]/15 hover:border-[#D49B54] hover:text-[#D49B54] font-mono-au text-[11px] uppercase tracking-wider text-[#EFECE4]/90 transition cjk-tracking-reset">
                 Inspect Material Dossier →
               </button>
             </div>
@@ -456,27 +485,27 @@
           <!-- Card 2 -->
           <article class="depth-card group rounded-2xl overflow-hidden border border-[#EFECE4]/12 bg-[#151C18] flex flex-col justify-between">
             <div>
-              <div class="relative h-64 overflow-hidden">
+              <div class="relative h-52 sm:h-64 overflow-hidden">
                 <img
                   src="./templates/assets/coastal-brutalist.jpg"
                   alt="Mosman monolithic concrete and Corten steel sloped coastal garden"
                   class="depth-card-img w-full h-full object-cover"
                 />
                 <div class="absolute inset-0 bg-gradient-to-t from-[#151C18] via-transparent to-transparent"></div>
-                <span data-i18n="card2Badge" class="absolute top-3.5 left-3.5 px-2.5 py-1 rounded glass-dark font-mono-au text-[10px] tracking-wider uppercase text-[#D49B54] cjk-tracking-reset">
+                <span data-i18n="card2Badge" class="absolute top-3 left-3 px-2.5 py-1 rounded glass-dark font-mono-au text-[10px] tracking-wider uppercase text-[#D49B54] cjk-tracking-reset">
                   MOSMAN · 610m²
                 </span>
               </div>
-              <div class="p-6 space-y-2.5">
+              <div class="p-5 sm:p-6 space-y-2">
                 <div data-i18n="card2Meta" class="font-mono-au text-[10px] text-[#A1ABA3] tracking-wider uppercase">16 WEEKS · $180K–$260K AUD</div>
-                <h3 data-i18n="card2Title" class="font-serif-au text-2xl text-[#EFECE4] group-hover:text-[#D49B54] transition">Headland Corten &amp; Native Terrace</h3>
+                <h3 data-i18n="card2Title" class="font-serif-au text-xl sm:text-2xl text-[#EFECE4] group-hover:text-[#D49B54] transition">Headland Corten &amp; Native Terrace</h3>
                 <p data-i18n="card2Desc" class="text-xs text-[#A1ABA3] leading-relaxed">
                   Steep harbourside slope tamed with 6mm weathered Corten retaining tiers, off-form concrete ledges, and wind-hardy Xanthorrhoea grass trees.
                 </p>
               </div>
             </div>
-            <div class="px-6 pb-6 pt-3 border-t border-[#EFECE4]/10">
-              <button type="button" data-dossier="1" data-i18n="btnInspectDossier" class="open-dossier-btn w-full py-2.5 rounded-lg border border-[#EFECE4]/15 hover:border-[#D49B54] hover:text-[#D49B54] font-mono-au text-[11px] uppercase tracking-wider text-[#EFECE4]/85 transition cjk-tracking-reset">
+            <div class="px-5 sm:px-6 pb-5 sm:pb-6 pt-3 border-t border-[#EFECE4]/10">
+              <button type="button" data-dossier="1" data-i18n="btnInspectDossier" class="open-dossier-btn min-h-[44px] w-full py-2.5 rounded-lg border border-[#EFECE4]/15 hover:border-[#D49B54] hover:text-[#D49B54] font-mono-au text-[11px] uppercase tracking-wider text-[#EFECE4]/90 transition cjk-tracking-reset">
                 Inspect Material Dossier →
               </button>
             </div>
@@ -485,27 +514,27 @@
           <!-- Card 3 -->
           <article class="depth-card group rounded-2xl overflow-hidden border border-[#EFECE4]/12 bg-[#151C18] flex flex-col justify-between">
             <div>
-              <div class="relative h-64 overflow-hidden">
+              <div class="relative h-52 sm:h-64 overflow-hidden">
                 <img
                   src="./templates/assets/coastal-editorial.jpg"
                   alt="Bondi Beach curved sandstone infinity plunge pool courtyard"
                   class="depth-card-img w-full h-full object-cover"
                 />
                 <div class="absolute inset-0 bg-gradient-to-t from-[#151C18] via-transparent to-transparent"></div>
-                <span data-i18n="card3Badge" class="absolute top-3.5 left-3.5 px-2.5 py-1 rounded glass-dark font-mono-au text-[10px] tracking-wider uppercase text-[#D49B54] cjk-tracking-reset">
+                <span data-i18n="card3Badge" class="absolute top-3 left-3 px-2.5 py-1 rounded glass-dark font-mono-au text-[10px] tracking-wider uppercase text-[#D49B54] cjk-tracking-reset">
                   BONDI BEACH · 420m²
                 </span>
               </div>
-              <div class="p-6 space-y-2.5">
+              <div class="p-5 sm:p-6 space-y-2">
                 <div data-i18n="card3Meta" class="font-mono-au text-[10px] text-[#A1ABA3] tracking-wider uppercase">14 WEEKS · $145K–$190K AUD</div>
-                <h3 data-i18n="card3Title" class="font-serif-au text-2xl text-[#EFECE4] group-hover:text-[#D49B54] transition">Sculptural Sandstone &amp; Infinity Plunge</h3>
+                <h3 data-i18n="card3Title" class="font-serif-au text-xl sm:text-2xl text-[#EFECE4] group-hover:text-[#D49B54] transition">Sculptural Sandstone &amp; Infinity Plunge</h3>
                 <p data-i18n="card3Desc" class="text-xs text-[#A1ABA3] leading-relaxed">
                   Barefoot-cool honed Sydney sandstone terrace flowing directly from coastal living rooms into a curved wet-edge plunge pool with salt-tolerant natives.
                 </p>
               </div>
             </div>
-            <div class="px-6 pb-6 pt-3 border-t border-[#EFECE4]/10">
-              <button type="button" data-dossier="2" data-i18n="btnInspectDossier" class="open-dossier-btn w-full py-2.5 rounded-lg border border-[#EFECE4]/15 hover:border-[#D49B54] hover:text-[#D49B54] font-mono-au text-[11px] uppercase tracking-wider text-[#EFECE4]/85 transition cjk-tracking-reset">
+            <div class="px-5 sm:px-6 pb-5 sm:pb-6 pt-3 border-t border-[#EFECE4]/10">
+              <button type="button" data-dossier="2" data-i18n="btnInspectDossier" class="open-dossier-btn min-h-[44px] w-full py-2.5 rounded-lg border border-[#EFECE4]/15 hover:border-[#D49B54] hover:text-[#D49B54] font-mono-au text-[11px] uppercase tracking-wider text-[#EFECE4]/90 transition cjk-tracking-reset">
                 Inspect Material Dossier →
               </button>
             </div>
@@ -515,33 +544,43 @@
     </section>
 
     <!-- v2 -> v3 PROGRESS BOUNDARY BANNER -->
-    <section id="v3-boundary" class="bg-[#131A16] py-14">
-      <div class="max-w-4xl mx-auto px-5 sm:px-8 text-center space-y-4">
-        <div data-i18n="boundaryBadge" class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#D49B54]/35 bg-[#D49B54]/10 font-mono-au text-[10px] uppercase tracking-[0.2em] text-[#D49B54] cjk-tracking-reset">
+    <section id="v3-boundary" class="bg-[#131A16] py-12">
+      <div class="max-w-4xl mx-auto px-4 sm:px-8 mobile-pad text-center space-y-3">
+        <div data-i18n="boundaryBadge" class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#D49B54]/35 bg-[#D49B54]/10 font-mono-au text-[10px] uppercase tracking-[0.18em] text-[#D49B54] cjk-tracking-reset">
           GATE 2 BOUNDARY · FRONT 40% UI COMPLETE
         </div>
-        <h2 data-i18n="boundaryTitle" class="font-serif-au text-2xl sm:text-3xl text-[#EFECE4]">Version 2 Visual Baseline &amp; Cross-OS Review</h2>
+        <h2 data-i18n="boundaryTitle" class="font-serif-au text-2xl sm:text-3xl text-[#EFECE4]">Version 2 Visual Baseline &amp; Mobile Review</h2>
         <p data-i18n="boundaryDesc" class="text-xs sm:text-sm text-[#A1ABA3] max-w-2xl mx-auto leading-relaxed">
-          Everything above implements the front 40% of Theme C (Twilight Bushland Sanctuary) with full EN/ZH i18n and Windows/macOS cross-browser parity. Once approved, Version 3 will append the remaining 60% interaction chain below: 5-layer exploded engineering, Before/After slider, 30s AI preview flow, 4-step process, static 3-step booking form, and 24/7 AI Concierge.
+          Front 40% UI (Theme C) with full EN/ZH i18n, Windows/macOS parity, and thumb-first mobile architecture. Once approved, Version 3 appends the back 60% interaction chain below.
         </p>
       </div>
     </section>
 
+    <!-- STICKY MOBILE THUMB-ZONE CONVERSION BAR (Visible on real mobile & 390px simulator) -->
+    <div class="sm:hidden mobile-sticky-bar fixed bottom-0 inset-x-0 z-40 glass-dark border-t border-[#EFECE4]/15 px-3.5 pt-2.5 safe-bottom-bar flex items-center gap-2.5">
+      <button type="button" id="mobileBarAiBtn" data-i18n="mobileBarAi" class="flex-1 min-h-[44px] rounded-lg border border-[#D49B54]/50 bg-[#1A241F] text-[#D49B54] text-xs font-medium">
+        30s AI Preview
+      </button>
+      <button type="button" id="mobileBarBookBtn" data-i18n="mobileBarBook" class="flex-1 min-h-[44px] rounded-lg bg-[#D49B54] text-[#0E1310] text-xs font-semibold">
+        Book Measure
+      </button>
+    </div>
+
   </div>
 
-  <!-- PROJECT MATERIAL DOSSIER MODAL -->
-  <div id="dossierModal" class="hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4" style="-webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);">
-    <div class="bg-[#151C18] text-[#EFECE4] rounded-2xl max-w-xl w-full border border-[#EFECE4]/15 shadow-2xl overflow-hidden">
-      <div class="px-6 py-4 border-b border-[#EFECE4]/10 flex items-center justify-between">
-        <div>
-          <div id="dossierCode" class="font-mono-au text-[10px] tracking-[0.2em] text-[#D49B54] uppercase cjk-tracking-reset">PROJECT DOSSIER</div>
-          <h3 id="dossierTitle" class="font-serif-au text-2xl mt-0.5"></h3>
+  <!-- PROJECT MATERIAL DOSSIER MODAL (Bottom-sheet on mobile, centered on desktop) -->
+  <div id="dossierModal" class="hidden fixed inset-0 z-50 bg-black/75 flex items-end sm:items-center justify-center sm:p-4" style="-webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);">
+    <div class="bg-[#151C18] text-[#EFECE4] rounded-t-3xl sm:rounded-2xl max-w-xl w-full max-h-[88vh] overflow-y-auto border-t sm:border border-[#EFECE4]/15 shadow-2xl">
+      <div class="px-5 sm:px-6 py-4 border-b border-[#EFECE4]/10 flex items-center justify-between sticky top-0 bg-[#151C18]">
+        <div class="min-w-0 pr-3">
+          <div id="dossierCode" class="font-mono-au text-[10px] tracking-[0.18em] text-[#D49B54] uppercase cjk-tracking-reset">PROJECT DOSSIER</div>
+          <h3 id="dossierTitle" class="font-serif-au text-xl sm:text-2xl mt-0.5 leading-snug"></h3>
         </div>
-        <button type="button" id="closeDossierBtn" class="px-2.5 py-1 rounded border border-white/20 font-mono-au text-xs hover:bg-white hover:text-[#0E1310] transition">ESC</button>
+        <button type="button" id="closeDossierBtn" aria-label="Close dossier" class="w-10 h-10 shrink-0 rounded-lg border border-white/20 font-mono-au text-xs flex items-center justify-center hover:bg-white hover:text-[#0E1310] transition">✕</button>
       </div>
-      <div class="p-6 space-y-5 text-sm">
-        <p id="dossierSummary" class="text-[#A1ABA3] leading-relaxed"></p>
-        <div class="grid grid-cols-2 gap-3 font-mono-au text-xs">
+      <div class="p-5 sm:p-6 space-y-4 text-sm">
+        <p id="dossierSummary" class="text-[#A1ABA3] text-[13px] sm:text-sm leading-relaxed"></p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 font-mono-au text-xs">
           <div class="p-3.5 rounded-xl bg-[#0E1310] border border-white/10">
             <div data-i18n="dossierStoneLabel" class="text-[#A1ABA3] text-[10px]">KEY STONE / TIMBER</div>
             <div id="dossierStone" class="text-[#EFECE4] mt-1"></div>
@@ -564,18 +603,19 @@
   </div>
 
   <!-- FEEDBACK TOAST -->
-  <div id="toastBanner" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-xl bg-[#1A241F] text-[#EFECE4] border border-[#D49B54]/50 shadow-2xl font-mono-au text-xs max-w-[90vw] text-center"></div>
+  <div id="toastBanner" class="hidden fixed bottom-20 sm:bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-3 rounded-xl bg-[#1A241F] text-[#EFECE4] border border-[#D49B54]/50 shadow-2xl font-mono-au text-xs max-w-[92vw] text-center"></div>
 
   <script>
     const I18N = {
       en: {
         htmlLang: 'en-AU',
-        reviewBarDesc: 'Mainline Theme C · EN/ZH i18n & Win/macOS Cross-OS Parity',
+        reviewBarDesc: 'Mainline Theme C · Mobile-First + EN/ZH + Win/macOS',
         viewportDesktop: 'Viewport: Desktop',
         viewportMobile: 'Viewport: Mobile 390px',
         hideBar: 'Hide ×',
-        geoStrip: 'SYDNEY NORTH SHORE · BYRON BAY · MORNINGTON PENINSULA',
-        slotStrip: 'Q1 2027 BUILD SLOTS: 2 REMAINING',
+        geoStripDesktop: 'SYDNEY NORTH SHORE · BYRON BAY · MORNINGTON PENINSULA',
+        geoStripMobile: 'SYDNEY · BYRON · MORNINGTON',
+        slotStrip: 'Q1 2027: 2 SLOTS',
         brandSub: 'Architectural Landscape Studio',
         navSanctuaries: 'Sanctuaries',
         navCredentials: 'Credentials',
@@ -600,19 +640,19 @@
         trust1Label: 'NSW Structural Licence',
         trust1Val: 'Fair Trading #394812C',
         trust1Sub: 'Full DA & CDC engineering sign-off',
-        trust2Label: 'Verified Homeowner Rating',
-        trust2Val: '4.9 ★ Google (128 Reviews)',
-        trust2Sub: 'North Shore, Eastern Suburbs & Byron',
-        trust3Label: 'Structural Peace of Mind',
-        trust3Val: '10-Year Build Guarantee',
-        trust3Sub: 'Retaining walls, pools & stormwater',
+        trust2Label: 'Verified Owner Rating',
+        trust2Val: '4.9 ★ Google (128)',
+        trust2Sub: 'North Shore, East & Byron',
+        trust3Label: 'Structural Assurance',
+        trust3Val: '10-Year Guarantee',
+        trust3Sub: 'Retaining walls & drainage',
         trust4Label: 'Material Provenance',
-        trust4Val: '100% Australian Quarried',
-        trust4Sub: 'Sydney sandstone, basalt & coastal natives',
+        trust4Val: '100% AU Quarried',
+        trust4Sub: 'Sydney sandstone & basalt',
         galleryEyebrow: '01 / SELECTED AUSTRALIAN SANCTUARIES',
         galleryTitle1: 'Crafted for Salt Air,',
         galleryTitle2: 'Bushland & Evening Light.',
-        gallerySub: 'Every site responds to local microclimate, slope drainage, and the way Australians actually entertain outdoors after sunset. Click any project to inspect its material dossier.',
+        gallerySub: 'Every site responds to local microclimate, slope drainage, and how Australians entertain after sunset. Tap any project to inspect its material dossier.',
         card1Badge: 'RED HILL · 680m²',
         card1Meta: '14 WEEKS · $165K–$230K AUD',
         card1Title: 'Bushland Firepit & Basalt Sanctuary',
@@ -627,8 +667,10 @@
         card3Desc: 'Barefoot-cool honed Sydney sandstone terrace flowing directly from coastal living rooms into a curved wet-edge plunge pool with salt-tolerant natives.',
         btnInspectDossier: 'Inspect Material Dossier →',
         boundaryBadge: 'GATE 2 BOUNDARY · FRONT 40% UI COMPLETE',
-        boundaryTitle: 'Version 2 Visual Baseline & Cross-OS Review',
-        boundaryDesc: 'Everything above implements the front 40% of Theme C (Twilight Bushland Sanctuary) with full EN/ZH i18n and Windows/macOS cross-browser parity. Once approved, Version 3 will append the remaining 60% interaction chain below: 5-layer exploded engineering, Before/After slider, 30s AI preview flow, 4-step process, static 3-step booking form, and 24/7 AI Concierge.',
+        boundaryTitle: 'Version 2 Visual Baseline & Mobile Review',
+        boundaryDesc: 'Front 40% UI (Theme C) with full EN/ZH i18n, Windows/macOS parity, and thumb-first mobile architecture. Once approved, Version 3 appends the back 60% interaction chain below.',
+        mobileBarAi: '30s AI Preview',
+        mobileBarBook: 'Book Measure',
         dossierStoneLabel: 'KEY STONE / TIMBER',
         dossierDrainLabel: 'DRAINAGE & BASE',
         dossierFloraLabel: 'NATIVE PLANTING',
@@ -639,12 +681,13 @@
       },
       zh: {
         htmlLang: 'zh-CN',
-        reviewBarDesc: '主线方案 C · 中英双语 i18n 与 Win/macOS 跨系统样式兼容',
+        reviewBarDesc: '主线方案 C · 移动端深度重构 + 中英双语 + 跨系统兼容',
         viewportDesktop: '视口: 桌面端',
         viewportMobile: '视口: 手机 390px',
         hideBar: '收起顶条 ×',
-        geoStrip: '悉尼北岸 · 拜伦湾 · 莫宁顿半岛',
-        slotStrip: '2027 Q1 施工档期：仅剩 2 席',
+        geoStripDesktop: '悉尼北岸 · 拜伦湾 · 莫宁顿半岛',
+        geoStripMobile: '悉尼 · 拜伦湾 · 莫宁顿',
+        slotStrip: '2027 Q1 仅剩 2 席',
         brandSub: '澳洲建筑级高定园林工作室',
         navSanctuaries: '暮色庭院',
         navCredentials: '澳洲资质',
@@ -661,27 +704,27 @@
         heroAssurance: '预览无需留电接推销 · NSW 10 年结构工程质保',
         heroCasesHeading: '03 个澳洲标志性庭院环境',
         heroCasesTag: 'v4 THREE.JS + GLSL 就绪',
-        lightDusk: '☾ 暮色 2700K 暖光',
-        lightDay: '☀ 悉尼正午日光',
+        lightDusk: '☾ 暮色 2700K',
+        lightDay: '☀ 悉尼日光',
         metaBudgetLabel: '预估造价',
         metaDurationLabel: '施工周期',
         metaShaderLabel: 'GLSL 着色',
-        trust1Label: 'NSW 结构园林牌照',
+        trust1Label: 'NSW 结构牌照',
         trust1Val: 'Fair Trading #394812C',
-        trust1Sub: '全流程 DA / CDC 市政工程审批签字',
-        trust2Label: '澳洲业主真实口碑',
-        trust2Val: 'Google 4.9 ★（128 条好评）',
-        trust2Sub: '覆盖悉尼北岸、东区及拜伦湾',
-        trust3Label: '隐蔽工程安心保障',
-        trust3Val: '10 年主体结构质保',
-        trust3Sub: '挡土墙、泳池结构与暴雨排水管网',
-        trust4Label: '本土石材与苗木溯源',
-        trust4Val: '100% 澳洲本土开采与培育',
-        trust4Sub: '悉尼砂岩、玄武岩及抗盐雾原生植物',
+        trust1Sub: 'DA / CDC 市政审批签字',
+        trust2Label: '业主真实口碑',
+        trust2Val: 'Google 4.9 ★ (128)',
+        trust2Sub: '悉尼北岸、东区及拜伦湾',
+        trust3Label: '结构安心质保',
+        trust3Val: '10 年主体质保',
+        trust3Sub: '挡土墙、泳池与暴雨排水',
+        trust4Label: '石材本土溯源',
+        trust4Val: '100% 澳洲开采',
+        trust4Sub: '悉尼砂岩、玄武岩与原生林',
         galleryEyebrow: '01 / 精选澳洲静奢庭院案例',
         galleryTitle1: '顺应海风、原生林地与',
         galleryTitle2: '黄昏光影的建筑造园。',
-        gallerySub: '每个项目都针对地块微气候、坡地径流排水与澳洲家庭日落后的户外社交习惯量身打造。点击任意案例查阅材质与工程档案。',
+        gallerySub: '每个项目都针对地块微气候、坡地排水与澳洲家庭日落后的户外社交习惯量身打造。点击任意案例查阅材质与工程档案。',
         card1Badge: '莫宁顿红山 · 680m²',
         card1Meta: '14 周工期 · $165K–$230K AUD',
         card1Title: '林地炭烧木凉亭与玄武岩火塘',
@@ -696,8 +739,10 @@
         card3Desc: '赤脚不烫脚的 40mm 哑光悉尼砂岩平台从客厅无缝延伸至曲线溢水泳池与耐盐雾海岸植栽。',
         btnInspectDossier: '查看材质与工艺档案 →',
         boundaryBadge: 'GATE 2 边界 · 前 40% 高定 UI 已就绪',
-        boundaryTitle: '第二版视觉基线与跨系统样式验收',
-        boundaryDesc: '以上已完成方案 C（暮色林地静奢风）前 40% 高定界面、完整中英双语切换及 Windows/macOS 渲染兼容校准。确认画风与细节后，第三版将在此下方补全后 60% 交互链：五层工艺爆炸拆解、Before/After 滑块、30 秒 AI 预览、4 步流程、3 步静止预约表单及 24/7 AI 顾问。',
+        boundaryTitle: '第二版视觉基线与移动端深度验收',
+        boundaryDesc: '以上已完成方案 C 前 40% 高定界面、全站中英双语、Windows/macOS 渲染兼容与拇指热区移动端重构。确认后第三版将在下方补全后 60% 完整交互链。',
+        mobileBarAi: '30秒 AI 预览',
+        mobileBarBook: '预约上门测量',
         dossierStoneLabel: '核心石材 / 木材',
         dossierDrainLabel: '排水与地基规范',
         dossierFloraLabel: '澳洲原生植栽',
@@ -712,6 +757,8 @@
       {
         coords: '38.3742° S, 145.0195° E · LOT 680m²',
         en: {
+          pill: '01 · Red Hill',
+          shortLoc: 'RED HILL · 680m²',
           sub: '01 · RED HILL BUSHLAND',
           materialTag: 'SHOU SUGI BAN · DARK BASALT · NATIVE EUCALYPTUS',
           title: 'Charred Timber Pavilion & Sunken Firepit',
@@ -720,6 +767,8 @@
           shader: 'Dusk Glow'
         },
         zh: {
+          pill: '01 · 莫宁顿红山',
+          shortLoc: '莫宁顿红山 · 680m²',
           sub: '01 · 莫宁顿红山林地',
           materialTag: '炭烧黑木 · 深色玄武岩 · 澳洲原生桉树',
           title: '炭烧木凉亭与下沉式建筑火塘',
@@ -732,6 +781,8 @@
       {
         coords: '33.8290° S, 151.2440° E · LOT 610m²',
         en: {
+          pill: '02 · Mosman',
+          shortLoc: 'MOSMAN · 610m²',
           sub: '02 · MOSMAN HEADLAND',
           materialTag: 'OFF-FORM CONCRETE · 6MM CORTEN · XANTHORRHOEA',
           title: 'Monolithic Concrete & Corten Native Slope',
@@ -740,6 +791,8 @@
           shader: 'Wind Foliage'
         },
         zh: {
+          pill: '02 · 悉尼莫斯曼',
+          shortLoc: '莫斯曼海岬 · 610m²',
           sub: '02 · 悉尼莫斯曼海岬',
           materialTag: '清水混凝土 · 6MM 耐候钢 · 澳洲草树',
           title: '清水混凝土与耐候钢坡地原生庭院',
@@ -752,6 +805,8 @@
       {
         coords: '33.8915° S, 151.2767° E · LOT 420m²',
         en: {
+          pill: '03 · Bondi',
+          shortLoc: 'BONDI · 420m²',
           sub: '03 · BONDI COASTAL',
           materialTag: 'HONED SYDNEY SANDSTONE · CURVED WET-EDGE POOL',
           title: 'Curved Sandstone & Infinity Plunge Pool',
@@ -760,6 +815,8 @@
           shader: 'Water Caustics'
         },
         zh: {
+          pill: '03 · 邦迪海滩',
+          shortLoc: '邦迪海滩 · 420m²',
           sub: '03 · 悉尼邦迪海岸',
           materialTag: '哑光悉尼砂岩 · 曲线溢水无边泳池',
           title: '雕塑感悉尼砂岩与曲线无边泳池',
@@ -841,7 +898,6 @@
     let isMobileSim = false;
     let toastTimer = null;
 
-    // Restore persisted language if explicitly chosen earlier; default strictly to 'en'
     try {
       const saved = sessionStorage.getItem('es_lang');
       if (saved === 'en' || saved === 'zh') currentLang = saved;
@@ -860,6 +916,7 @@
       const item = HERO_CASES[index];
       const copy = item[currentLang];
       document.getElementById('stageCoords').textContent = item.coords;
+      document.getElementById('stageShortLoc').textContent = copy.shortLoc;
       document.getElementById('stageMaterialTag').textContent = copy.materialTag;
       document.getElementById('stageTitle').textContent = copy.title;
       document.getElementById('stageBudget').textContent = copy.budget;
@@ -873,6 +930,16 @@
         btn.classList.toggle('bg-[#1A241F]', active);
         btn.classList.toggle('border-[#EFECE4]/10', !active);
         btn.classList.toggle('bg-[#141A17]/70', !active);
+      });
+
+      document.querySelectorAll('.hero-case-pill').forEach((pill, i) => {
+        const active = i === index;
+        pill.classList.toggle('border-[#D49B54]', active);
+        pill.classList.toggle('bg-[#D49B54]/15', active);
+        pill.classList.toggle('text-[#D49B54]', active);
+        pill.classList.toggle('border-[#EFECE4]/15', !active);
+        pill.classList.toggle('bg-[#151C18]', !active);
+        pill.classList.toggle('text-[#EFECE4]/75', !active);
       });
     }
 
@@ -899,7 +966,6 @@
         if (dict[key] !== undefined) el.textContent = dict[key];
       });
 
-      // Update 3 hero case button labels
       HERO_CASES.forEach((c, idx) => {
         const subEl = document.querySelector('[data-case-sub="' + idx + '"]');
         const titleEl = document.querySelector('[data-case-title="' + idx + '"]');
@@ -907,12 +973,14 @@
         if (titleEl) titleEl.textContent = c[lang].title;
       });
 
-      // Update dynamic buttons
+      document.querySelectorAll('.hero-case-pill').forEach((pill, idx) => {
+        pill.textContent = HERO_CASES[idx][lang].pill;
+      });
+
       document.getElementById('lightingToggleBtn').textContent = isDuskMode ? dict.lightDusk : dict.lightDay;
       document.getElementById('toggleMobileSimBtn').textContent = isMobileSim ? dict.viewportMobile : dict.viewportDesktop;
       document.getElementById('hideReviewBarBtn').textContent = dict.hideBar;
 
-      // Update lang switcher active state
       document.querySelectorAll('.lang-btn').forEach(btn => {
         const active = btn.dataset.lang === lang;
         btn.classList.toggle('bg-[#D49B54]', active);
@@ -927,17 +995,14 @@
       }
     }
 
-    // Bind language buttons
     document.querySelectorAll('.lang-btn').forEach(btn => {
       btn.addEventListener('click', () => applyLanguage(btn.dataset.lang));
     });
 
-    // Hero 3-Case Switcher
-    document.querySelectorAll('.hero-case-btn').forEach(btn => {
+    document.querySelectorAll('.hero-case-btn, .hero-case-pill').forEach(btn => {
       btn.addEventListener('click', () => renderHeroCase(Number(btn.dataset.case)));
     });
 
-    // Twilight / Daylight Ambient Toggle
     const lightingToggleBtn = document.getElementById('lightingToggleBtn');
     const heroStageImg = document.getElementById('heroStageImg');
     lightingToggleBtn.addEventListener('click', () => {
@@ -948,7 +1013,6 @@
       heroStageImg.classList.toggle('hero-mode-day', !isDuskMode);
     });
 
-    // Mobile Navigation Menu
     const mobileMenuDrawer = document.getElementById('mobileMenuDrawer');
     document.getElementById('mobileMenuBtn').addEventListener('click', () => {
       mobileMenuDrawer.classList.toggle('hidden');
@@ -957,7 +1021,6 @@
       link.addEventListener('click', () => mobileMenuDrawer.classList.add('hidden'));
     });
 
-    // v2 Review Bar Controls
     const siteShell = document.getElementById('siteShell');
     const toggleMobileSimBtn = document.getElementById('toggleMobileSimBtn');
     toggleMobileSimBtn.addEventListener('click', () => {
@@ -965,12 +1028,12 @@
       siteShell.classList.toggle('mobile-sim-frame', isMobileSim);
       const dict = I18N[currentLang];
       toggleMobileSimBtn.textContent = isMobileSim ? dict.viewportMobile : dict.viewportDesktop;
+      if (!isMobileSim) mobileMenuDrawer.classList.add('hidden');
     });
     document.getElementById('hideReviewBarBtn').addEventListener('click', () => {
       document.getElementById('v2ReviewBar').classList.add('hidden');
     });
 
-    // Project Dossier Modal
     const dossierModal = document.getElementById('dossierModal');
     document.querySelectorAll('.open-dossier-btn').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -986,13 +1049,22 @@
       if (e.key === 'Escape') dossierModal.classList.add('hidden');
     });
 
-    // Forward CTA Hooks
-    document.getElementById('heroAiCta').addEventListener('click', () => showToast(I18N[currentLang].toastAi));
-    document.getElementById('heroMeasureCta').addEventListener('click', () => showToast(I18N[currentLang].toastMeasure));
-    document.getElementById('headerBookBtn').addEventListener('click', () => showToast(I18N[currentLang].toastMeasure));
-    document.getElementById('clientPortalBtn').addEventListener('click', () => showToast(I18N[currentLang].toastPortal));
+    const bindToast = (id, key) => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener('click', () => {
+        mobileMenuDrawer.classList.add('hidden');
+        showToast(I18N[currentLang][key]);
+      });
+    };
+    bindToast('heroAiCta', 'toastAi');
+    bindToast('heroMeasureCta', 'toastMeasure');
+    bindToast('headerBookBtn', 'toastMeasure');
+    bindToast('clientPortalBtn', 'toastPortal');
+    bindToast('drawerLoginBtn', 'toastPortal');
+    bindToast('drawerBookBtn', 'toastMeasure');
+    bindToast('mobileBarAiBtn', 'toastAi');
+    bindToast('mobileBarBookBtn', 'toastMeasure');
 
-    // Initial render in default English
     applyLanguage(currentLang);
   </script>
 </body>
