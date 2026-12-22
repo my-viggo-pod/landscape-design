@@ -1,20 +1,37 @@
 # ADR-0003: 风格 3 — 商业级可漫游 3D 庭院实景展厅（R3F + Drei）
 
-- **状态**：Saved（已存档基础工程与单文件预览，后续可替换真实 `.glb` 资产升级）
+- **状态**：Accepted（已拍板路线 A：纯代码高精程序化 + Shader）
 - **日期**：2026-12-22
 - **关联项目**：`my-viggo-pod/landscape-design`
 - **关联源码**：`r3f-app/src/components/GardenShowroom3D.tsx`（已合入 PR #6）
 - **单文件预览归档**：`archive/style3-r3f-preview.html`
 
-## 1. 定位与能力
+## 1. 核心定位与既有能力
 
 面向高客单价澳洲庭院业主的“动工前 3D 实景漫游”展厅，基于 **`pmndrs/react-three-fiber` + `pmndrs/drei`**：
-- `<Environment>` HDRI 环境光，联动 6 档光影预设（Twilight 2700K、Sydney Daylight、Golden Hour、Blue Hour、Misty Morning、Editorial B&W）。
+- `<Environment>` HDRI 环境光，联动多档光影与色温表现。
 - `<OrbitControls>` 阻尼旋转缩放与防穿地仰角限制（`maxPolarAngle`）。
 - `<Html>` 空间热点气泡，锚定凉亭、火塘、泳池与耐候钢挡土墙节点。
 - `<PerformanceMonitor>` 低性能设备自动回退静态高清图。
-- `useGLTF` 自动探测 `public/models/{red-hill,mosman,bondi}.glb`：放入经 `@gltf-transform/cli` Draco 压缩后的真实模型即自动热替换，未放入时无缝兜底至程序化 GLSL 场景。
+- 保留 `useGLTF` 可选探测机制，但不作为默认渲染前提。
 
-## 2. 后续升级方向
-- 从 Poly Haven / Sketchfab / Blender 引入经 `gltf-transform optimize --compress draco --texture-compress webp` 压缩的真实庭院 `.glb` 模型（单文件控制在 5 MB 内）。
-- 融合 `awesome-fable-5.2` 建筑/场景类中的高质量水面焦散与昼夜光照渐变 Shader。
+## 2. 最终拍板决策（2026-12-22）
+
+### 2.1 技术路线：**A — 纯代码高精程序化 + Shader**
+- 采用纯代码构建精细建筑几何体、结构构件（炭烧木格栅凉亭、玄武岩火塘、悉尼砂岩铺装、6mm 耐候钢挡土墙等）与程序化材质/Shader，**不依赖外部下载的 `.glb` 大模型**，确保单文件轻量加载与 100% 静态导出可控性。
+
+### 2.2 纳入能力：**`06:00–22:00` 连续昼夜时间轴**
+- 新增可拖动时间轴滑块（覆盖 `06:00` 清晨至 `22:00` 夜间），替代或增强原先离散的光影档位：
+  - **太阳轨迹**：根据当前时间连续计算方向光（太阳）的高度角、方位角与阴影方向。
+  - **天空与环境色温**：随时间平滑过渡（晨光冷白 → 正午高光 → 黄金时刻暖橙 → 暮色蓝调 → 夜间深蓝）。
+  - **`17:30` 自动亮灯**：当时间轴跨越 **`17:30`** 时，自动渐亮 2700K 庭院低压灯具、凉亭屋檐洗墙灯带与火塘暖光点光源；早于 `17:30` 时自动熄灭或弱化。
+
+### 2.3 明确排除（Out of Scope）
+- **不加入水面反射 Shader**（如平面反射 `Reflector` / 实时镜像渲染）。
+- **不加入水面焦散 Shader**（Caustics 动画着色器）。
+- 泳池与倒影池保持低开销的基础水体材质，确保中低端设备与移动端稳定帧率。
+
+## 3. 验收标准
+1. 拖动 `06:00–22:00` 时间轴时，太阳高度/阴影方向、天空背景色与环境光色温连续平滑变化，无闪烁或跳变。
+2. 时间到达 `17:30` 前后，2700K 庭院照明与火塘光源自动平滑启停。
+3. 场景内不包含水面反射与焦散 Shader，纯代码程序化几何与材质可独立静态运行。
