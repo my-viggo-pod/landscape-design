@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EUCALYPTUS &amp; STONE — Australian Architectural Landscapes (v2 · Front 40% UI)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #0E1310;
+      --bg-surface: #151C18;
+      --bg-elevated: #1B2520;
+      --ink-oat: #EFECE4;
+      --ink-muted: #9AA39C;
+      --accent-amber: #D49B54;
+      --accent-amber-soft: rgba(212, 155, 84, 0.14);
+      --line-hairline: rgba(239, 236, 228, 0.11);
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background-color: var(--bg-deep);
+      color: var(--ink-oat);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .font-serif-au { font-family: 'Playfair Display', Georgia, serif; }
+    .font-mono-au { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+
+    /* Atmospheric twilight firelight radial glow */
+    .twilight-aura {
+      background:
+        radial-gradient(circle at 75% 32%, rgba(212, 155, 84, 0.13), transparent 52%),
+        radial-gradient(circle at 18% 78%, rgba(47, 66, 56, 0.24), transparent 50%);
+    }
+
+    /* Subtle hero lighting filter transitions */
+    .hero-img-stage {
+      transition: filter 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .hero-mode-day {
+      filter: brightness(1.16) contrast(1.03) saturate(1.06);
+    }
+    .hero-mode-dusk {
+      filter: brightness(0.92) contrast(1.08) saturate(0.96);
+    }
+
+    /* 2.5D depth card hover */
+    .depth-card {
+      transform-style: preserve-3d;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease;
+    }
+    .depth-card:hover {
+      border-color: rgba(212, 155, 84, 0.42);
+    }
+    .depth-card-img {
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .depth-card:hover .depth-card-img {
+      transform: scale(1.045);
+    }
+
+    /* Subtle fade-in without layout shift */
+    @keyframes gentleReveal {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .reveal-hero {
+      animation: gentleReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* 390px Mobile Simulation Frame */
+    .mobile-sim-frame {
+      max-width: 404px;
+      margin: 20px auto 48px;
+      border: 7px solid #242C27;
+      border-radius: 36px;
+      box-shadow: 0 32px 90px rgba(0, 0, 0, 0.7);
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#D49B54] selection:text-[#0E1310]">
+
+  <!-- DISCREET v2 REVIEW BAR (Can be hidden during client presentation) -->
+  <div id="v2ReviewBar" class="sticky top-0 z-50 bg-[#0A0E0C]/95 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 py-2 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+      <div class="flex items-center gap-2">
+        <span class="px-2 py-0.5 rounded bg-[#D49B54] text-[#0E1310] font-mono-au font-semibold">v2 · 前 40% UI</span>
+        <span class="text-[#EFECE4]/85">主线：方案 C 暮色林地静奢风（Gate 2 细节 / 画风 / 定位评审）</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button type="button" id="toggleMobileSimBtn" class="px-2.5 py-1 rounded border border-white/20 font-mono-au text-[#EFECE4]/85 hover:bg-white/10 transition">
+          视口: 桌面端
+        </button>
+        <button type="button" id="hideReviewBarBtn" class="px-2 py-1 rounded text-[#9AA39C] hover:text-[#EFECE4] font-mono-au transition">
+          收起顶条 ×
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN SITE SHELL -->
+  <div id="siteShell" class="transition-all duration-300">
+
+    <!-- 01. TOP GEO & AVAILABILITY STRIP + HEADER NAVIGATION -->
+    <div class="bg-[#131916] border-b border-[#EFECE4]/10">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 py-2 flex flex-wrap items-center justify-between gap-2 font-mono-au text-[10px] tracking-[0.18em] uppercase text-[#9AA39C]">
+        <div class="flex items-center gap-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#D49B54]"></span>
+          <span>SYDNEY NORTH SHORE · BYRON BAY · MORNINGTON PENINSULA</span>
+        </div>
+        <span class="text-[#D49B54]">Q1 2027 BUILD SLOTS: 2 REMAINING</span>
+      </div>
+    </div>
+
+    <header class="sticky top-0 z-40 bg-[#0E1310]/88 backdrop-blur-md border-b border-[#EFECE4]/10">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 py-4 flex items-center justify-between gap-4">
+        <!-- Brand Mark -->
+        <a href="#hero-sanctuary" class="flex items-center gap-3 group">
+          <div class="w-9 h-9 rounded-full border border-[#D49B54]/60 bg-[#151C18] flex items-center justify-center font-serif-au text-lg text-[#D49B54] group-hover:border-[#D49B54] transition">
+            E
+          </div>
+          <div>
+            <div class="font-serif-au text-lg sm:text-xl tracking-wide text-[#EFECE4] leading-none">EUCALYPTUS &amp; STONE</div>
+            <div class="font-mono-au text-[9px] tracking-[0.22em] uppercase text-[#9AA39C] mt-1">Architectural Landscape Studio</div>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-8 text-xs tracking-[0.14em] uppercase text-[#EFECE4]/70">
+          <a href="#hero-sanctuary" class="hover:text-[#D49B54] transition">Sanctuaries</a>
+          <a href="#trust-anchors" class="hover:text-[#D49B54] transition">Credentials</a>
+          <a href="#parallax-gallery" class="hover:text-[#D49B54] transition">Selected Works</a>
+          <a href="#v3-boundary" class="hover:text-[#D49B54] transition">5-Layer Build</a>
+        </nav>
+
+        <!-- Actions -->
+        <div class="flex items-center gap-2.5">
+          <button type="button" id="clientPortalBtn" class="hidden sm:inline-flex px-3.5 py-2 rounded border border-[#EFECE4]/20 text-[11px] font-mono-au tracking-wider uppercase text-[#EFECE4]/80 hover:border-[#D49B54] hover:text-[#D49B54] transition">
+            Client Login
+          </button>
+          <button type="button" id="headerBookBtn" class="px-4 py-2 rounded bg-[#D49B54] hover:bg-[#E0AC67] text-[#0E1310] text-xs font-semibold tracking-wide transition">
+            Book Site Measure
+          </button>
+          <button type="button" id="mobileMenuBtn" aria-label="Toggle navigation menu" class="md:hidden p-2 rounded border border-[#EFECE4]/20 text-[#EFECE4]">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Drawer -->
+      <div id="mobileMenuDrawer" class="hidden md:hidden border-t border-[#EFECE4]/10 bg-[#131A16] px-5 py-4 space-y-3 text-xs tracking-[0.14em] uppercase">
+        <a href="#hero-sanctuary" class="mobile-nav-link block py-1.5 text-[#EFECE4]/85 hover:text-[#D49B54]">Sanctuaries</a>
+        <a href="#trust-anchors" class="mobile-nav-link block py-1.5 text-[#EFECE4]/85 hover:text-[#D49B54]">Credentials</a>
+        <a href="#parallax-gallery" class="mobile-nav-link block py-1.5 text-[#EFECE4]/85 hover:text-[#D49B54]">Selected Works</a>
+        <a href="#v3-boundary" class="mobile-nav-link block py-1.5 text-[#EFECE4]/85 hover:text-[#D49B54]">5-Layer Build (v3)</a>
+      </div>
+    </header>
+
+    <!-- 02. HERO SECTION — TWILIGHT BUSHLAND SANCTUARY (Mainline Theme C + v4 3D/GLSL Mount) -->
+    <section id="hero-sanctuary" class="relative twilight-aura border-b border-[#EFECE4]/10">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 pt-10 pb-14 lg:pt-14 lg:pb-20">
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- Left: Quiet Luxury Editorial Copy & 3-Demo Switcher -->
+          <div class="lg:col-span-5 space-y-6 reveal-hero">
+            <div class="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full border border-[#D49B54]/35 bg-[#151C18]">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#D49B54]"></span>
+              <span class="font-mono-au text-[10px] tracking-[0.2em] uppercase text-[#D49B54]">Architectural Australian Landscapes</span>
+            </div>
+
+            <h1 class="font-serif-au text-4xl sm:text-5xl lg:text-[58px] leading-[1.04] font-normal tracking-tight text-[#EFECE4]">
+              Gardens Built for
+              <span class="italic text-[#D49B54] block mt-1">the Hour After Dusk.</span>
+            </h1>
+
+            <p class="text-sm sm:text-[15px] text-[#9AA39C] font-light leading-relaxed max-w-lg">
+              Charred Shou Sugi Ban pavilions, sunken architectural firepits, dark basalt reflection pools, and NSW-engineered drainage—visualised for your own lot in 30 seconds before groundbreak.
+            </p>
+
+            <!-- Primary & Secondary Conversion Actions -->
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <button type="button" id="heroAiCta" class="px-6 py-3.5 rounded bg-[#D49B54] hover:bg-[#E0AC67] text-[#0E1310] text-xs sm:text-sm font-semibold tracking-wide transition shadow-lg shadow-[#D49B54]/15">
+                Visualise Your Yard in 30s (Free)
+              </button>
+              <button type="button" id="heroMeasureCta" class="px-5 py-3.5 rounded border border-[#EFECE4]/25 hover:border-[#D49B54] text-[#EFECE4] text-xs sm:text-sm tracking-wide transition">
+                Book Site Measure →
+              </button>
+            </div>
+            <div class="font-mono-au text-[11px] text-[#9AA39C]/80">
+              No sales call required to preview · 10-year NSW structural warranty
+            </div>
+
+            <!-- 3 Core Hero Showcase Switcher (Directly aligned with v4 Three.js + GSAP + GLSL) -->
+            <div class="pt-4 border-t border-[#EFECE4]/10 space-y-2.5">
+              <div class="flex items-center justify-between font-mono-au text-[10px] uppercase tracking-[0.18em] text-[#9AA39C]">
+                <span>03 SIGNATURE ENVIRONMENTS</span>
+                <span class="text-[#D49B54]">v4 THREE.JS + GLSL READY</span>
+              </div>
+
+              <div class="space-y-2" id="heroCaseSwitcher">
+                <button type="button" data-case="0" class="hero-case-btn w-full text-left px-4 py-3 rounded-xl border border-[#D49B54]/60 bg-[#1A241F] transition flex items-center justify-between gap-3">
+                  <div>
+                    <div class="font-mono-au text-[10px] text-[#D49B54] tracking-wider">01 · RED HILL BUSHLAND</div>
+                    <div class="text-sm font-medium text-[#EFECE4] mt-0.5">Charred Timber Pavilion &amp; Sunken Firepit</div>
+                  </div>
+                  <span class="font-mono-au text-[10px] text-[#9AA39C] shrink-0">GLSL DUSK</span>
+                </button>
+
+                <button type="button" data-case="1" class="hero-case-btn w-full text-left px-4 py-3 rounded-xl border border-[#EFECE4]/10 bg-[#141A17]/70 hover:border-[#EFECE4]/30 transition flex items-center justify-between gap-3">
+                  <div>
+                    <div class="font-mono-au text-[10px] text-[#9AA39C] tracking-wider">02 · MOSMAN HEADLAND</div>
+                    <div class="text-sm font-medium text-[#EFECE4]/85 mt-0.5">Monolithic Concrete &amp; Corten Native Slope</div>
+                  </div>
+                  <span class="font-mono-au text-[10px] text-[#9AA39C] shrink-0">GLSL WIND</span>
+                </button>
+
+                <button type="button" data-case="2" class="hero-case-btn w-full text-left px-4 py-3 rounded-xl border border-[#EFECE4]/10 bg-[#141A17]/70 hover:border-[#EFECE4]/30 transition flex items-center justify-between gap-3">
+                  <div>
+                    <div class="font-mono-au text-[10px] text-[#9AA39C] tracking-wider">03 · BONDI COASTAL</div>
+                    <div class="text-sm font-medium text-[#EFECE4]/85 mt-0.5">Curved Sandstone &amp; Infinity Plunge Pool</div>
+                  </div>
+                  <span class="font-mono-au text-[10px] text-[#9AA39C] shrink-0">GLSL WATER</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Widescreen Architectural Showcase Frame (v2 High-Res Photo -> v4 Live WebGL) -->
+          <div class="lg:col-span-7">
+            <div class="relative rounded-2xl overflow-hidden border border-[#EFECE4]/15 bg-[#131916] shadow-2xl">
+              <!-- Top Subtle Telemetry Overlay -->
+              <div class="absolute top-4 left-4 right-4 z-20 flex flex-wrap items-center justify-between gap-2">
+                <div class="px-3 py-1.5 rounded-lg bg-[#0E1310]/80 backdrop-blur-md border border-white/10 font-mono-au text-[10px] tracking-wider uppercase text-[#EFECE4]/90">
+                  <span id="stageCoords">38.3742° S, 145.0195° E · LOT 680m²</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button type="button" id="lightingToggleBtn" class="px-3 py-1.5 rounded-lg bg-[#0E1310]/85 hover:bg-[#1B2520] backdrop-blur-md border border-[#D49B54]/45 font-mono-au text-[10px] tracking-wider uppercase text-[#D49B54] transition">
+                    ☾ Twilight 2700K
+                  </button>
+                </div>
+              </div>
+
+              <!-- Visual Stage Image -->
+              <div class="relative h-[380px] sm:h-[490px] lg:h-[560px] overflow-hidden">
+                <img
+                  id="heroStageImg"
+                  src="./templates/assets/twilight-sanctuary.jpg"
+                  alt="Charred timber pavilion and glowing sunken firepit in Australian bushland at twilight"
+                  class="hero-img-stage hero-mode-dusk w-full h-full object-cover"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-[#0E1310] via-[#0E1310]/20 to-transparent"></div>
+              </div>
+
+              <!-- Bottom Architectural Spec Footer Inside Stage -->
+              <div class="absolute bottom-0 inset-x-0 z-20 p-5 sm:p-6">
+                <div class="flex flex-wrap items-end justify-between gap-4">
+                  <div>
+                    <div id="stageMaterialTag" class="font-mono-au text-[10px] uppercase tracking-[0.2em] text-[#D49B54]">
+                      SHOU SUGI BAN · DARK BASALT · NATIVE EUCALYPTUS
+                    </div>
+                    <h2 id="stageTitle" class="font-serif-au text-2xl sm:text-3xl text-[#EFECE4] mt-1">
+                      Charred Timber Pavilion &amp; Sunken Firepit
+                    </h2>
+                  </div>
+                  <div class="grid grid-cols-3 gap-3 bg-[#0E1310]/82 backdrop-blur-md border border-white/10 rounded-xl px-4 py-2.5 font-mono-au text-[10px]">
+                    <div>
+                      <div class="text-[#9AA39C]">EST. BUILD</div>
+                      <div id="stageBudget" class="text-[#EFECE4] font-medium mt-0.5">$165k–$230k</div>
+                    </div>
+                    <div class="border-l border-white/10 pl-3">
+                      <div class="text-[#9AA39C]">DURATION</div>
+                      <div id="stageDuration" class="text-[#EFECE4] font-medium mt-0.5">14 Weeks</div>
+                    </div>
+                    <div class="border-l border-white/10 pl-3">
+                      <div class="text-[#9AA39C]">SHADER</div>
+                      <div id="stageShader" class="text-[#D49B54] font-medium mt-0.5">Dusk Glow</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 03. AUSTRALIAN CREDENTIALS TRUST BAR -->
+    <section id="trust-anchors" class="bg-[#141C18] border-b border-[#EFECE4]/10">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 py-6 grid grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="space-y-1">
+          <div class="font-mono-au text-[10px] uppercase tracking-[0.18em] text-[#D49B54]">NSW Structural Licence</div>
+          <div class="text-sm sm:text-base font-medium text-[#EFECE4]">Fair Trading #394812C</div>
+          <div class="text-xs text-[#9AA39C]">Full DA &amp; CDC engineering sign-off</div>
+        </div>
+        <div class="space-y-1">
+          <div class="font-mono-au text-[10px] uppercase tracking-[0.18em] text-[#D49B54]">Verified Homeowner Rating</div>
+          <div class="text-sm sm:text-base font-medium text-[#EFECE4]">4.9 ★ Google (128 Reviews)</div>
+          <div class="text-xs text-[#9AA39C]">North Shore, Eastern Suburbs &amp; Byron</div>
+        </div>
+        <div class="space-y-1">
+          <div class="font-mono-au text-[10px] uppercase tracking-[0.18em] text-[#D49B54]">Structural Peace of Mind</div>
+          <div class="text-sm sm:text-base font-medium text-[#EFECE4]">10-Year Build Guarantee</div>
+          <div class="text-xs text-[#9AA39C]">Retaining walls, pools &amp; stormwater</div>
+        </div>
+        <div class="space-y-1">
+          <div class="font-mono-au text-[10px] uppercase tracking-[0.18em] text-[#D49B54]">Material Provenance</div>
+          <div class="text-sm sm:text-base font-medium text-[#EFECE4]">100% Australian Quarried</div>
+          <div class="text-xs text-[#9AA39C]">Sydney sandstone, basalt &amp; coastal natives</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. 2.5D PARALLAX SIGNATURE GALLERY (Completes v2 Front 40% UI Scope) -->
+    <section id="parallax-gallery" class="py-16 lg:py-24 border-b border-[#EFECE4]/10">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div class="max-w-2xl space-y-3">
+            <div class="font-mono-au text-[11px] uppercase tracking-[0.22em] text-[#D49B54]">01 / SELECTED AUSTRALIAN SANCTUARIES</div>
+            <h2 class="font-serif-au text-3xl sm:text-5xl leading-[1.08] font-normal text-[#EFECE4]">
+              Crafted for Salt Air,
+              <span class="italic text-[#D49B54]">Bushland &amp; Evening Light.</span>
+            </h2>
+          </div>
+          <p class="text-xs sm:text-sm text-[#9AA39C] max-w-sm leading-relaxed">
+            Every site responds to local microclimate, slope drainage, and the way Australians actually entertain outdoors after sunset. Click any project to inspect its material dossier.
+          </p>
+        </div>
+
+        <!-- 3 High-Craft 2.5D Depth Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+          <!-- Card 1: Red Hill Twilight -->
+          <article class="depth-card group rounded-2xl overflow-hidden border border-[#EFECE4]/12 bg-[#151C18] flex flex-col justify-between">
+            <div>
+              <div class="relative h-64 overflow-hidden">
+                <img
+                  src="./templates/assets/twilight-sanctuary.jpg"
+                  alt="Red Hill twilight charred timber pavilion and sunken firepit"
+                  class="depth-card-img w-full h-full object-cover"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-[#151C18] via-transparent to-transparent"></div>
+                <span class="absolute top-3.5 left-3.5 px-2.5 py-1 rounded bg-[#0E1310]/80 backdrop-blur-sm font-mono-au text-[10px] tracking-wider uppercase text-[#D49B54]">
+                  RED HILL · 680m²
+                </span>
+              </div>
+              <div class="p-6 space-y-2.5">
+                <div class="font-mono-au text-[10px] text-[#9AA39C] tracking-wider uppercase">14 WEEKS · $165K–$230K AUD</div>
+                <h3 class="font-serif-au text-2xl text-[#EFECE4] group-hover:text-[#D49B54] transition">Bushland Firepit &amp; Basalt Sanctuary</h3>
+                <p class="text-xs text-[#9AA39C] leading-relaxed">
+                  Charred Shou Sugi Ban alfresco pavilion paired with a sunken hearth, reflective dark basalt plunge pool, and 2700K low-voltage canopy uplighting.
+                </p>
+              </div>
+            </div>
+            <div class="px-6 pb-6 pt-3 border-t border-[#EFECE4]/8">
+              <button type="button" data-dossier="0" class="open-dossier-btn w-full py-2.5 rounded-lg border border-[#EFECE4]/15 hover:border-[#D49B54] hover:text-[#D49B54] font-mono-au text-[11px] uppercase tracking-wider text-[#EFECE4]/85 transition">
+                Inspect Material Dossier →
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 2: Mosman Headland Brutalist -->
+          <article class="depth-card group rounded-2xl overflow-hidden border border-[#EFECE4]/12 bg-[#151C18] flex flex-col justify-between">
+            <div>
+              <div class="relative h-64 overflow-hidden">
+                <img
+                  src="./templates/assets/coastal-brutalist.jpg"
+                  alt="Mosman monolithic concrete and Corten steel sloped coastal garden"
+                  class="depth-card-img w-full h-full object-cover"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-[#151C18] via-transparent to-transparent"></div>
+                <span class="absolute top-3.5 left-3.5 px-2.5 py-1 rounded bg-[#0E1310]/80 backdrop-blur-sm font-mono-au text-[10px] tracking-wider uppercase text-[#D49B54]">
+                  MOSMAN · 610m²
+                </span>
+              </div>
+              <div class="p-6 space-y-2.5">
+                <div class="font-mono-au text-[10px] text-[#9AA39C] tracking-wider uppercase">16 WEEKS · $180K–$260K AUD</div>
+                <h3 class="font-serif-au text-2xl text-[#EFECE4] group-hover:text-[#D49B54] transition">Headland Corten &amp; Native Terrace</h3>
+                <p class="text-xs text-[#9AA39C] leading-relaxed">
+                  Steep harbourside slope tamed with 6mm weathered Corten retaining tiers, off-form concrete ledges, and wind-hardy Xanthorrhoea grass trees.
+                </p>
+              </div>
+            </div>
+            <div class="px-6 pb-6 pt-3 border-t border-[#EFECE4]/8">
+              <button type="button" data-dossier="1" class="open-dossier-btn w-full py-2.5 rounded-lg border border-[#EFECE4]/15 hover:border-[#D49B54] hover:text-[#D49B54] font-mono-au text-[11px] uppercase tracking-wider text-[#EFECE4]/85 transition">
+                Inspect Material Dossier →
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 3: Bondi Sandstone Pool -->
+          <article class="depth-card group rounded-2xl overflow-hidden border border-[#EFECE4]/12 bg-[#151C18] flex flex-col justify-between">
+            <div>
+              <div class="relative h-64 overflow-hidden">
+                <img
+                  src="./templates/assets/coastal-editorial.jpg"
+                  alt="Bondi Beach curved sandstone infinity plunge pool courtyard"
+                  class="depth-card-img w-full h-full object-cover"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-[#151C18] via-transparent to-transparent"></div>
+                <span class="absolute top-3.5 left-3.5 px-2.5 py-1 rounded bg-[#0E1310]/80 backdrop-blur-sm font-mono-au text-[10px] tracking-wider uppercase text-[#D49B54]">
+                  BONDI BEACH · 420m²
+                </span>
+              </div>
+              <div class="p-6 space-y-2.5">
+                <div class="font-mono-au text-[10px] text-[#9AA39C] tracking-wider uppercase">14 WEEKS · $145K–$190K AUD</div>
+                <h3 class="font-serif-au text-2xl text-[#EFECE4] group-hover:text-[#D49B54] transition">Sculptural Sandstone &amp; Infinity Plunge</h3>
+                <p class="text-xs text-[#9AA39C] leading-relaxed">
+                  Barefoot-cool honed Sydney sandstone terrace flowing directly from coastal living rooms into a curved wet-edge plunge pool with salt-tolerant natives.
+                </p>
+              </div>
+            </div>
+            <div class="px-6 pb-6 pt-3 border-t border-[#EFECE4]/8">
+              <button type="button" data-dossier="2" class="open-dossier-btn w-full py-2.5 rounded-lg border border-[#EFECE4]/15 hover:border-[#D49B54] hover:text-[#D49B54] font-mono-au text-[11px] uppercase tracking-wider text-[#EFECE4]/85 transition">
+                Inspect Material Dossier →
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- v2 -> v3 PROGRESS BOUNDARY BANNER -->
+    <section id="v3-boundary" class="bg-[#131A16] py-14">
+      <div class="max-w-4xl mx-auto px-5 sm:px-8 text-center space-y-4">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#D49B54]/35 bg-[#D49B54]/10 font-mono-au text-[10px] uppercase tracking-[0.2em] text-[#D49B54]">
+          GATE 2 BOUNDARY · FRONT 40% UI COMPLETE
+        </div>
+        <h2 class="font-serif-au text-2xl sm:text-3xl text-[#EFECE4]">第二版（前 40% 高定视觉基线）评审边界</h2>
+        <p class="text-xs sm:text-sm text-[#9AA39C] max-w-2xl mx-auto leading-relaxed">
+          以上已完成方案 C「暮色林地静奢风」的导航体系、首屏 3 案例氛围展台、澳洲本土信任锚点与 2.5D 案例画廊。确认画风、材质细节、排版节奏与定位完全匹配后，第三版（后 60% UI）将在此下方无缝衔接：Z 轴五层工艺爆炸拆解、Before/After 拖拽滑块、30 秒 AI 庭院预览钩子、4 步流程与业主评价、3 步静止预约表单及 24/7 AI 顾问抽屉。
+        </p>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- PROJECT MATERIAL DOSSIER MODAL -->
+  <div id="dossierModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#151C18] text-[#EFECE4] rounded-2xl max-w-xl w-full border border-[#EFECE4]/15 shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 border-b border-[#EFECE4]/10 flex items-center justify-between">
+        <div>
+          <div id="dossierCode" class="font-mono-au text-[10px] tracking-[0.2em] text-[#D49B54] uppercase">PROJECT DOSSIER</div>
+          <h3 id="dossierTitle" class="font-serif-au text-2xl mt-0.5"></h3>
+        </div>
+        <button type="button" id="closeDossierBtn" class="px-2.5 py-1 rounded border border-white/20 font-mono-au text-xs hover:bg-white hover:text-[#0E1310] transition">ESC</button>
+      </div>
+      <div class="p-6 space-y-5 text-sm">
+        <p id="dossierSummary" class="text-[#9AA39C] leading-relaxed"></p>
+        <div class="grid grid-cols-2 gap-3 font-mono-au text-xs">
+          <div class="p-3.5 rounded-xl bg-[#0E1310] border border-white/10">
+            <div class="text-[#9AA39C] text-[10px]">KEY STONE / TIMBER</div>
+            <div id="dossierStone" class="text-[#EFECE4] mt-1"></div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[#0E1310] border border-white/10">
+            <div class="text-[#9AA39C] text-[10px]">DRAINAGE &amp; BASE</div>
+            <div id="dossierDrainage" class="text-[#EFECE4] mt-1"></div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[#0E1310] border border-white/10">
+            <div class="text-[#9AA39C] text-[10px]">NATIVE PLANTING</div>
+            <div id="dossierFlora" class="text-[#EFECE4] mt-1"></div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[#0E1310] border border-white/10">
+            <div class="text-[#9AA39C] text-[10px]">INVESTMENT / BUILD</div>
+            <div id="dossierMeta" class="text-[#D49B54] mt-1"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FEEDBACK TOAST -->
+  <div id="toastBanner" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-xl bg-[#1A241F] text-[#EFECE4] border border-[#D49B54]/50 shadow-2xl font-mono-au text-xs max-w-[90vw] text-center"></div>
+
+  <script>
+    const HERO_CASES = [
+      {
+        coords: '38.3742° S, 145.0195° E · LOT 680m²',
+        materialTag: 'SHOU SUGI BAN · DARK BASALT · NATIVE EUCALYPTUS',
+        title: 'Charred Timber Pavilion & Sunken Firepit',
+        budget: '$165k–$230k',
+        duration: '14 Weeks',
+        shader: 'Dusk Glow',
+        img: './templates/assets/twilight-sanctuary.jpg'
+      },
+      {
+        coords: '33.8290° S, 151.2440° E · LOT 610m²',
+        materialTag: 'OFF-FORM CONCRETE · 6MM CORTEN · XANTHORRHOEA',
+        title: 'Monolithic Concrete & Corten Native Slope',
+        budget: '$180k–$260k',
+        duration: '16 Weeks',
+        shader: 'Wind Foliage',
+        img: './templates/assets/coastal-brutalist.jpg'
+      },
+      {
+        coords: '33.8915° S, 151.2767° E · LOT 420m²',
+        materialTag: 'HONED SYDNEY SANDSTONE · CURVED WET-EDGE POOL',
+        title: 'Curved Sandstone & Infinity Plunge Pool',
+        budget: '$145k–$190k',
+        duration: '14 Weeks',
+        shader: 'Water Caustics',
+        img: './templates/assets/coastal-editorial.jpg'
+      }
+    ];
+
+    const DOSSIERS = [
+      {
+        code: 'DOSSIER 01 · RED HILL BUSHLAND',
+        title: 'Bushland Firepit & Basalt Sanctuary',
+        summary: 'Built for cool Mornington Peninsula evenings: a sheltered charred-timber pavilion anchored to a sunken basalt firepit and reflective dark-tiled plunge pool.',
+        stone: 'Bluestone & Charred Blackbutt',
+        drainage: '100mm Ag-Pipe + 20mm Blue Metal',
+        flora: 'Tree Ferns, Eucalyptus & Lomandra',
+        meta: '$165k–$230k · 14 Weeks'
+      },
+      {
+        code: 'DOSSIER 02 · MOSMAN HEADLAND',
+        title: 'Headland Corten & Native Terrace',
+        summary: 'Engineered to stabilize a steep coastal headland with cantilevered raw concrete platforms, weathered Corten planters, and salt-resilient native flora.',
+        stone: 'Off-Form Concrete + 6mm Corten',
+        drainage: 'Sub-Surface Stormwater Retention',
+        flora: 'Xanthorrhoea, Banksia & Westringia',
+        meta: '$180k–$260k · 16 Weeks'
+      },
+      {
+        code: 'DOSSIER 03 · BONDI BEACH',
+        title: 'Sculptural Sandstone & Infinity Plunge',
+        summary: 'Seamless indoor-outdoor coastal living featuring P5 slip-rated honed Sydney sandstone that stays cool underfoot beside a sculptural curved plunge pool.',
+        stone: '40mm Honed Sydney Sandstone',
+        drainage: 'Concealed Slot Drains + Sump',
+        flora: 'Coastal Rosemary & Silver Gum',
+        meta: '$145k–$190k · 14 Weeks'
+      }
+    ];
+
+    let isDuskMode = true;
+    let isMobileSim = false;
+    let toastTimer = null;
+
+    function showToast(text) {
+      const el = document.getElementById('toastBanner');
+      el.textContent = text;
+      el.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 3000);
+    }
+
+    // Hero 3-Case Switcher
+    function setHeroCase(index) {
+      const c = HERO_CASES[index];
+      document.getElementById('stageCoords').textContent = c.coords;
+      document.getElementById('stageMaterialTag').textContent = c.materialTag;
+      document.getElementById('stageTitle').textContent = c.title;
+      document.getElementById('stageBudget').textContent = c.budget;
+      document.getElementById('stageDuration').textContent = c.duration;
+      document.getElementById('stageShader').textContent = c.shader;
+      document.getElementById('heroStageImg').src = c.img;
+
+      document.querySelectorAll('.hero-case-btn').forEach((btn, i) => {
+        const active = i === index;
+        btn.classList.toggle('border-[#D49B54]/60', active);
+        btn.classList.toggle('bg-[#1A241F]', active);
+        btn.classList.toggle('border-[#EFECE4]/10', !active);
+        btn.classList.toggle('bg-[#141A17]/70', !active);
+      });
+    }
+
+    document.querySelectorAll('.hero-case-btn').forEach(btn => {
+      btn.addEventListener('click', () => setHeroCase(Number(btn.dataset.case)));
+    });
+
+    // Twilight / Daylight Ambient Toggle
+    const lightingToggleBtn = document.getElementById('lightingToggleBtn');
+    const heroStageImg = document.getElementById('heroStageImg');
+    lightingToggleBtn.addEventListener('click', () => {
+      isDuskMode = !isDuskMode;
+      lightingToggleBtn.textContent = isDuskMode ? '☾ Twilight 2700K' : '☀ Sydney Daylight';
+      heroStageImg.classList.toggle('hero-mode-dusk', isDuskMode);
+      heroStageImg.classList.toggle('hero-mode-day', !isDuskMode);
+    });
+
+    // Mobile Navigation Menu
+    const mobileMenuDrawer = document.getElementById('mobileMenuDrawer');
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      mobileMenuDrawer.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => mobileMenuDrawer.classList.add('hidden'));
+    });
+
+    // v2 Review Bar Controls
+    const siteShell = document.getElementById('siteShell');
+    const toggleMobileSimBtn = document.getElementById('toggleMobileSimBtn');
+    toggleMobileSimBtn.addEventListener('click', () => {
+      isMobileSim = !isMobileSim;
+      siteShell.classList.toggle('mobile-sim-frame', isMobileSim);
+      toggleMobileSimBtn.textContent = isMobileSim ? '视口: 手机 390px' : '视口: 桌面端';
+    });
+    document.getElementById('hideReviewBarBtn').addEventListener('click', () => {
+      document.getElementById('v2ReviewBar').classList.add('hidden');
+    });
+
+    // Project Dossier Modal
+    const dossierModal = document.getElementById('dossierModal');
+    document.querySelectorAll('.open-dossier-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const d = DOSSIERS[Number(btn.dataset.dossier)];
+        document.getElementById('dossierCode').textContent = d.code;
+        document.getElementById('dossierTitle').textContent = d.title;
+        document.getElementById('dossierSummary').textContent = d.summary;
+        document.getElementById('dossierStone').textContent = d.stone;
+        document.getElementById('dossierDrainage').textContent = d.drainage;
+        document.getElementById('dossierFlora').textContent = d.flora;
+        document.getElementById('dossierMeta').textContent = d.meta;
+        dossierModal.classList.remove('hidden');
+      });
+    });
+    document.getElementById('closeDossierBtn').addEventListener('click', () => dossierModal.classList.add('hidden'));
+    dossierModal.addEventListener('click', (e) => {
+      if (e.target === dossierModal) dossierModal.classList.add('hidden');
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') dossierModal.classList.add('hidden');
+    });
+
+    // Forward CTA Hooks (Connected in v3 & v5)
+    document.getElementById('heroAiCta').addEventListener('click', () => {
+      showToast('AI 庭院 30 秒预览流将在第三版（后 60% UI）接入本主线');
+    });
+    document.getElementById('heroMeasureCta').addEventListener('click', () => {
+      showToast('3 步静止预约测量表单将在第三版（后 60% UI）接入本主线');
+    });
+    document.getElementById('headerBookBtn').addEventListener('click', () => {
+      showToast('3 步预约测量表单将于第三版挂载并支持平滑锚点定位');
+    });
+    document.getElementById('clientPortalBtn').addEventListener('click', () => {
+      showToast('客户登录态与 Stripe 付费闭环将于第五版深度打磨接入');
+    });
+  </script>
+</body>
+</html>
