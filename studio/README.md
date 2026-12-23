@@ -17,3 +17,9 @@
 ## 测试
 
 安装 Python Playwright 及兼容 Chromium 后，运行 SITE=release python3 verify.py，可通过 CHROMIUM 环境变量指定浏览器可执行文件。测试使用临时目录保存截图。WebGL 用例要求可用的 WebGL2 实现。记录见 REPORT.md。
+
+## V3 · Red Hill
+
+在 project.html 的 Red Hill 方案下方选择池畔、火塘或凉亭，进入对应实时机位。也可直接打开 showroom.html，切换四个视角，拖动查看或改变时间。默认 Red Hill 为 18:30，另外两座庭院仍为早期体块。浏览器没有 WebGL2 时，带 view 参数的细节页会显示对应离线渲染。无参数时显示概念图。
+
+redhill/scene.js 和 redhill/cameras.json 作为几何与镜头数据源，离线重建见 redhill/README.md。运行 node redhill/check.mjs 检查空间约束。源文件与渲染工具不打包进静态站点。此阶段保留原有 WebGL2 预览器，用静态模板内嵌共享几何生成器，无需在 file:// 下请求 GLB。

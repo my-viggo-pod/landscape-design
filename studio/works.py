@@ -83,6 +83,10 @@ _STYLE = """<style>
 .esw.wk-dark small,.esw.wk-dark .wk-index{color:var(--brass)}
 .esw.wk-dark .wk-primary{background:var(--brass);color:var(--pine)}
 .esw.wk-dark .wk-primary:hover{background:var(--paper)}
+.esw #views{border-top:1px solid #152e2740;margin-top:38px;padding-top:38px}
+.rh-frames{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px;margin-top:28px}
+.rh-frames span{display:block;padding:16px 0;border-bottom:1px solid #152e2740}
+.rh-frames a:hover img{filter:brightness(1.15)}
 .esw .wk-note{display:grid;gap:22px;grid-template-columns:1fr 1.1fr auto;align-items:center;padding:26px 0}
 .esw .wk-note p,.esw .wk-copy p{line-height:1.65;font-size:clamp(16px,1.2vw,21px);max-width:53ch}
 .esw .wk-note small{margin-bottom:6px}
@@ -161,6 +165,11 @@ def _render(zh,base,is_gallery):
             body=f'''<div class="wk-editorial"><figure>{image}<figcaption><div class="wk-swatch">{swatches}</div></figcaption></figure>
             <div class="wk-copy"><h2 style="margin-bottom:28px;font-style:italic">{title}</h2>{story}</div></div>
             <div class="wk-actions wk-contact">{contact}{tour}<a class="wk-text" href="gallery.html?project={slug}">{t('Open gallery','进入画廊')} ↗</a></div>'''
+        if not is_gallery and slug=='red-hill':
+            names=t(['Poolside','Hearth','Pavilion'],['池畔','火塘','凉亭'])
+            frames=''.join(f"""<a href="showroom.html?project=red-hill&amp;view={key}"><img loading="lazy" width="1152" height="648" src="{base}assets/rh-{key}.webp" alt="{name}"><span>0{n} / {name} ↗</span></a>""" for n,(key,name) in enumerate(zip(['poolside','hearth','pavilion'],names),1))
+            body+=f"""<section id="views"><small>{t('From the model · Cycles renders','模型实渲 · Cycles')}</small><h2>{t('Three views at dusk','暮色下的三个视角')}</h2>
+            <p>{t('Select a view to open the live model at the same camera position.','选择一张渲染图，从同一机位进入实时模型。')}</p><div class="rh-frames">{frames}</div></section>"""
         templates.append(f'<template data-work="{slug}">{head}{body}</template>')
     return _STYLE+f'''<div class="esw {'wk-dark' if is_gallery else ''}" id="es-work">
     <div id="wk-root"><h1>{label}</h1><div class="wk-cardgrid">{''.join(cards)}</div></div>

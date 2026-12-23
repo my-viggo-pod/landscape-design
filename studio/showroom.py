@@ -1,13 +1,17 @@
-"""Early garden massing studies. Self-contained WebGL with an image fallback."""
+"""Garden studies. Self-contained WebGL with an image fallback."""
+from pathlib import Path
 
 def showroom(zh,base):
     def t(en,cn): return cn if zh else en
     return _CSS + f'''
     <section class="gardenModel">
-    <div class="gmTop"><div><small>{t('SPATIAL STUDIES · EARLY MASSING MODEL','空间研究 · 初步体块模型')}</small>
+    <div class="gmTop"><div><small>{t('SPATIAL STUDIES · CONCEPT MODEL','空间研究 · 设计模型')}</small>
     <h1>{t('Garden studies','庭院空间研究')}</h1></div>
     <nav aria-label="{t('Gardens','庭院')}">
     <a href="?project=red-hill">Red Hill</a><a href="?project=mosman">Mosman</a><a href="?project=bondi">Bondi</a></nav></div>
+    <div class="rhViews" hidden aria-label="{t('Camera views','观察机位')}">
+    {''.join(f'<button data-camera="{k}">{label}</button>' for k,label in enumerate(t(['Overview','Poolside','Hearth','Pavilion'],['总览','池畔','火塘','凉亭'])))}
+    </div>
     <div class="gmScene">
     <img src="{base}assets/red-hill.webp" alt="{t('Garden concept illustration','庭院概念效果图')}">
     <canvas hidden tabindex="0" aria-label="{t('Use the arrow keys to orbit, Shift and arrows to pan, plus or minus to zoom.','方向键环绕，按住 Shift 加方向键平移，加减键缩放。')}"></canvas>
@@ -26,7 +30,7 @@ def showroom(zh,base):
     </div>
     <div class="gmBottom"><p>{t('A schematic study of form and light. Drag the model to explore. A still illustration is shown when 3D is unavailable.','体块与光照概念示意。拖动模型探索空间，设备无法显示三维时将展示静态效果图。')}</p>
     <a href="project.html?project=red-hill">{t('Explore the design','了解设计')} ↗</a></div></section>
-    '''+_JS.replace('ASSETROOT',base).replace('VIEWART',t('View illustration','查看效果图')).replace('VIEWMODEL',t('View model','查看模型')).replace('ILLUSTRATION',t('Concept illustration','概念效果图')).replace('STUDY',t('Massing model','体块模型'))
+    '''+_JS.replace('CAMERA_DATA',Path(__file__).with_name('redhill').joinpath('cameras.json').read_text()).replace('/* SHARED GEOMETRY */',Path(__file__).with_name('redhill').joinpath('scene.js').read_text()).replace('ASSETROOT',base).replace('VIEWART',t('View illustration','查看效果图')).replace('VIEWMODEL',t('View model','查看模型')).replace('ILLUSTRATION',t('Concept illustration','概念效果图')).replace('STUDY',t('Massing model','体块模型')).replace('REALTIMELABEL',t('Live model','实时模型'))
 
 
 _CSS='''<style>
@@ -36,6 +40,10 @@ _CSS='''<style>
 .gmTop small,.gmBadge{font:12px monospace;letter-spacing:.1em}
 .gmTop a,.gmBottom a{font-size:15px;color:inherit;text-decoration:none;line-height:44px;border-bottom:1px solid transparent}
 .gmTop a[aria-current],.gmTop a:hover,.gmBottom a{border-color:currentColor}
+.rhViews{display:flex;gap:2px;margin:0 0 16px;flex-wrap:wrap}
+.rhViews button{border-bottom:1px solid #152e2740}
+.rhViews button[aria-pressed=true]{background:var(--pine);color:var(--paper)}
+@media(max-width:500px){.rhViews button{font-size:13px;padding-inline:7px;flex:1}}
 .gmScene{position:relative;height:clamp(360px,60vh,800px);background:var(--pine);overflow:hidden}
 .gmScene img,.gmScene canvas{height:100%;width:100%;object-fit:cover;display:block}
 .gmScene canvas{touch-action:none;cursor:grab}.gmScene canvas:active{cursor:grabbing}
@@ -61,13 +69,21 @@ pic.src='ASSETROOTassets/'+id+'.webp';
 root.querySelectorAll('nav a')[i].setAttribute('aria-current','page');
 q('.gmBottom a').href='project.html?project='+id;
 function display(on){
+  q('.rhViews').hidden=!on||i!==0;
   canvas.hidden=!on;pic.hidden=on;tools.hidden=!on;
   toggle.textContent=on?'VIEWART':'VIEWMODEL';
-  q('.gmBadge').textContent=name+'  /  '+(on?'STUDY':'ILLUSTRATION');
+  q('.gmBadge').textContent=name+'  /  '+(on?(i?'STUDY':'REALTIMELABEL'):'ILLUSTRATION');
 }
 display(false);
-const gl=canvas.getContext('webgl2',{antialias:true,alpha:false});
-if(!gl)return;
+const gl=canvas.getContext('webgl2',{antialias:window.innerWidth>700,alpha:false});
+if(!gl){
+ const v=new URLSearchParams(location.search).get('view');
+ if(!i&&['poolside','hearth','pavilion'].includes(v)){
+  pic.src='ASSETROOTassets/rh-'+v+'.webp';
+  q('.gmBadge').textContent='Red Hill / Cycles';
+ }
+ return;
+}
 canvas.addEventListener('webglcontextlost',()=>{display(false);toggle.hidden=true});
 const prog=gl.createProgram();
 function shader(type,src){
@@ -81,18 +97,28 @@ layout(location=1) in vec3 colour;
 uniform vec3 rightV,upV,backV,target;
 uniform vec2 scale;
 uniform float distanceV;
+uniform bool mirror;
 out vec3 world,albedo;
 void main(){
  world=point;albedo=colour;
- vec3 p=point-target;
+ vec3 p=point-target; if(mirror)p.y=-.12-point.y-target.y;
  float d=distanceV-dot(p,backV);
- gl_Position=vec4(vec2(dot(p,rightV),dot(p,upV))*scale,1.01*d-.5025,d);
+ gl_Position=vec4(vec2(dot(p,rightV),dot(p,upV))*scale,1.002*d-.16,d);
 }`);
 shader(gl.FRAGMENT_SHADER,`#version 300 es
 precision highp float;
 in vec3 world,albedo;
 uniform vec3 sun,fire;
-uniform float lightV;
+uniform float lightV,lamps;
+uniform bool redHillView,mirror,reflections;
+uniform sampler2D reflection;
+uniform vec2 viewport;
+uniform vec3 camera;
+float hash(vec2 p){
+ vec3 p3=fract(p.xyx*.1031);
+ p3+=dot(p3,p3.yzx+33.33);
+ return fract((p3.x+p3.y)*p3.z);
+}
 out vec4 result;
 void main(){
  vec3 n=normalize(cross(dFdx(world),dFdy(world)));
@@ -102,6 +128,24 @@ void main(){
  vec3 base=albedo*(vec3(.21,.28,.38)+lightV*.36+direct*lightV*vec3(.59,.49,.36));
  base+=glow*vec3(.96,.49,.12)*2./(.85+fall*fall);
  if(albedo.r>.99)base=albedo*(.9+.4*glow);
+ if(redHillView){
+  bool pool=distance(albedo,vec3(20.,62.,64.)/255.)<.003;
+  if(mirror&&(pool||world.y<-.06))discard;
+  float grain=hash(floor((world.xz+world.y*vec2(.15,1.))*205.));
+  float roof= smoothstep(1.35,2.,world.x)*(1.-smoothstep(.6,1.3,world.z))*(1.-step(2.92,world.y));
+  vec3 light=vec3(.16,.22,.32)+lightV*(.39+direct*vec3(.62,.54,.39))*(1.-.62*roof);
+  float hearth=lamps*1.02/(.38+fall*fall);
+  float ceiling=roof*lamps*(.29+.94/(.7+distance(world,vec3(3.8,2.4,-.8))));
+  float upLight=lamps*1.025/(.5+pow(distance(world,vec3(-2.7,.2,3.)),2.));
+  base=albedo*(light+vec3(1.,.58,.24)*(ceiling+hearth+upLight))*(.925+grain*.15);
+  if(albedo.r>.99)base=albedo*(.6+.65*lamps);
+  if(pool){
+   vec2 ripple=vec2(sin(world.z*84.+sin(world.x*21.)),sin(world.x*23.+world.z*52.))*.0026;
+   vec3 env=reflections?texture(reflection,gl_FragCoord.xy/viewport+ripple).rgb:vec3(.23,.38,.42);
+   float f=pow(1.-abs(normalize(camera-world).y),3.);
+   base=mix(albedo*(.25+.42*lightV),env,.32+.62*f);
+  }
+ }
  result=vec4(base,1.);
 }`);
 gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))return;
@@ -135,6 +179,10 @@ function tree(x,y,z,h){
  box(x-.08,y,z-.08,.16,h,.16,0x8e7259);
  for(let a=0;a<4;a++)crown(x+cos(a*2)*.62,y+h-.42*rand(),z+sin(a*2)*.62,.7+rand()*.65,[0x71845a,0x5b725b,0x90a275,0x46663f][a]);
 }
+/* SHARED GEOMETRY */
+if(!i){
+ redHill((g,a,b,c,col)=>tri(a,b,c,col));
+}else{
 const stone=0xe2cfaa,wood=0x84593c,water=0x519a99,steel=0xa35232;
 box(-7,-.65,-5,14,.65,10,0x84715a);
 for(let a=0;a<14;a++)for(let b=0;b<10;b++)box(a-7,0,b-5,.99,.08,.99,stone);
@@ -155,36 +203,68 @@ if(i===1){
  for(const z of [-3.4,-.1])box(-6.1,2.62,z,6.6,.22,.2,m);
  box(-5.5,.08,-3.1,4.8,.53,.6,wood);box(-5.5,.08,-3.1,4.8,1,.12,wood);
  box(-4.4,.1,-1.98,3,.64,.9,stone);
- if(i===0){
-   box(1,.08,-3.9,4.6,.12,8,0x463f36);box(1.15,.2,-3.75,4.3,.02,7.7,0x396561);
-   box(-3.3,.08,1.45,1.7,.32,1.7,0x594635);
-   for(let k=0;k<16;k++)box(-3+rand(),.4,1.7+rand(),.16,.1+rand()*.5,.13,0xffa340);
-   box(-5,.08,1,.6,.49,3.2,wood);box(-5,.08,3.6,4,.49,.6,wood);
- }else{
    for(let k=0;k<64;k++){
      const edge=(a,r,y)=>[2+r*cos(a),y,1+r*.88*sin(a)],a=k*PI/32,b=a+PI/32;
      tri([2,.13,1],edge(a,3,.13),edge(b,3,.13),water);
      quad(edge(a,3,.15),edge(b,3,.15),edge(b,3.4,.15),edge(a,3.4,.15),0xf4e6ce);
    }
    for(let j=0;j<2;j++)box(-4.6+j*1.5,.08,1,1,.36,2.45,0xe0a868);
- }
  for(let k=0;k<6;k++)tree(k*2.4-6,.08,-4.4,2+rand()*(i===0?4:1));
  for(let k=0;k<60;k++)crown((k%2?1:-1)*(6.24+rand()*.5),.32,rand()*9-4.5,.28+rand()*.38,0x74905c);
 }
+}
 gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
+const count=verts.length/6;
 gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(verts),gl.STATIC_DRAW);
+verts.length=0;
 for(let k=0;k<2;k++){
  gl.enableVertexAttribArray(k);gl.vertexAttribPointer(k,3,gl.FLOAT,false,24,k*12);
 }
 const u=s=>gl.getUniformLocation(prog,s);
-let yaw,pitch,zoom,x,y,z,pan=false;
+const mirrorTex=gl.createTexture(), fbo=gl.createFramebuffer();
+gl.bindTexture(gl.TEXTURE_2D,mirrorTex);
+gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+for(const wrap of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,wrap,gl.CLAMP_TO_EDGE);
+const resolution=i===0?(innerWidth>700?512:256):1;
+gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,resolution,resolution,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
+gl.bindFramebuffer(gl.FRAMEBUFFER,fbo);
+gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,mirrorTex,0);
+const depth=gl.createRenderbuffer();
+gl.bindRenderbuffer(gl.RENDERBUFFER,depth);
+gl.renderbufferStorage(gl.RENDERBUFFER,gl.DEPTH_COMPONENT16,resolution,resolution);
+gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,depth);
+const canReflect=!i&&gl.checkFramebufferStatus(gl.FRAMEBUFFER)===gl.FRAMEBUFFER_COMPLETE;
+gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+gl.uniform1i(u('redHillView'),!i);
+gl.uniform1i(u('reflections'),canReflect);
+let yaw,pitch,zoom,x,y,z,pan=false,cam=0;
+const cameras=CAMERA_DATA, poses=[null,...Object.values(cameras)];
+const keys=['overview',...Object.keys(cameras).map(k=>k.toLowerCase())];
+const preset=keys.indexOf(new URLSearchParams(location.search).get('view'));
+const buttons=root.querySelectorAll('[data-camera]');
+function setCamera(j){
+ cam=j;
+ if(!i){
+  const lang=document.querySelector('a[hreflang]');
+  lang.search='?project=red-hill&view='+keys[j];
+  q('.gmBottom a').hash='views';
+ }
+ if(!cam){yaw=i ? .52 : .24;pitch=i ? .54 : .46;zoom=i ? 1 : 1.23;x=z=0;y=i===1?2.4:1.35}
+ else{
+  const [a,b,c,X,Y,Z]=poses[j],d=Math.hypot(a-X,b-Y,c-Z);
+  x=X;y=Y;z=Z;zoom=25/d;yaw=Math.atan2(a-X,c-Z);pitch=Math.asin((b-Y)/d);
+ }
+ buttons.forEach((b,k)=>b.setAttribute('aria-pressed',String(k===cam)));
+}
+buttons.forEach((b,j)=>b.onclick=()=>{setCamera(j);draw()});
 const clamp=(n,a,b)=>Math.min(b,Math.max(a,n));
-function reset(){yaw=.52;pitch=.54;zoom=1;x=z=0;y=i===1?2.4:1.35}
-reset();
+function reset(){setCamera(i ? 0 : 1)}
+setCamera(i ? 0 : preset>=0 ? preset : 1);
 const range=q('input');
-function draw(){
+if(!i)range.value=1110;
+function draw(moving=false){
  if(canvas.hidden)return;
- const ratio=Math.min(window.devicePixelRatio||1,2),W=Math.round(canvas.clientWidth*ratio),H=Math.round(canvas.clientHeight*ratio);
+ const ratio=Math.min(window.devicePixelRatio||1,1.6,1600/Math.max(1,canvas.clientWidth)),W=Math.round(canvas.clientWidth*ratio),H=Math.round(canvas.clientHeight*ratio);
  if(!W||!H)return;
  if(canvas.width!==W||canvas.height!==H){canvas.width=W;canvas.height=H}
  gl.viewport(0,0,W,H);
@@ -193,24 +273,50 @@ function draw(){
  gl.clearColor(.05+.71*light,.1+.69*light,.16+.62*light,1);
  gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
  gl.uniform3f(u('target'),x,y,z);
+ gl.uniform1f(u('lamps'),clamp((time-1020)/60,0,1));
+ gl.uniform2f(u('viewport'),W,H);
+ gl.uniform3f(u('camera'),x+25/zoom*sin(yaw)*cos(pitch),y+25/zoom*sin(pitch),z+25/zoom*cos(yaw)*cos(pitch));
  gl.uniform3f(u('sun'),.88*cos(angle),.88*sin(angle),.475);
  gl.uniform1f(u('lightV'),light);
- gl.uniform3f(u('fire'),...(i===0?[-2.5,.9,2.2]:i===1?[1.7,2,0]:[-3,1,-2]));
+ gl.uniform3f(u('fire'),...(i===0?[-.18,.7,-.14]:i===1?[1.7,2,0]:[-3,1,-2]));
  gl.uniform3f(u('rightV'),cos(yaw),0,-sin(yaw));
  gl.uniform3f(u('upV'),-sin(yaw)*sin(pitch),cos(pitch),-cos(yaw)*sin(pitch));
  gl.uniform3f(u('backV'),sin(yaw)*cos(pitch),sin(pitch),cos(yaw)*cos(pitch));
  gl.uniform1f(u('distanceV'),25/zoom);
- const lens=Math.min(2.87,2.56*W/H);
+ const lens=cam?poses[cam][6]/18*Math.min(W/H,1.95):Math.min(2.87,2.56*W/H);
  gl.uniform2f(u('scale'),lens*H/W,lens);
- gl.drawArrays(gl.TRIANGLES,0,verts.length/6);
+ const reflect=canReflect&&!moving;
+ gl.uniform1i(u('reflections'),reflect);
+ if(reflect){
+   gl.bindTexture(gl.TEXTURE_2D,null);
+   gl.bindFramebuffer(gl.FRAMEBUFFER,fbo);
+   gl.viewport(0,0,resolution,resolution);
+   gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+   gl.uniform1i(u('mirror'),1);
+   gl.drawArrays(gl.TRIANGLES,0,count);
+   gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+   gl.bindTexture(gl.TEXTURE_2D,mirrorTex);
+   gl.viewport(0,0,W,H);
+   gl.uniform1i(u('mirror'),0);
+ }
+ gl.drawArrays(gl.TRIANGLES,0,count);
+}
+let pending=false,rest;
+function schedule(){
+ if(pending)return;
+ pending=true;
+ requestAnimationFrame(()=>{
+  pending=false;draw(true);
+  clearTimeout(rest);rest=setTimeout(()=>draw(),140);
+ });
 }
 function move(dx,dy,shift){
  if(shift){
    x=clamp(x-dx*cos(yaw)*.024,-7,7);z=clamp(z+dx*sin(yaw)*.024,-6,6);y=clamp(y+dy*.02,-4,7);
- }else{yaw-=dx*.009;pitch=clamp(pitch+dy*.006,.09,1.52)}
- draw();
+ }else{yaw-=dx*.009;pitch=clamp(pitch+dy*.006,cam ? .015 : .09,1.52)}
+ schedule();
 }
-function magnify(v){zoom=clamp(zoom*v,.72,2.1);draw()}
+function magnify(v){zoom=clamp(zoom*v,cam?1.25:.72,cam?10:2.1);draw()}
 let drag=null;
 canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,e.pointerId]};
 canvas.onpointermove=e=>{
@@ -232,9 +338,9 @@ root.querySelectorAll('[data-op]').forEach(b=>b.onclick=()=>{
  q('[data-op=orbit]').setAttribute('aria-pressed',String(!pan));
  q('[data-op=pan]').setAttribute('aria-pressed',String(pan));draw();
 });
-range.oninput=draw;
+range.oninput=()=>{q('output').value=String(Math.floor(range.value/60)).padStart(2,'0')+':'+String(range.value%60).padStart(2,'0');schedule()};
 toggle.hidden=false;toggle.onclick=()=>{display(canvas.hidden);draw()};
 display(true);draw();
-window.addEventListener('resize',draw);
+window.addEventListener('resize',schedule);
 })();
 </script>'''

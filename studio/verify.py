@@ -4,7 +4,7 @@ from urllib.parse import urlsplit,unquote
 from playwright.sync_api import sync_playwright
 root=Path(__file__).parent.resolve()/os.getenv('SITE','dist')
 with sync_playwright() as p:
- b=p.chromium.launch(executable_path=os.getenv('CHROMIUM'),args=['--use-gl=swiftshader','--disable-dev-shm-usage'])
+ b=p.chromium.launch(executable_path=os.getenv('CHROMIUM'),args=['--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage'])
  errors=[]
  print(b.version)
  for width in [390,1440,768]:
@@ -31,14 +31,14 @@ with sync_playwright() as p:
   page.close()
  page=b.new_page(viewport={'width':390,'height':844})
  page.on('pageerror',lambda e:errors.append(str(e)))
- page.set_default_timeout(8000)
+ page.set_default_timeout(60000)
  def visit(stem,q=''):
   page.goto((root/(stem+'.html')).as_uri()+q)
  for slug in ['red-hill','mosman','bondi']:
   visit('showroom','?project='+slug)
   assert page.locator('canvas').is_visible()
   page.locator('.gmControls input').press('ArrowRight')
-  assert '17:05' in page.locator('output').inner_text()
+  assert ('18:35' if slug=='red-hill' else '17:05') in page.locator('output').inner_text()
   page.locator('canvas').press('ArrowLeft')
   page.screenshot(path='/tmp/'+slug+'-model.png')
   page.locator('.gmSwitch').click()
@@ -49,6 +49,12 @@ with sync_playwright() as p:
   page.locator('.wk-frame .wk-open').click()
   assert page.locator('dialog').is_visible()
   page.keyboard.press('Escape')
+ for n,view in enumerate(['poolside','hearth','pavilion'],1):
+  visit('project','?project=red-hill')
+  page.locator('.rh-frames a').nth(n-1).click()
+  assert page.locator(f'[data-camera="{n}"]').get_attribute('aria-pressed')=='true'
+  assert 'view='+view in page.locator('a[hreflang]').get_attribute('href')
+  assert page.locator('canvas').evaluate("c=>c.getContext('webgl2').getError()")==0
  visit('engineering')
  page.locator('.axModes button').last.click()
  assert page.locator('.axList button').count()==9
@@ -67,6 +73,9 @@ with sync_playwright() as p:
  page.add_init_script('HTMLCanvasElement.prototype.getContext=()=>null')
  visit('showroom')
  assert page.locator('.gmScene img').is_visible()
+ visit('zh/showroom','?project=red-hill&view=hearth')
+ assert page.locator('.gmScene img').get_attribute('src').endswith('rh-hearth.webp')
+ assert page.locator('.gmScene img').evaluate('el=>el.naturalWidth>0')
  assert not errors,errors
  print('Interaction tests passed')
  b.close()
