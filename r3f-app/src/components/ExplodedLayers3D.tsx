@@ -1,8 +1,8 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { ContactShadows, Environment, Html, Lightformer, OrbitControls, RoundedBox } from '@react-three/drei';
 import * as THREE from 'three';
-import { Layers, RotateCw, Maximize, Minimize } from 'lucide-react';
+import { Layers, RotateCw, Maximize, Minimize, Focus, Play, Square } from 'lucide-react';
 import { SITE_CONFIG, type Lang } from '../config/site.config';
 import { createProceduralPBRMaps, type ProceduralPBRMaps } from '../utils/proceduralTextures';
 
@@ -470,9 +470,66 @@ const DatumGuideRods: React.FC<{ explodeFactor: number }> = ({ explodeFactor }) 
   );
 };
 
+/* Bespoke hero camera viewpoints for Guided Tour 1->5 (TBM Teardown / Francis Turbine style) */
+const LAYER_TOUR_VIEWS: Array<{ pos: [number, number, number]; targetOffsetY: number }> = [
+  { pos: [6.8, 3.2, 7.2], targetOffsetY: -2.0 },  // L1 Earthworks & survey pegs
+  { pos: [5.8, 2.5, 6.2], targetOffsetY: -1.0 },  // L2 NSW 100mm Ag-Pipe & Blue Metal
+  { pos: [6.4, 4.4, 6.4], targetOffsetY: 0.0 },   // L3 Honed Sandstone & Plunge Pool
+  { pos: [-5.8, 3.4, 6.8], targetOffsetY: 1.0 },  // L4 Charred Timber Pavilion & Firepit
+  { pos: [7.6, 5.8, 7.6], targetOffsetY: 1.8 },   // L5 Native Flora Canopy
+];
+
+const TourCameraRig: React.FC<{
+  activeLayer: number;
+  explode: number;
+  isolated: boolean;
+  touring: boolean;
+  controlsRef: React.RefObject<any>;
+}> = ({ activeLayer, explode, isolated, touring, controlsRef }) => {
+  const { camera } = useThree();
+  const desiredPos = useMemo(() => new THREE.Vector3(8.3, 6.1, 8.5), []);
+  const desiredTarget = useMemo(() => new THREE.Vector3(0, 0, 0), []);
+  const isReturning = useRef(false);
+  const prevTouring = useRef(false);
+
+  useFrame((_, delta) => {
+    const dt = Math.min(delta, 0.08);
+    if (touring) {
+      prevTouring.current = true;
+      isReturning.current = false;
+      const view = LAYER_TOUR_VIEWS[activeLayer] ?? LAYER_TOUR_VIEWS[0];
+      const layerY = isolated ? 0 : (activeLayer - 2) * (0.44 + explode * 1.08) - 0.15;
+      desiredPos.set(view.pos[0], view.pos[1] + (isolated ? 0 : layerY * 0.4), view.pos[2]);
+      desiredTarget.set(0, isolated ? 0.15 : layerY, 0);
+      camera.position.lerp(desiredPos, Math.min(1, dt * 3.4));
+      if (controlsRef.current) {
+        controlsRef.current.target.lerp(desiredTarget, Math.min(1, dt * 4.2));
+        controlsRef.current.update();
+      }
+    } else if (prevTouring.current) {
+      prevTouring.current = false;
+      isReturning.current = true;
+      desiredPos.set(8.3, 6.1, 8.5);
+      desiredTarget.set(0, 0, 0);
+    } else if (isReturning.current) {
+      camera.position.lerp(desiredPos, Math.min(1, dt * 3.2));
+      if (controlsRef.current) {
+        controlsRef.current.target.lerp(desiredTarget, Math.min(1, dt * 3.8));
+        controlsRef.current.update();
+      }
+      if (camera.position.distanceTo(desiredPos) < 0.08) {
+        isReturning.current = false;
+      }
+    }
+  });
+
+  return null;
+};
+
 interface LayerMeshProps {
   index: number;
   active: boolean;
+  isolated: boolean;
   explodeFactor: number;
   label: string;
   maps: ProceduralPBRMaps;
@@ -482,6 +539,7 @@ interface LayerMeshProps {
 const ExplodedLayerMesh: React.FC<LayerMeshProps> = ({
   index,
   active,
+  isolated,
   explodeFactor,
   label,
   maps,
@@ -527,8 +585,8 @@ const ExplodedLayerMesh: React.FC<LayerMeshProps> = ({
 
   useFrame((_, delta) => {
     if (!groupRef.current) return;
-    const baseY = (index - 2) * (0.44 + explodeFactor * 1.08);
-    const liftY = active ? baseY + 0.16 : baseY;
+    const baseY = isolated && active ? 0 : (index - 2) * (0.44 + explodeFactor * 1.08);
+    const liftY = isolated ? 0 : active ? baseY + 0.16 : baseY;
     groupRef.current.position.y += (liftY - groupRef.current.position.y) * Math.min(1, delta * 8);
   });
 
@@ -538,6 +596,7 @@ const ExplodedLayerMesh: React.FC<LayerMeshProps> = ({
   return (
     <group
       ref={groupRef}
+      visible={!isolated || active}
       onClick={(e) => {
         e.stopPropagation();
         onSelect();
@@ -616,7 +675,7 @@ const ExplodedLayerMesh: React.FC<LayerMeshProps> = ({
         <group>
           {/* Corten/Steel-edged gravel retention tray */}
           <RoundedBox args={[5.56, 0.16, 4.16]} radius={0.028} smoothness={3} position={[0, -0.04, 0]} castShadow receiveShadow>
-            <meshStandardMaterial color="#2f3940" roughness={0.58} metalness={0.38} envMapIntensity={1.2} emissive={emissive} emissiveIntensity={emissiveIntensity} />
+            <meshStandardMaterial map={maps.gravelColor} normalMap={maps.gravelNormal} normalScale={new THREE.Vector2(1.1, 1.1)} color="#5d6973" roughness={0.78} metalness={0.18} envMapIntensity={1.1} emissive={emissive} emissiveIntensity={emissiveIntensity} />
           </RoundedBox>
           {/* 360 Instanced 20mm Blue Metal angular crushed basalt stones */}
           <InstancedStones
@@ -982,70 +1041,132 @@ const ExplodedLayerMesh: React.FC<LayerMeshProps> = ({
 const PureCodeExplodedScene: React.FC<{
   lang: Lang;
   activeLayer: number;
+  isolated: boolean;
+  touring: boolean;
   explode: number;
   autoRotate: boolean;
   onSelectLayer: (id: number) => void;
-}> = ({ lang, activeLayer, explode, autoRotate, onSelectLayer }) => {
+  onStopTour: () => void;
+}> = ({ lang, activeLayer, isolated, touring, explode, autoRotate, onSelectLayer, onStopTour }) => {
+  const controlsRef = useRef<any>(null);
   const maps = useMemo(() => createProceduralPBRMaps(), []);
   useEffect(() => () => maps.dispose(), [maps]);
 
+  const skyUniforms = useMemo(() => ({
+    uTop: { value: new THREE.Color('#2c4452') },
+    uMid: { value: new THREE.Color('#5f787d') },
+    uHorizon: { value: new THREE.Color('#b9a78c') },
+    uGround: { value: new THREE.Color('#1f2924') },
+  }), []);
+
   return (
     <>
-      <color attach="background" args={['#080C0A']} />
-      <fog attach="fog" args={['#080C0A', 21, 42]} />
+      <color attach="background" args={['#3b4f56']} />
+      <fog attach="fog" args={['#7c8a86', 20, 52]} />
 
-      {/* 100% Pure-Code Procedural Studio IBL (zero external HDRI fetch — works offline in single-file HTML) */}
-      <Environment resolution={256} frames={1}>
-        {/* Overhead warm architectural softbox */}
-        <Lightformer form="rect" intensity={2.6} color="#fff2de" position={[0, 9, 1]} rotation={[Math.PI / 2, 0, 0]} scale={[12, 8, 1]} />
-        {/* Key warm sunlight strip */}
-        <Lightformer form="rect" intensity={3.2} color="#ffd7a3" position={[9, 5, 7]} target={[0, 0, 0]} scale={[5, 6, 1]} />
-        {/* Cool Sydney sky rim light */}
-        <Lightformer form="ring" intensity={2.2} color="#8fc4e8" position={[-9, 4, -6]} target={[0, 0, 0]} scale={7} />
-        {/* Subtle warm amber ground bounce */}
-        <Lightformer form="rect" intensity={0.75} color="#614a32" position={[0, -5, 0]} rotation={[-Math.PI / 2, 0, 0]} scale={[14, 14, 1]} />
+      {/* Luminous Architectural Cyclorama Sky Dome (zero black void, works 100% offline) */}
+      <mesh scale={[60, 60, 60]}>
+        <sphereGeometry args={[1, 32, 24]} />
+        <shaderMaterial
+          side={THREE.BackSide}
+          depthWrite={false}
+          uniforms={skyUniforms}
+          vertexShader={`
+            varying vec3 vWorldPos;
+            void main() {
+              vec4 wp = modelMatrix * vec4(position, 1.0);
+              vWorldPos = wp.xyz;
+              gl_Position = projectionMatrix * viewMatrix * wp;
+            }
+          `}
+          fragmentShader={`
+            uniform vec3 uTop;
+            uniform vec3 uMid;
+            uniform vec3 uHorizon;
+            uniform vec3 uGround;
+            varying vec3 vWorldPos;
+            void main() {
+              float h = normalize(vWorldPos).y;
+              vec3 sky = mix(uHorizon, uMid, smoothstep(0.0, 0.3, max(0.0, h)));
+              sky = mix(sky, uTop, smoothstep(0.28, 0.85, max(0.0, h)));
+              vec3 col = mix(uGround, sky, smoothstep(-0.18, 0.04, h));
+              gl_FragColor = vec4(col, 1.0);
+            }
+          `}
+        />
+      </mesh>
+
+      {/* Calibrated Studio IBL Fill Only (no competing second-sun per threejs-lighting-and-gi) */}
+      <Environment resolution={256} frames={1} environmentIntensity={0.78}>
+        <Lightformer form="rect" intensity={1.85} color="#eef4f7" position={[0, 11, 2]} rotation={[Math.PI / 2, 0, 0]} scale={[18, 12, 1]} />
+        <Lightformer form="ring" intensity={1.45} color="#9ad0f5" position={[-11, 5, -8]} target={[0, 0, 0]} scale={10} />
+        <Lightformer form="rect" intensity={0.75} color="#7c6c56" position={[0, -5, 0]} rotation={[-Math.PI / 2, 0, 0]} scale={[18, 18, 1]} />
       </Environment>
 
-      <ambientLight intensity={0.28} />
-      <hemisphereLight args={['#dce9e3', '#2d2319', 0.52]} />
+      <ambientLight intensity={0.34} color="#e7efe9" />
+      <hemisphereLight args={['#e2eef5', '#4a3f32', 0.72]} />
       <directionalLight
         position={[9.5, 14.5, 8.5]}
-        intensity={2.15}
-        color="#fff1db"
+        intensity={2.75}
+        color="#fff1da"
         castShadow
         shadow-mapSize-width={2048}
         shadow-mapSize-height={2048}
-        shadow-camera-near={1}
-        shadow-camera-far={34}
-        shadow-camera-left={-7}
-        shadow-camera-right={7}
-        shadow-camera-top={7}
-        shadow-camera-bottom={-7}
-        shadow-bias={-0.0002}
-        shadow-normalBias={0.028}
+        shadow-camera-near={2}
+        shadow-camera-far={26}
+        shadow-camera-left={-5.8}
+        shadow-camera-right={5.8}
+        shadow-camera-top={5.8}
+        shadow-camera-bottom={-5.8}
+        shadow-bias={0}
+        shadow-normalBias={0.018}
       />
-      <directionalLight position={[-8, 6, -7]} intensity={0.78} color="#9bc4e0" />
-      <pointLight position={[-5.5, 2.8, -4.8]} intensity={1.05} color="#D49B54" />
+      <directionalLight position={[-9, 7, -8]} intensity={0.42} color="#a6d0ec" />
+      <pointLight position={[-5.5, 2.8, -4.8]} intensity={1.35} color="#e0aa62" distance={18} />
 
-      {/* Architectural Museum Maquette Plinth Ring */}
+      {/* Architectural Exterior Ground Apron + Maquette Plinth + Distant Australian Ridge */}
       <group position={[0, -3.72, 0]}>
+        <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.04, 0]} receiveShadow>
+          <circleGeometry args={[36, 64]} />
+          <meshStandardMaterial color="#2c3a32" roughness={0.94} metalness={0.02} />
+        </mesh>
         <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
-          <circleGeometry args={[5.4, 64]} />
-          <meshStandardMaterial color="#0e1411" roughness={0.85} metalness={0.18} />
+          <circleGeometry args={[5.55, 64]} />
+          <meshStandardMaterial color="#222a25" roughness={0.78} metalness={0.14} />
         </mesh>
-        <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.005, 0]}>
-          <ringGeometry args={[5.32, 5.38, 64]} />
-          <meshBasicMaterial color="#D49B54" transparent opacity={0.34} />
+        <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.008, 0]}>
+          <ringGeometry args={[5.42, 5.5, 64]} />
+          <meshBasicMaterial color="#D49B54" transparent opacity={0.55} />
         </mesh>
+        <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.004, 0]}>
+          <ringGeometry args={[8.8, 8.85, 64]} />
+          <meshBasicMaterial color="#efece4" transparent opacity={0.18} />
+        </mesh>
+        {/* Distant low bushland hill silhouettes */}
+        {Array.from({ length: 14 }).map((_, i) => {
+          const ang = (i / 14) * Math.PI * 2;
+          const dist = 21 + (i % 3) * 3.5;
+          return (
+            <mesh
+              key={i}
+              position={[Math.cos(ang) * dist, 1.3 + (i % 2) * 0.6, Math.sin(ang) * dist]}
+              scale={[5.2, 2.2 + (i % 3) * 0.65, 3.8]}
+            >
+              <dodecahedronGeometry args={[1, 1]} />
+              <meshStandardMaterial color={i % 2 === 0 ? '#314239' : '#3a4c42'} roughness={0.98} />
+            </mesh>
+          );
+        })}
       </group>
 
       <group position={[0, -0.15, 0]}>
-        <DatumGuideRods explodeFactor={explode} />
+        {!isolated && <DatumGuideRods explodeFactor={explode} />}
         {SITE_CONFIG.explodedLayers.map((layer) => (
           <ExplodedLayerMesh
             key={layer.id}
             index={layer.id}
             active={activeLayer === layer.id}
+            isolated={isolated}
             explodeFactor={explode}
             label={layer[lang].short}
             maps={maps}
@@ -1055,14 +1176,17 @@ const PureCodeExplodedScene: React.FC<{
       </group>
 
       <ContactShadows position={[0, -3.7, 0]} opacity={0.44} scale={18} blur={2.4} />
+      <TourCameraRig activeLayer={activeLayer} explode={explode} isolated={isolated} touring={touring} controlsRef={controlsRef} />
       <OrbitControls
+        ref={controlsRef}
         enableZoom={false}
         enableDamping
         dampingFactor={0.07}
-        autoRotate={autoRotate}
+        autoRotate={autoRotate && !touring}
         autoRotateSpeed={0.62}
         minPolarAngle={0.42}
         maxPolarAngle={1.32}
+        onStart={onStopTour}
       />
     </>
   );
@@ -1084,6 +1208,8 @@ export const ExplodedLayers3D: React.FC<Props> = ({ lang, standalone = false }) 
   const [activeLayer, setActiveLayer] = useState(1);
   const [explode, setExplode] = useState(0.32);
   const [autoRotate, setAutoRotate] = useState(true);
+  const [isolated, setIsolated] = useState(false);
+  const [touring, setTouring] = useState(false);
 
   const explodeRef = useRef(0.32);
   const manualOverrideRef = useRef(false);
@@ -1149,6 +1275,16 @@ export const ExplodedLayers3D: React.FC<Props> = ({ lang, standalone = false }) 
     };
   }, [standalone]);
 
+  useEffect(() => {
+    if (!touring) return;
+    manualOverrideRef.current = true;
+    updateExplode(0.88, false);
+    const id = window.setInterval(() => {
+      setActiveLayer((prev) => (prev + 1) % SITE_CONFIG.explodedLayers.length);
+    }, 3400);
+    return () => window.clearInterval(id);
+  }, [touring]);
+
   const activeSpec = SITE_CONFIG.explodedLayers[activeLayer][lang];
 
   return (
@@ -1175,8 +1311,8 @@ export const ExplodedLayers3D: React.FC<Props> = ({ lang, standalone = false }) 
             dpr={[1, 2]}
             gl={{
               antialias: true,
-              toneMapping: THREE.ACESFilmicToneMapping,
-              toneMappingExposure: 1.08,
+              toneMapping: THREE.AgXToneMapping,
+              toneMappingExposure: 1.1,
             }}
             camera={{ position: [8.3, 6.1, 8.5], fov: 35 }}
             style={{ touchAction: 'pan-y' }}
@@ -1184,16 +1320,19 @@ export const ExplodedLayers3D: React.FC<Props> = ({ lang, standalone = false }) 
             <PureCodeExplodedScene
               lang={lang}
               activeLayer={activeLayer}
+              isolated={isolated}
+              touring={touring}
               explode={explode}
               autoRotate={autoRotate}
-              onSelectLayer={setActiveLayer}
+              onSelectLayer={(idx) => { setTouring(false); setActiveLayer(idx); }}
+              onStopTour={() => setTouring(false)}
             />
           </Canvas>
         </div>
 
         {/* Subtle Vignette Gradients */}
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-[#090E0B]/88 via-[#090E0B]/40 to-transparent" />
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[#090E0B]/88 via-[#090E0B]/35 to-transparent" />
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-[#162226]/72 via-[#162226]/28 to-transparent" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-[#162226]/72 via-[#162226]/24 to-transparent" />
 
         {/* Top Overlay */}
         <div className={`pointer-events-none absolute inset-x-0 top-0 z-20 px-5 sm:px-8 pb-5 flex flex-col lg:flex-row lg:items-start justify-between gap-4 ${standalone ? "pt-16 sm:pt-20" : "pt-5 sm:pt-8"}`}>
@@ -1252,6 +1391,44 @@ export const ExplodedLayers3D: React.FC<Props> = ({ lang, standalone = false }) 
                 {explode > 0.5
                   ? lang === 'en' ? 'Assemble' : '合拢'
                   : lang === 'en' ? 'Explode' : '展开'}
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setIsolated((v) => !v)}
+              className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl backdrop-blur-md border text-[12px] transition ${
+                isolated
+                  ? 'bg-[#D49B54]/20 border-[#D49B54]/75 text-[#D49B54]'
+                  : 'bg-[#0E1310]/85 border-[#EFECE4]/15 text-[#EFECE4] hover:border-[#D49B54]'
+              }`}
+            >
+              <Focus className="w-3.5 h-3.5" />
+              <span>{lang === 'en' ? 'Isolate' : '孤立单层'}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                if (!touring) {
+                  setActiveLayer(0);
+                  setIsolated(false);
+                  setTouring(true);
+                } else {
+                  setTouring(false);
+                }
+              }}
+              className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl backdrop-blur-md border text-[12px] transition ${
+                touring
+                  ? 'bg-[#D49B54] border-[#D49B54] text-[#0E1310] font-semibold'
+                  : 'bg-[#0E1310]/85 border-[#EFECE4]/15 text-[#EFECE4] hover:border-[#D49B54]'
+              }`}
+            >
+              {touring ? <Square className="w-3 h-3" /> : <Play className="w-3.5 h-3.5 text-[#D49B54]" />}
+              <span>
+                {touring
+                  ? lang === 'en' ? 'Stop Tour' : '停止导览'
+                  : lang === 'en' ? 'Guided Tour' : '自动导览'}
               </span>
             </button>
 
