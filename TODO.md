@@ -6,7 +6,7 @@
 - [ ] V1 品牌样张评审，完成设计系统、Vite 多入口及构建隔离
 - [ ] V2 极速双语首页、404 和分享封面
 - [ ] V3 Red Hill 资产母版与 project.html（已交付机位联动预览，待评审）
-- [ ] V4 gallery.html 分层画廊
+- [ ] V4 gallery.html 分层画廊（双语互动版已交付，待评审）
 - [ ] V5 showroom.html 漫游、环境与分档
 - [ ] V6 engineering.html 五组与九层
 - [ ] V7 Mosman 和 Bondi 独立场景

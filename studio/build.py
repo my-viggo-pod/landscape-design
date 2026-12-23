@@ -1,5 +1,6 @@
 """Generate self-contained static entries; serve or open dist/index.html."""
 from pathlib import Path
+from base64 import b64encode
 from shutil import copytree
 from json import dumps
 from engineering import engineering
@@ -73,6 +74,10 @@ if __name__=='__main__':
     copytree(root/'assets',out/'assets',dirs_exist_ok=True)
     (out/'assets/base.css').write_text((root/'base.css').read_text()+'\n.steps[hidden]{display:none}')
     (out/'assets/icon.svg').write_text(mark.replace('aria-hidden="true"','xmlns="http://www.w3.org/2000/svg"').replace('currentColor','#aa753a'))
+    # file:// browsers require an origin-clean image for WebGL texture upload.
+    for slug in slugs:
+        packed=b64encode((out/'assets'/(slug+'.webp')).read_bytes()).decode('ascii')
+        (out/'assets'/(slug+'.texture.js')).write_text('window.gardenTexture="data:image/webp;base64,'+packed+'";')
     (out/'zh').mkdir(exist_ok=True)
     for zh in (False,True):
         for name in pages:

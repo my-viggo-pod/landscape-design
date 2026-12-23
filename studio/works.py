@@ -1,5 +1,8 @@
 """Static garden studies, with progressive close-ups and keyboard navigation."""
 from html import escape
+from pathlib import Path
+
+_GALLERY = Path(__file__).with_name('gallery')
 
 def _studies(zh):
     def t(en, cn):
@@ -120,7 +123,7 @@ _STYLE = """<style>
 @media(max-width:390px){.esw .wk-links{gap:11px}.esw .wk-index{font-size:9px;letter-spacing:0}}
 @media(prefers-reduced-motion:no-preference){
 .esw .wk-pin span,.esw .wk-primary{transition:background .18s}
-.esw .wk-frame>img{transform:scale(1.035) translate(var(--pan-x,0),var(--pan-y,0));transition:transform .55s ease-out}
+
 }
 </style>"""
 
@@ -144,7 +147,8 @@ def _render(zh,base,is_gallery):
     for i,(slug,name,region,title,alt,pins,notes) in enumerate(studies,1):
         src=f'{base}assets/{slug}.webp'
         image=f'<img src="{src}" alt="{escape(alt)}" width="1600" height="900">'
-        cards.append(f'<a href="{page}.html?project={slug}">{image}<small>0{i} / {region}</small><h2>{name} ↗</h2></a>')
+        thumb=image.replace(slug+".webp",slug+"-small.webp")
+        cards.append(f'<a href="{page}.html?project={slug}">{thumb}<small>0{i} / {region}</small><h2>{name} ↗</h2></a>')
         links=''.join(f'<a href="{page}.html?project={s}"'+(' aria-current="page"' if s==slug else '')+f'><span class="wk-index">0{j}</span>{n}</a>' for j,(s,n,*_) in enumerate(studies,1))
         head=f'''<div class="wk-bar">
         <div><small>{label} &nbsp; / &nbsp; {region} &nbsp; · &nbsp; {t("Concept design","概念设计")}</small>
@@ -152,10 +156,22 @@ def _render(zh,base,is_gallery):
         contact=f'<a class="wk-primary" href="consultation.html?project={slug}">{t("Discuss Your Project","咨询庭院项目")} ↗</a>'
         tour=f'<a class="wk-text" href="showroom.html?project={slug}">{t("Explore showroom","进入展厅")} ↗</a>'
         if is_gallery:
-            dots=''.join(f'''<button type="button" class="wk-pin" aria-label="{n}" aria-pressed="false" data-caption="{escape(note)}" style="left:{x}%;top:{y}%"><span>0{j}</span></button>''' for j,(x,y,n,note) in enumerate(pins,1))
-            body=f'''<div class="wk-frame">{image}{dots}
+            palette={
+                'red-hill': [('Charred timber','炭化木','#75452c'),('Basalt','玄武岩','#706459'),('Dark coping','深色压顶石','#425455')],
+                'mosman': [('Oxidised steel','氧化钢板','#b46336'),('Sawn stone','锯切石材','#cbc0aa'),('Eucalyptus canopy','桉树冠层','#7d905e')],
+                'bondi': [('Timber battens','木格栅','#ad895e'),('Pale sandstone','浅色砂岩','#e2d2b9'),('Coastal grasses','滨海观赏草','#c5b37e')]
+            }[slug]
+            choices=''.join(f"""<button class="wk-choice" type="button" aria-pressed="false"><span class="wk-crop" aria-hidden="true"></span><span><span class="wk-index">0{j}</span>{n}</span></button>""" for j,(_,_,n,_) in enumerate(pins,1))
+            dots=''.join(f'''<button type="button" class="wk-pin" aria-label="{n}" aria-pressed="false" data-surface="{palette[j-1][int(zh)]}" data-swatch="{palette[j-1][2]}" data-caption="{escape(note)}" style="left:{x}%;top:{y}%"><span>0{j}</span></button>''' for j,(x,y,n,note) in enumerate(pins,1))
+            body=f'''<div class="wk-frame" role="group" aria-label="{t('Move with arrow keys, Home to centre','方向键移动视角，Home 键回正')}">{image}<canvas hidden aria-hidden="true"></canvas>{dots}
             <button type="button" class="wk-open" aria-label="{t('Full image','查看大图')}"><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" fill="none" aria-hidden="true"><path d="M3 10V3H10 M14 3H21V10 M21 14V21H14 M10 21H3V14"/></svg></button></div>
-            <div class="wk-note" aria-live="polite"><div><small>0{i} / 03 &nbsp; · &nbsp; {title}</small><h2></h2></div><p></p><a class="wk-primary" href="project.html?project={slug}">{t('View project','方案详情')} ↗</a></div>
+            <div class="wk-tools" hidden>
+              <span class="wk-help"></span><div class="wk-toolset">
+              <button class="wk-motion" aria-pressed="false"></button>
+              <label><input class="wk-gain" type="range" min="10" max="100" value="70" step="5" aria-label="{t('Depth intensity','景深强度')}"></label>
+              <button class="wk-reset">{t('Re-centre','回正')}</button></div></div>
+            <div class="wk-nav">{choices}</div>
+            <div class="wk-note" aria-live="polite"><div><small>0{i} / 03 &nbsp; · &nbsp; {title}</small><h2></h2><div class="wk-material"><i></i><span></span></div></div><p></p><a class="wk-primary" href="project.html?project={slug}">{t('View project','方案详情')} ↗</a></div>
             <div class="wk-actions">{tour}<a class="wk-text" href="consultation.html?project={slug}">{t("Discuss Your Project","咨询庭院项目")} ↗</a></div>
             <dialog aria-label="{title}">{image}<p>{name} · {title} · {t('Concept design','概念设计')}</p><button class="wk-open" aria-label="{t('Close','关闭')}">×</button></dialog>'''
         else:
@@ -171,9 +187,13 @@ def _render(zh,base,is_gallery):
             body+=f"""<section id="views"><small>{t('From the model · Cycles renders','模型实渲 · Cycles')}</small><h2>{t('Three views at dusk','暮色下的三个视角')}</h2>
             <p>{t('Select a view to open the live model at the same camera position.','选择一张渲染图，从同一机位进入实时模型。')}</p><div class="rh-frames">{frames}</div></section>"""
         templates.append(f'<template data-work="{slug}">{head}{body}</template>')
-    return _STYLE+f'''<div class="esw {'wk-dark' if is_gallery else ''}" id="es-work">
+    extra='<style>'+(_GALLERY/'stage.css').read_text()+'</style>' if is_gallery else ''
+    runtime=_SCRIPT
+    if is_gallery:
+        runtime+='\n'.join((_GALLERY/n).read_text() for n in ('planes.js','stage.js'))
+    return _STYLE+extra+f'''<div class="esw {'wk-dark' if is_gallery else ''}" id="es-work">
     <div id="wk-root"><h1>{label}</h1><div class="wk-cardgrid">{''.join(cards)}</div></div>
-    {''.join(templates)}</div>'''+_SCRIPT
+    {''.join(templates)}</div>'''+runtime+'\n})();</script>'
 
 
 _SCRIPT="""<script>
@@ -188,22 +208,4 @@ _SCRIPT="""<script>
   const frame=scope.querySelector('.wk-frame');
   if(!frame)return;
   const pins=Array.from(frame.querySelectorAll('.wk-pin'));
-  function select(pin){
-    for(const btn of pins)btn.setAttribute('aria-pressed',String(btn===pin));
-    scope.querySelector('.wk-note h2').textContent=pin.getAttribute('aria-label');
-    scope.querySelector('.wk-note p').textContent=pin.dataset.caption;
-  }
-  for(const pin of pins)pin.addEventListener('click',()=>select(pin));
-  select(pins[Number(params.get('detail'))-1]||pins[0]);
-  const dialog=scope.querySelector('dialog');
-  frame.querySelector('.wk-open').onclick=()=>dialog.showModal();
-  dialog.onclick=()=>dialog.close();
-  frame.addEventListener('pointermove',e=>{
-    if(e.pointerType!=='mouse'||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-    const r=frame.getBoundingClientRect();
-    frame.style.setProperty('--pan-x',(0.5-(e.clientX-r.left)/r.width)*2+'%');
-    frame.style.setProperty('--pan-y',(0.5-(e.clientY-r.top)/r.height)*2+'%');
-  });
-  frame.onpointerleave=()=>{for(const k of ['--pan-x','--pan-y'])frame.style.removeProperty(k)};
-})();
-</script>"""
+"""
