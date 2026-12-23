@@ -1,11 +1,17 @@
-import { copyFileSync } from 'node:fs'
+import { copyFileSync, mkdirSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { defineConfig } from 'vite'
 const pages = ['index','project','gallery','engineering','showroom','visualiser','consultation']
 export default defineConfig({
   root: 'dist', base: './', publicDir: false,
   plugins: [{name:'gallery-local-textures',writeBundle(){
+    mkdirSync('release/assets/walk',{recursive:true})
+    copyFileSync('dist/assets/walk-runtime.js','release/assets/walk-runtime.js')
     for(const slug of ['red-hill','mosman','bondi']){
+      for(let i=0;i<=4;i++){
+        const pack='assets/walk/'+slug+'-'+i+'.js'
+        copyFileSync(resolve('dist',pack),resolve('release',pack))
+      }
       const file='assets/'+slug+'.texture.js'
       copyFileSync(resolve('dist',file),resolve('release',file))
     }

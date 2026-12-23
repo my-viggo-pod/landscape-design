@@ -190,7 +190,7 @@ def _render(zh,base,is_gallery):
     extra='<style>'+(_GALLERY/'stage.css').read_text()+'</style>' if is_gallery else ''
     runtime=_SCRIPT
     if is_gallery:
-        runtime+='\n'.join((_GALLERY/n).read_text() for n in ('planes.js','stage.js'))
+        runtime+='\n'.join((_GALLERY/n).read_text() for n in ('planes.js','renderer.js','stage.js'))
     return _STYLE+extra+f'''<div class="esw {'wk-dark' if is_gallery else ''}" id="es-work">
     <div id="wk-root"><h1>{label}</h1><div class="wk-cardgrid">{''.join(cards)}</div></div>
     {''.join(templates)}</div>'''+runtime+'\n})();</script>'

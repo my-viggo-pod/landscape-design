@@ -1,0 +1,37 @@
+dialog.walk-tour{box-sizing:border-box;margin:0;padding:0;inset:0;width:100%;height:100dvh;max-width:none;max-height:none;border:0;background:#0d1d18;color:#faf5e8;overscroll-behavior:contain}
+.walk-tour::backdrop{background:#0d1d18}
+.trail{width:min(100%,max(570px,(100dvh - 186px)*1.77778));margin:auto;min-height:100%;display:flex;flex-direction:column;justify-content:center}
+.trail-head,.trail-meta{display:flex;align-items:center;justify-content:space-between;padding:6px 14px;min-height:54px}
+.trail-head span,.trail-meta strong{font:normal 26px/1.15 Georgia,serif}
+.trail-head span{font-style:italic}
+.trail-meta strong{font-size:24px}
+.trail button:not(.walk-pin){border:0;background:none;color:inherit;cursor:pointer;padding:8px;min-height:44px;font:14px/1.35 Arial,sans-serif}
+.trail button:disabled{opacity:.45;cursor:default}
+.trail-view{isolation:isolate;position:relative;overflow:hidden;width:100%;aspect-ratio:16/9;flex:none;touch-action:pan-y pinch-zoom;background:#152c24}
+.trail-layer,.trail-layer img,.trail-layer canvas,.trail-links{position:absolute;inset:0;width:100%;height:100%}
+.trail-layer img{object-fit:cover}
+.trail-layer canvas[hidden]{display:none}
+.trail-view [role=status]:not(:empty){position:absolute;top:10px;left:50%;transform:translateX(-50%);padding:8px 15px;background:#0d1d18e0;font-size:14px;pointer-events:none}
+.trail nav{display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:12px}
+.trail nav button:not(.walk-pin){border-top:1px solid #eeefdf47;min-height:58px}
+.trail button small{color:#d4b786;margin-right:10px;font:12px monospace}
+.trail nav button[aria-current=step]:not(.walk-pin),.trail nav button:hover:not(.walk-pin){background:#20382f;border-color:#deb77b;color:#f6d6a3}
+.trail .depth[aria-pressed=true]{color:#edcb91}
+@media(max-width:720px){
+ .trail{width:100%;justify-content:flex-start}
+ .trail-head{padding:12px}
+ .trail-meta{margin:9px 0}
+ .trail nav{grid-template-columns:1fr;margin:0 16px}
+ .trail nav button:not(.walk-pin){text-align:left;min-height:49px;padding-left:18px}
+ .trail button small{margin-right:22px}
+ .trail .walk-pin span{display:none}
+}
+@media(max-height:540px) and (orientation:landscape){
+ .trail{width:100%;position:relative;align-items:center}
+ .trail-view{width:min(100%,177.77dvh)}
+ .trail-head,.trail-meta{position:absolute;left:0;right:0;z-index:1;background:linear-gradient(#000a,transparent);pointer-events:none;padding:0 10px;min-height:44px}
+ .trail-head{top:0}.trail-meta{bottom:0;background:linear-gradient(transparent,#000a)}
+ .trail-head button,.trail-meta button{pointer-events:auto}
+ .trail-head span,.trail-meta strong{font-size:18px}
+ .trail nav{display:none}
+}

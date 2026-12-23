@@ -47,13 +47,16 @@ def home(zh,base):
       for(const a of document.querySelectorAll('.hero a, .site a[hreflang]'))a.search='?project='+slug;
     }}
     q('.steps').hidden=false;
-    q('button').onclick=()=>change(-1);q('button:last-child').onclick=()=>change(1);
+    q('.steps button').onclick=()=>change(-1);q('.steps button:last-child').onclick=()=>change(1);
     i=items.findIndex(p=>p[0]===new URLSearchParams(location.search).get('project'));if(i>0)change(0);else i=0;
     }})();</script>'''
 pages={'index':home,'gallery':gallery,'project':project,'showroom':showroom,'engineering':engineering,'visualiser':visualiser,'consultation':consultation}
 def render(page,zh):
     def t(a,b):return b if zh else a
     base='../' if zh else ''
+    tour=page in ('index','gallery')
+    css='<style>'+(root/'walk/entry.css').read_text()+'</style>' if tour else ''
+    js='<script>'+(root/'walk/entry.js').read_text()+'</script>' if tour else ''
     titles=dict(zip(pages,t(['Landscape design','Gallery','Projects','3D tour','Construction','Design ideas','Discuss Your Project'],['庭院设计','画廊','项目','三维漫游','工程拆解','设计灵感','咨询庭院项目'])))
     def links(keys):
         return ''.join('<a '+('aria-current="page" ' if k==page else '')+f'href="{k}.html">{titles[k]}</a>' for k in keys)
@@ -67,8 +70,8 @@ def render(page,zh):
 <div class="tools"><a href="{t('zh/','../')}{page}.html" hreflang="{other}">{t('中文','EN')}</a>
 <a class="book" href="consultation.html">{t('Enquire','咨询')} ↗</a><details><summary aria-label="{t('Menu','菜单')}">☰</summary><nav>{links(pages)}</nav></details></div></header>
 <script>(()=>{{let s=new URLSearchParams(location.search).get('project');if(['red-hill','mosman','bondi'].includes(s))document.querySelectorAll('.site a:not(.wordmark)').forEach(a=>a.search='?project='+s)}})()</script>
-<main>{pages[page](zh,base)}</main>
-<footer class="end">{brand}<nav>{links(['gallery','visualiser','consultation'])}</nav><small>{t("Fictional studio · AI-generated concept imagery · No bookings or payments","虚构工作室 · AI 生成的概念图 · 不接受预约或付款")}</small></footer></body></html>'''
+{css}<main>{pages[page](zh,base)}</main>
+<footer class="end">{brand}<nav>{links(['gallery','visualiser','consultation'])}</nav><small>{t("Fictional studio · AI-generated concept imagery · No bookings or payments","虚构工作室 · AI 生成的概念图 · 不接受预约或付款")}</small></footer>{js}</body></html>'''
 arrow='<svg aria-hidden="true" style="width:.9em;height:.9em;vertical-align:-.07em;display:inline-block" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45"><path d="M2 14 14 2M3 2h11v11"/></svg>'
 if __name__=='__main__':
     copytree(root/'assets',out/'assets',dirs_exist_ok=True)
@@ -78,6 +81,16 @@ if __name__=='__main__':
     for slug in slugs:
         packed=b64encode((out/'assets'/(slug+'.webp')).read_bytes()).decode('ascii')
         (out/'assets'/(slug+'.texture.js')).write_text('window.gardenTexture="data:image/webp;base64,'+packed+'";')
+    files=['gallery/planes.js','gallery/renderer.js','walk/routes.js','walk/runtime.js']
+    runtime='\n'.join((root/f).read_text() for f in files)
+    sheet=dumps((root/'walk/runtime.css').read_text())
+    (out/'assets/walk-runtime.js').write_text('(()=>{const sheet='+sheet+';\n'+runtime+'\n})();')
+    for slug in slugs:
+        for i in range(5):
+            key=f'{slug}-{i}'
+            photo=root/'assets'/(f'walk/{key}.webp' if i else f'{slug}.webp')
+            packed=b64encode(photo.read_bytes()).decode('ascii')
+            (out/'assets/walk'/(key+'.js')).write_text(f'window.walkImages["{key}"]="data:image/webp;base64,{packed}";')
     (out/'zh').mkdir(exist_ok=True)
     for zh in (False,True):
         for name in pages:

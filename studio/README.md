@@ -27,3 +27,7 @@ redhill/scene.js 和 redhill/cameras.json 作为几何与镜头数据源，离�
 ## V4 · 画廊
 
 解压后直接打开 gallery.html 或 zh/gallery.html。景深区域、交互脚本与画廊样式集中在 gallery 目录。技术范围、操作与回归命令见 gallery/REPORT.md。源代码包包含 V3 场景生成器，不含单独交付的 Blender 和 GLB 文件。
+
+## Garden Walk
+
+详见 [漫游路线和使用说明](walk/REPORT.md)。首页的机位坐标在 walk/entry.js，分镜之间的有向连接和景深分层在 walk/routes.js。gallery/renderer.js 供画廊和漫游共用。首页只内联入口和样式，首次点按后才加载 walk-runtime.js，再按需加载各机位的离线图像包。12 张 WebP 源图位于 assets/walk，每张 1672 × 941。修改后执行 npm run build，在配置 Playwright 的环境中用 CHROMIUM 指向 Chromium 可执行文件运行 python walk/test.py。
