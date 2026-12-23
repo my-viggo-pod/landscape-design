@@ -35,3 +35,47 @@ dialog.walk-tour{box-sizing:border-box;margin:0;padding:0;inset:0;width:100%;hei
  .trail-head span,.trail-meta strong{font-size:18px}
  .trail nav{display:none}
 }
+.departing{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.trail .map-switch{margin-left:auto;display:flex;align-items:center;gap:7px}
+.trail .map-switch[aria-expanded=true]{color:#edcb91}
+.trail .trail-meta strong{font-size:clamp(17px,2vw,24px)}
+.guide{width:min(100%,410px);padding:16px 20px 19px;background:#152b24;margin:0 auto 16px;box-sizing:border-box}
+.guide-top,.plan-key,.guide .onward small{font:12px/1.6 Arial,sans-serif;letter-spacing:.05em;color:#ccd4c5}
+.guide-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px;font-size:15px}
+.guide-top small{color:#eaca97;letter-spacing:.025em;font-size:13px}
+.site-plan{width:100%;aspect-ratio:320/250;position:relative;background:#10241e;overflow:hidden}
+.site-plan svg{display:block;width:100%;height:100%}
+.site-plan button:not(.walk-pin){position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;display:grid;place-items:center;padding:0}
+.site-plan button span{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:1px solid #e1dfc9;background:#11271f;color:#fff;font:13px monospace}
+.site-plan .visited span{background:#4e6956}
+.site-plan button:hover span,.site-plan [aria-current=location] span{background:#efd3aa;color:#11271f;box-shadow:0 0 0 4px #e6ce9a38}
+.plan-key{padding:9px 0 14px;margin:0;color:#b0c2b5}
+.guide button.onward{width:100%;display:flex;align-items:center;justify-content:space-between;background:#ecd0a4;color:#10231c;padding:11px 14px;font-size:15px}
+.guide .onward small{color:#374d41;margin-right:5px}
+.guide .onward:hover{background:#ffe3b8}
+@media(min-width:1100px) and (min-height:601px){
+ .has-plan .trail{width:min(96vw,calc((100dvh - 196px)*1.77778 + 352px));display:grid;grid-template-columns:minmax(0,1fr) 316px;grid-template-rows:auto auto auto auto;column-gap:24px;align-content:center}
+ .has-plan .trail-head{grid-column:1/3;border-bottom:1px solid #ffffff29;margin-bottom:12px}
+ .has-plan .trail-view,.has-plan .trail-meta,.has-plan .trail nav{grid-column:1}
+ .has-plan .guide{grid-column:2;grid-row:2/5;align-self:start;margin:0}
+}
+@media(max-width:480px){
+ .trail .trail-meta{padding:2px 8px 2px 13px;margin:4px 0}
+ .trail .trail-meta button:not(.walk-pin){padding:5px;font-size:13px;flex:none}
+ .trail .trail-meta strong{font-size:16px}
+ .guide{padding:12px 16px}
+ .has-plan .trail nav{display:none}
+}
+@media(max-height:540px) and (orientation:landscape){
+ .has-plan .trail{flex-direction:row;align-items:center}
+ .has-plan .trail-view{width:calc(100% - 250px)}
+ .has-plan .guide{width:250px;margin:0;padding:6px 12px}
+ .has-plan .plan-key{display:none}
+ .has-plan .guide-top{margin:0 0 4px}
+ .has-plan .trail-head,.has-plan .trail-meta{right:250px}
+ .has-plan .onward{margin-top:5px;font-size:13px}
+ .has-plan .site-plan{width:min(100%,calc((100dvh - 96px)*1.28));margin:auto}
+}
+.trail-layer{overflow:hidden}
+.guide .guide-note{border-top:1px solid #ffffff26;padding:14px 0;margin:0;font:16px/1.6 Georgia,serif;color:#f8f3e8}
+@media(max-height:540px) and (orientation:landscape){.guide .guide-note{display:none}}

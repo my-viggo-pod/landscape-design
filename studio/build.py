@@ -81,7 +81,7 @@ if __name__=='__main__':
     for slug in slugs:
         packed=b64encode((out/'assets'/(slug+'.webp')).read_bytes()).decode('ascii')
         (out/'assets'/(slug+'.texture.js')).write_text('window.gardenTexture="data:image/webp;base64,'+packed+'";')
-    files=['gallery/planes.js','gallery/renderer.js','walk/routes.js','walk/runtime.js']
+    files=['gallery/planes.js','gallery/renderer.js','walk/routes.js','walk/guide.js','walk/runtime.js']
     runtime='\n'.join((root/f).read_text() for f in files)
     sheet=dumps((root/'walk/runtime.css').read_text())
     (out/'assets/walk-runtime.js').write_text('(()=>{const sheet='+sheet+';\n'+runtime+'\n})();')

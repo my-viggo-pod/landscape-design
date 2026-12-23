@@ -24,7 +24,8 @@ window.startWalk=({id,j,names,points,arrow,base,t})=>{
     <button class="leave">${t('Close','退出')} ×</button></div>
   <div class="trail-view"><div class="trail-layer"><img alt=""><canvas aria-hidden="true"></canvas></div><div class="trail-links"></div>
    <span role="status"></span></div>
-  <div class="trail-meta"><strong aria-live="polite"></strong><button class="depth"></button></div>
+  <div class="trail-meta"><strong aria-live="polite"></strong><button class="map-switch" aria-controls="walk-plan"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 5L9 2L15 5L22 2V19L15 22L9 19L2 22ZM9 2V19M15 5V22"/></svg>${t('Map','路线图')}</button><button class="depth"></button></div>
+  <aside class="guide" id="walk-plan" hidden></aside>
   <nav aria-label="${t('Viewpoints','选择机位')}"></nav>
  </div>`;
  const $=s=>dialog.querySelector(s),frame=$('.trail-view'),canvas=$('canvas'),image=$('img'),
@@ -35,6 +36,21 @@ window.startWalk=({id,j,names,points,arrow,base,t})=>{
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  let enabled=!reduced.matches,gl,draw,raf,token=0,current=-1,x=0,y=0,a=0,b=0,start;
  const history=j?[0]:[];
+ const updateGuide=guideFor(id,t,labels,visit,dialog);
+ const order=plans[id].order;
+ let outgoing;
+ function fade(pin,reverse){
+  if(current<0||reduced.matches)return;
+  const old=image.cloneNode();old.alt='';old.className='departing';
+  old.style.transformOrigin=pin?pin.style.left+' '+pin.style.top:'center';
+  $('.trail-layer').append(old);
+  outgoing=old;
+  const scale=draw?1/.946:1;
+  const effect=old.animate([{opacity:1,transform:'scale('+scale+')'},
+   {opacity:0,transform:'scale('+(reverse?1:scale*1.14)+')'}],
+   {duration:460,easing:'cubic-bezier(.22,.65,.28,1)',fill:'both'});
+  effect.onfinish=()=>old.remove();
+ }
  const stops=labels.map((name,i)=>{
   const btn=document.createElement('button');
   btn.innerHTML='<small>0'+i+'</small>'+name;
@@ -73,7 +89,7 @@ window.startWalk=({id,j,names,points,arrow,base,t})=>{
   toggle.textContent=toggle.disabled?t('Still view','静态视图'):t('Depth','景深')+(enabled?' ●':' ○');
  }
  canvas.onwebglcontextlost=e=>{e.preventDefault();enabled=false;render()};
- toggle.onclick=()=>{enabled=!enabled;render()};
+ toggle.onclick=()=>{if(current>=0){enabled=!enabled;render()}};
  const resize=new ResizeObserver(animate);resize.observe(frame);
  frame.onpointermove=e=>{
   const r=frame.getBoundingClientRect();
@@ -93,22 +109,21 @@ window.startWalk=({id,j,names,points,arrow,base,t})=>{
    return;
   }
   if(request!==token)return;
-  if(current>=0&&!reduced.matches){
-   const layer=$('.trail-layer');
-   layer.style.transformOrigin=pin?pin.style.left+' '+pin.style.top:'center';
-   await layer.animate([{opacity:1},{transform:'scale(1.09)',opacity:.25}],{duration:200,easing:'ease-in'}).finished;
-   if(request!==token)return;
-   layer.animate([{opacity:.25},{opacity:1}],{duration:250});
-  }
+  outgoing?.remove();
+  fade(pin,reverse);
+  dispose();
   if(reverse)history.pop();else if(current>=0)history.push(current);
   current=next;image.src=shot.src;image.alt=names[id][0]+' · '+labels[current];
   status.textContent='';$('strong').textContent=labels[current];back.disabled=!history.length;
   stops.forEach((el,i)=>el.setAttribute('aria-current',i===current?'step':'false'));
   links.replaceChildren();
-  for(const [k,,,rotation] of current?routes[id][current-1][0]:points[id]){
+  const edges=current?routes[id][current-1][0]:points[id];
+  for(const [k,,,rotation] of edges){
    const button=arrow(id,k,rotation);
    button.onclick=()=>visit(k,false,button);links.append(button);
   }
+  updateGuide(current,edges);
+  if(!reduced.matches)links.animate([{opacity:0},{opacity:1}],{duration:380});
   await image.decode().catch(()=>{});
   if(request===token){render();if(pin&&dialog.matches(':focus-within')===false)stops[current].focus()}
  }
@@ -116,7 +131,7 @@ window.startWalk=({id,j,names,points,arrow,base,t})=>{
  $('.leave').onclick=()=>dialog.close();
  dialog.onkeydown=e=>{
   if(['ArrowRight','ArrowLeft'].includes(e.key)){
-   e.preventDefault();visit((Math.max(current,0)+(e.key==='ArrowRight'?1:4))%5);
+   e.preventDefault();visit(order[(order.indexOf(Math.max(current,0))+(e.key==='ArrowRight'?1:4))%5]);
   }
  };
  dialog.onclose=()=>{
