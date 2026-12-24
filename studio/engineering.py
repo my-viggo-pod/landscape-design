@@ -100,6 +100,8 @@ def engineering(zh,base):
     <defs><clipPath id="axClip"><rect width="304" height="625"/></clipPath></defs>
     <path d="M278 24V500 M133 78V551 M468 89V566 M322 119V603" stroke="#ccba9b" stroke-opacity=".42" stroke-dasharray="3 5" fill="none"/>
     <g class="axParts" stroke="#27372e" stroke-width=".65" stroke-linejoin="round">{''.join(shapes)}</g></svg>
+    <div class="axPlay"><button data-fold>{t('Assemble','组合模型')}</button>
+    <output>100%</output><button data-expand>{t('Explode','展开九层')}</button></div>
     <div class="axSlider"><span>{t("Built","组合")}</span><input type="range" min="0" max="100" value="100" aria-label="{t('Layer spacing','分层间距')}"><span>{t("Exploded","拆分")}</span></div></div>
     <aside class="axInfo">
     <div class="axModes"><button aria-pressed="true">{t("5 groups","五组概览")}</button><button aria-pressed="false">{t("9 layers","九层详图")}</button></div>
@@ -122,6 +124,9 @@ _STYLE='''<style>
 .axTools,.axSlider,.axModes{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .axTools button{border-bottom:1px solid transparent;padding:0 .4em}
 .axTools button[aria-pressed=true]{color:var(--brass);border-color:currentColor}
+.axPlay{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #fff4}
+.axPlay button{font-size:14px;color:#edcd98}
+.axPlay output{font:13px monospace}
 .axSlider input{min-width:0;flex:1;accent-color:var(--brass);height:40px;cursor:pointer}
 .axParts>g{cursor:pointer}.axTag{stroke:#d7c8ab;fill:var(--pine);stroke-width:1}
 .axTag text{font:14px monospace;fill:#fff;stroke:none}
@@ -141,6 +146,7 @@ _SCRIPT='''
     let selected=6, fine=false;
     function draw(){
       const gap=Number(range.value)/100;
+      q('.axPlay output').value=range.value+'%';
       const active=i=>fine?i===selected:Math.floor(i/2)===Math.floor(selected/2);
       const on=sel=>q(sel).getAttribute('aria-pressed')==='true';
       const iso=on('[data-iso]'), cut=on('[data-cut]'), xray=on('[data-ghost]');
@@ -171,5 +177,21 @@ _SCRIPT='''
     modes.forEach((b,i)=>b.onclick=()=>{fine=Boolean(i);populate()});
     parts.forEach((p,i)=>p.onclick=()=>{selected=i;draw()});
     all('.axTools button').forEach(b=>b.onclick=()=>{b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'));draw()});
-    range.oninput=draw;populate();
+    let frame;
+    function unfold(goal){
+      cancelAnimationFrame(frame);
+      q('[data-iso]').setAttribute('aria-pressed','false');
+      const start=performance.now(),from=Number(range.value);
+      const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function tick(now){
+        const t=reduced||from===goal?1:Math.min(1,(now-start)/980);
+        range.value=Math.round(from+(goal-from)*t*t*(3-2*t));
+        draw();
+        if(t<1)frame=requestAnimationFrame(tick);
+      }
+      tick(start);
+    }
+    q('[data-fold]').onclick=()=>unfold(0);
+    q('[data-expand]').onclick=()=>unfold(100);
+    range.oninput=()=>{cancelAnimationFrame(frame);draw()};populate();
     })();</script>'''

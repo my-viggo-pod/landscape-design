@@ -169,7 +169,8 @@ def visualiser(zh, base):
           <img src="{base}assets/{key}.webp" width="1440" height="900" alt="{name} · {style}">
           <figcaption><small>0{i} &nbsp; / &nbsp; {t('Sample concept', '概念设计示例')}</small>
           <h2>{name}</h2><p>{desc}</p>
-          <a href="project.html?project={key}">{t('Explore', '探索')} {name} ↗</a></figcaption>
+          <a href="project.html?project={key}">{t('Explore', '探索')} {name} ↗</a><br>
+          <a href="showroom.html?project={key}">{t('Try materials in 3D','在三维模型中试选材料')} ↗</a></figcaption>
         </figure>"""
     faq = ''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in questions)
     return _STYLES + f"""

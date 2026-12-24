@@ -1,9 +1,10 @@
 """Garden studies. Self-contained WebGL with an image fallback."""
 from pathlib import Path
+from lab.panel import folder, panel, overlay
 
 def showroom(zh,base):
     def t(en,cn): return cn if zh else en
-    return _CSS + f'''
+    return _CSS + '<style>'+(folder/'panel.css').read_text()+'</style>' + f'''
     <section class="gardenModel">
     <div class="gmTop"><div><small>{t('SPATIAL STUDIES · CONCEPT MODEL','空间研究 · 设计模型')}</small>
     <h1>{t('Garden studies','庭院空间研究')}</h1></div>
@@ -12,15 +13,17 @@ def showroom(zh,base):
     <div class="rhViews" hidden aria-label="{t('Camera views','观察机位')}">
     {''.join(f'<button data-camera="{k}">{label}</button>' for k,label in enumerate(t(['Overview','Poolside','Hearth','Pavilion'],['总览','池畔','火塘','凉亭'])))}
     </div>
-    <div class="gmScene">
+    <div class="gmWorkspace"><div class="gmScene">
     <img src="{base}assets/red-hill.webp" alt="{t('Garden concept illustration','庭院概念效果图')}">
     <canvas hidden tabindex="0" aria-label="{t('Use the arrow keys to orbit, Shift and arrows to pan, plus or minus to zoom.','方向键环绕，按住 Shift 加方向键平移，加减键缩放。')}"></canvas>
     <span class="gmBadge"></span>
     <button class="gmSwitch" hidden>{t('View illustration','查看效果图')}</button>
-    </div>
+    {overlay(t)}</div>{panel(t)}</div>
+    <div class="labNote" hidden></div>
     <div class="gmControls" hidden>
     <div class="gmTools">
     <button data-op="orbit" aria-pressed="true">{t('Orbit','环绕')}</button>
+    <button data-op="fly" aria-pressed="false">{t('Fly','漫游')}</button>
     <button data-op="pan" aria-pressed="false">{t('Pan','平移')}</button>
     <button data-op="in" aria-label="{t('Zoom in','放大')}">+</button>
     <button data-op="out" aria-label="{t('Zoom out','缩小')}">−</button>
@@ -30,7 +33,7 @@ def showroom(zh,base):
     </div>
     <div class="gmBottom"><p>{t('A schematic study of form and light. Drag the model to explore. A still illustration is shown when 3D is unavailable.','体块与光照概念示意。拖动模型探索空间，设备无法显示三维时将展示静态效果图。')}</p>
     <a href="project.html?project=red-hill">{t('Explore the design','了解设计')} ↗</a></div></section>
-    '''+_JS.replace('CAMERA_DATA',Path(__file__).with_name('redhill').joinpath('cameras.json').read_text()).replace('/* SHARED GEOMETRY */',Path(__file__).with_name('redhill').joinpath('scene.js').read_text()).replace('ASSETROOT',base).replace('VIEWART',t('View illustration','查看效果图')).replace('VIEWMODEL',t('View model','查看模型')).replace('ILLUSTRATION',t('Concept illustration','概念效果图')).replace('STUDY',t('Massing model','体块模型')).replace('REALTIMELABEL',t('Live model','实时模型'))
+    '''+_JS.replace('/* BORDERS */',(folder/'planting.js').read_text()).replace('/* PANEL */',(folder/'control.js').read_text()).replace('/* SURFACE */',(folder/'lights.glsl').read_text()).replace('CAMERA_DATA',Path(__file__).with_name('redhill').joinpath('cameras.json').read_text()).replace('/* SHARED GEOMETRY */',Path(__file__).with_name('redhill').joinpath('scene.js').read_text()).replace('ASSETROOT',base).replace('VIEWART',t('View illustration','查看效果图')).replace('VIEWMODEL',t('View model','查看模型')).replace('ILLUSTRATION',t('Concept illustration','概念效果图')).replace('STUDY',t('Massing model','体块模型')).replace('REALTIMELABEL',t('Live model','实时模型'))
 
 
 _CSS='''<style>
@@ -97,10 +100,13 @@ layout(location=1) in vec3 colour;
 uniform vec3 rightV,upV,backV,target;
 uniform vec2 scale;
 uniform float distanceV;
+uniform int plant;
 uniform bool mirror;
 out vec3 world,albedo;
+flat out float tag;
 void main(){
- world=point;albedo=colour;
+ world=point;tag=floor(colour.r/2.);albedo=colour-vec3(tag*2.,0.,0.);
+ if(tag==1.&&plant!=0){gl_Position=vec4(2.,2.,2.,1.);return;}
  vec3 p=point-target; if(mirror)p.y=-.12-point.y-target.y;
  float d=distanceV-dot(p,backV);
  gl_Position=vec4(vec2(dot(p,rightV),dot(p,upV))*scale,1.002*d-.16,d);
@@ -108,6 +114,9 @@ void main(){
 shader(gl.FRAGMENT_SHADER,`#version 300 es
 precision highp float;
 in vec3 world,albedo;
+flat in float tag;
+uniform int finish,season,weather,garden;
+uniform vec3 sky;
 uniform vec3 sun,fire;
 uniform float lightV,lamps;
 uniform bool redHillView,mirror,reflections;
@@ -146,6 +155,7 @@ void main(){
    base=mix(albedo*(.25+.42*lightV),env,.32+.62*f);
   }
  }
+ /* SURFACE */
  result=vec4(base,1.);
 }`);
 gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))return;
@@ -153,8 +163,10 @@ gl.useProgram(prog);gl.enable(gl.DEPTH_TEST);
 const verts=[], {sin,cos,PI}=Math;
 let seed=717;
 const rand=()=>((seed=seed*16807%2147483647)/2147483647);
+let surface=0;
 function tri(a,b,c,color){
  const rgb=[color>>16,(color>>8)&255,color&255].map(v=>v/255);
+ rgb[0]+=2*(surface||Number(color===0xe2cfaa||color===0xf4e6ce)*2);
  for(const p of [a,b,c])verts.push(...p,...rgb);
 }
 function quad(a,b,c,d,col){tri(a,b,c,col);tri(a,c,d,col)}
@@ -164,6 +176,7 @@ function box(x,y,z,w,h,d,col){
  for(const f of ['0132','4576','0264','1375','0154','2376'])quad(...Array.from(f,k=>p[k]),col);
 }
 function crown(x,y,z,r,c){
+ const prior=surface;if(c===0x92a063||c===0x74905c)surface=1;
  let last;
  for(let j=0;j<=6;j++){
    const a=PI*j/6,ring=[];
@@ -174,6 +187,7 @@ function crown(x,y,z,r,c){
    if(j)for(let k=0;k<10;k++)quad(last[k],last[(k+1)%10],ring[(k+1)%10],ring[k],c);
    last=ring;
  }
+ surface=prior;
 }
 function tree(x,y,z,h){
  box(x-.08,y,z-.08,.16,h,.16,0x8e7259);
@@ -181,7 +195,11 @@ function tree(x,y,z,h){
 }
 /* SHARED GEOMETRY */
 if(!i){
- redHill((g,a,b,c,col)=>tri(a,b,c,col));
+ redHill((g,a,b,c,col)=>{
+  surface=g==='Understorey'?1:g==='Terrace'&&col!==0x2c3022?2:0;
+  tri(a,b,c,col);
+ });
+ surface=0;
 }else{
 const stone=0xe2cfaa,wood=0x84593c,water=0x519a99,steel=0xa35232;
 box(-7,-.65,-5,14,.65,10,0x84715a);
@@ -215,6 +233,7 @@ if(i===1){
 }
 gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
 const count=verts.length/6;
+/* BORDERS */
 gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(verts),gl.STATIC_DRAW);
 verts.length=0;
 for(let k=0;k<2;k++){
@@ -256,34 +275,44 @@ function setCamera(j){
  }
  buttons.forEach((b,k)=>b.setAttribute('aria-pressed',String(k===cam)));
 }
-buttons.forEach((b,j)=>b.onclick=()=>{setCamera(j);draw()});
+buttons.forEach((b,j)=>b.onclick=()=>{
+ flying=pan=false;setCamera(j);sync();
+ root.querySelectorAll('[data-op][aria-pressed]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.op==='orbit'));draw();
+});
 const clamp=(n,a,b)=>Math.min(b,Math.max(a,n));
 function reset(){setCamera(i ? 0 : 1)}
 setCamera(i ? 0 : preset>=0 ? preset : 1);
-const range=q('input');
+const range=q('.gmControls input');
+/* PANEL */
 if(!i)range.value=1110;
 function draw(moving=false){
  if(canvas.hidden)return;
- const ratio=Math.min(window.devicePixelRatio||1,1.6,1600/Math.max(1,canvas.clientWidth)),W=Math.round(canvas.clientWidth*ratio),H=Math.round(canvas.clientHeight*ratio);
+ const ratio=Math.min(window.devicePixelRatio||1,1.6,(moving?940:1600)/Math.max(1,canvas.clientWidth)),W=Math.round(canvas.clientWidth*ratio),H=Math.round(canvas.clientHeight*ratio);
  if(!W||!H)return;
  if(canvas.width!==W||canvas.height!==H){canvas.width=W;canvas.height=H}
  gl.viewport(0,0,W,H);
  const time=+range.value,angle=(time/60-6)*PI/13,light=clamp(sin(angle)*1.8+.2,0,1);
  q('output').value=String(Math.floor(time/60)).padStart(2,'0')+':'+String(time%60).padStart(2,'0');
- gl.clearColor(.05+.71*light,.1+.69*light,.16+.62*light,1);
+ const weather=choose('weather'),season=choose('season'),plant=choose('plant');
+ const sky=[[.76,.79,.78],[.58,.65,.7],[.82,.85,.81],[.45,.59,.67]][weather].map((v,j)=>v*light+[.04,.065,.12][j]*(1-light));
+ gl.uniform3fv(u('sky'),sky);
+ gl.uniform1i(u('garden'),i);gl.uniform1i(u('weather'),weather);gl.uniform1i(u('season'),season);
+ gl.uniform1i(u('plant'),plant);gl.uniform1i(u('finish'),choose('finish'));
+ gl.clearColor(...sky,1);
  gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
  gl.uniform3f(u('target'),x,y,z);
  gl.uniform1f(u('lamps'),clamp((time-1020)/60,0,1));
  gl.uniform2f(u('viewport'),W,H);
- gl.uniform3f(u('camera'),x+25/zoom*sin(yaw)*cos(pitch),y+25/zoom*sin(pitch),z+25/zoom*cos(yaw)*cos(pitch));
+ const distance=flying?0:25/zoom;
+ gl.uniform3f(u('camera'),x+distance*sin(yaw)*cos(pitch),y+distance*sin(pitch),z+distance*cos(yaw)*cos(pitch));
  gl.uniform3f(u('sun'),.88*cos(angle),.88*sin(angle),.475);
  gl.uniform1f(u('lightV'),light);
  gl.uniform3f(u('fire'),...(i===0?[-.18,.7,-.14]:i===1?[1.7,2,0]:[-3,1,-2]));
  gl.uniform3f(u('rightV'),cos(yaw),0,-sin(yaw));
  gl.uniform3f(u('upV'),-sin(yaw)*sin(pitch),cos(pitch),-cos(yaw)*sin(pitch));
  gl.uniform3f(u('backV'),sin(yaw)*cos(pitch),sin(pitch),cos(yaw)*cos(pitch));
- gl.uniform1f(u('distanceV'),25/zoom);
- const lens=cam?poses[cam][6]/18*Math.min(W/H,1.95):Math.min(2.87,2.56*W/H);
+ gl.uniform1f(u('distanceV'),distance);
+ const lens=flying?zoom*Math.min(1.8,1.48*W/H):cam?poses[cam][6]/18*Math.min(W/H,1.95):Math.min(2.87,2.56*W/H);
  gl.uniform2f(u('scale'),lens*H/W,lens);
  const reflect=canReflect&&!moving;
  gl.uniform1i(u('reflections'),reflect);
@@ -293,13 +322,28 @@ function draw(moving=false){
    gl.viewport(0,0,resolution,resolution);
    gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
    gl.uniform1i(u('mirror'),1);
-   gl.drawArrays(gl.TRIANGLES,0,count);
+   drawGarden();
    gl.bindFramebuffer(gl.FRAMEBUFFER,null);
    gl.bindTexture(gl.TEXTURE_2D,mirrorTex);
    gl.viewport(0,0,W,H);
    gl.uniform1i(u('mirror'),0);
  }
- gl.drawArrays(gl.TRIANGLES,0,count);
+ drawGarden();
+ if(comparing){
+  gl.enable(gl.SCISSOR_TEST);
+  gl.scissor(0,0,Math.round(W*split.value/100),H);
+  gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  gl.uniform1i(u('redHillView'),false);
+  gl.uniform1i(u('garden'),-1);
+  gl.drawArrays(gl.TRIANGLES,siteFirst,siteCount);
+  gl.uniform1i(u('redHillView'),!i);
+  gl.uniform1i(u('garden'),i);
+  gl.disable(gl.SCISSOR_TEST);
+ }
+ function drawGarden(){
+  gl.drawArrays(gl.TRIANGLES,0,count);
+  if(plant)gl.drawArrays(gl.TRIANGLES,...planted[plant-1]);
+ }
 }
 let pending=false,rest;
 function schedule(){
@@ -311,9 +355,9 @@ function schedule(){
  });
 }
 function move(dx,dy,shift){
- if(shift){
+ if(shift&&!flying){
    x=clamp(x-dx*cos(yaw)*.024,-7,7);z=clamp(z+dx*sin(yaw)*.024,-6,6);y=clamp(y+dy*.02,-4,7);
- }else{yaw-=dx*.009;pitch=clamp(pitch+dy*.006,cam ? .015 : .09,1.52)}
+ }else{yaw-=dx*.009;pitch=clamp(pitch+dy*.006,flying ? -1.45 : cam ? .015 : .09,1.52)}
  schedule();
 }
 function magnify(v){zoom=clamp(zoom*v,cam?1.25:.72,cam?10:2.1);draw()}
@@ -333,14 +377,17 @@ canvas.onkeydown=e=>{
 root.querySelectorAll('[data-op]').forEach(b=>b.onclick=()=>{
  const op=b.dataset.op;
  if(op==='in'||op==='out')return magnify(op==='in'?1.15:1/1.15);
+ fly(op==='fly');
  if(op==='reset')reset();
+ if(flying)canvas.focus({preventScroll:true});
+ q('[data-op=fly]').setAttribute('aria-pressed',String(flying));
  pan=op==='pan';
- q('[data-op=orbit]').setAttribute('aria-pressed',String(!pan));
+ q('[data-op=orbit]').setAttribute('aria-pressed',String(!pan&&!flying));
  q('[data-op=pan]').setAttribute('aria-pressed',String(pan));draw();
 });
 range.oninput=()=>{q('output').value=String(Math.floor(range.value/60)).padStart(2,'0')+':'+String(range.value%60).padStart(2,'0');schedule()};
-toggle.hidden=false;toggle.onclick=()=>{display(canvas.hidden);draw()};
-display(true);draw();
+toggle.hidden=false;toggle.onclick=()=>{display(canvas.hidden);sync();draw()};
+display(true);sync();draw();
 window.addEventListener('resize',schedule);
 })();
 </script>'''

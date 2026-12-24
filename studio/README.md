@@ -35,3 +35,7 @@ redhill/scene.js 和 redhill/cameras.json 作为几何与镜头数据源，离�
 V6 的路线顺序、示意图、机位朝向和双语引导在 walk/guide.js。修改路线后运行 python walk/guide_test.py，核对每个推荐目的地都有对应的照片箭头。
 
 V7 在 walk/atmosphere.js 中记录 12 个近景的轮廓、火源和局部运动区域。gallery/planes.js 生成深度和材质通道，gallery/renderer.js 负责画廊和漫游的 WebGL 2 着色。漫游静止时的环境动画目标上限约 30 fps，移动镜头时按帧间隔平滑跟随。设置 CHROMIUM 后执行 python walk/motion_test.py 验证静止视角的像素变化、暂停与系统偏好。
+
+## V8 三维方案推演
+
+操作方式见 [lab/REPORT.md](lab/REPORT.md)。showroom.py 在构建时内联 lab 目录中的面板、WebGL 着色和植物几何代码，仅供独立三维页面使用。运行 npm run build 后，把 CHROMIUM 环境变量设为浏览器路径并执行 python lab/test.py 及 SITE=release python verify.py。
