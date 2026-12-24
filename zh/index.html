@@ -1,0 +1,377 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="探索三座澳洲概念庭院，沿不同机位漫游，在三维模型中试选铺装和植物，并整理示例庭院需求。"><meta name="theme-color" content="#10261e"><link rel="canonical" href="https://my-viggo-pod.github.io/landscape-design/zh/">
+<link rel="alternate" hreflang="en-AU" href="https://my-viggo-pod.github.io/landscape-design/">
+<link rel="alternate" hreflang="zh-CN" href="https://my-viggo-pod.github.io/landscape-design/zh/">
+<link rel="alternate" hreflang="x-default" href="https://my-viggo-pod.github.io/landscape-design/">
+<meta property="og:title" content="庭院设计 · Eucalyptus &amp; Stone"><meta property="og:description" content="探索三座澳洲概念庭院，沿不同机位漫游，在三维模型中试选铺装和植物，并整理示例庭院需求。">
+<meta property="og:type" content="website"><meta property="og:url" content="https://my-viggo-pod.github.io/landscape-design/zh/">
+<meta property="og:image" content="https://my-viggo-pod.github.io/landscape-design/assets/red-hill.webp">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "庭院设计 · Eucalyptus & Stone", "inLanguage": "zh-CN", "url": "https://my-viggo-pod.github.io/landscape-design/zh/", "description": "探索三座澳洲概念庭院，沿不同机位漫游，在三维模型中试选铺装和植物，并整理示例庭院需求。", "isPartOf": {"@type": "WebSite", "name": "Eucalyptus & Stone", "url": "https://my-viggo-pod.github.io/landscape-design/"}}</script><title>庭院设计 · Eucalyptus &amp; Stone</title>
+<link rel="icon" href="../assets/icon.svg">  <link rel="stylesheet" href="../assets/base.css">
+</head>
+<body class="home">
+<a class="skip" href="#main">跳至正文</a>
+<header class="site"><a class="wordmark" href="index.html"><svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 6H28M10 6V42M5 42H25M10 24H23M41 15C41 -4 12 8 25 20C39 30 44 25 41 35C39 44 24 45 21 34"/></svg> Eucalyptus &amp; Stone</a><nav><a href="project.html">项目</a><a href="gallery.html">画廊</a><a href="showroom.html">三维漫游</a><a href="engineering.html">工程拆解</a></nav>
+<div class="tools"><a href="../index.html" hreflang="en-AU">EN</a>
+<a class="book" href="consultation.html">咨询 <svg aria-hidden="true" style="width:.9em;height:.9em;vertical-align:-.07em;display:inline-block" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45"><path d="M2 14 14 2M3 2h11v11"/></svg></a><details><summary aria-label="菜单">☰</summary><nav><a aria-current="page" href="index.html">庭院设计</a><a href="gallery.html">画廊</a><a href="project.html">项目</a><a href="showroom.html">三维漫游</a><a href="engineering.html">工程拆解</a><a href="visualiser.html">设计灵感</a><a href="consultation.html">咨询庭院项目</a></nav></details></div></header>
+<script>(()=>{let s=new URLSearchParams(location.search).get('project');if(['red-hill','mosman','bondi'].includes(s))document.querySelectorAll('.site a:not(.wordmark)').forEach(a=>a.search='?project='+s)})()</script>
+<style>.walk-spots{position:absolute;left:0;pointer-events:none;z-index:1}
+.walk-pin{position:absolute;transform:translate(-50%,-50%);padding:0;display:grid;place-items:center;width:48px;height:48px;pointer-events:auto;border:none;background:none;color:var(--paper);cursor:pointer;touch-action:manipulation}
+.walk-pin[hidden]{display:none}
+.walk-pin svg{width:100%;height:100%;filter:drop-shadow(0 3px 6px #0007)}
+.walk-pin circle{fill:#0d221d9e;stroke:#fffefaeb;stroke-width:1.3}
+.walk-pin path{stroke:#fff;stroke-width:3.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.walk-pin span{pointer-events:none;position:absolute;bottom:104%;padding:6px 11px;background:#112820f5;color:#fff9ec;white-space:nowrap;font:13px/1.4 Arial,sans-serif;opacity:0}
+.walk-pin:focus-visible span,.walk-pin:hover span{opacity:1}
+.walk-pin:hover circle,.walk-pin:focus-visible circle,.walk-pin[aria-busy=true] circle{fill:var(--brass);stroke:var(--brass)}
+.walk-pin:hover path,.walk-pin:focus-visible path{stroke:#112820}
+.hero .walk-launch,.esw .walk-launch{display:inline-flex;align-items:center;gap:10px;padding:13px 16px;border:1px solid #f4f0e68f;background:#12251e88;color:#fff9ee;font:14px/1.6 Arial,sans-serif;cursor:pointer;vertical-align:middle}
+.hero .primary{vertical-align:middle;margin-right:12px}
+.esw .walk-launch{margin-bottom:16px}
+.walk-launch:hover{background:#112820}
+.hero h1{width:fit-content;font-size:clamp(56px,6vw,128px)}
+.hero>div[aria-live]{width:42%}
+.hero>div[aria-live] p{max-width:min(35vw,380px)}
+.hero .walk-launch{position:absolute;right:var(--edge);top:112px}
+.hero .heroNote{z-index:2;pointer-events:none}.heroNote>*{pointer-events:auto}
+@media(min-width:1060px){
+ .hero[data-garden=mosman]>div[aria-live],.hero[data-garden=bondi]>div[aria-live]{align-self:flex-start}
+ .hero[data-garden=mosman] h1,.hero[data-garden=bondi] h1{font-size:5vw}
+}
+@media(max-width:1059px),(min-aspect-ratio:21/10),(max-aspect-ratio:7/5){
+ .hero{padding:0 var(--edge) 100px;height:auto;min-height:0;justify-content:flex-start;overflow:hidden}
+ .hero>picture>img{position:relative;z-index:-2;margin:0 calc(0px - var(--edge));width:100vw;height:auto;aspect-ratio:16/9;object-position:center;display:block}
+ .hero:before{background:linear-gradient(#081811d9,transparent 17%,transparent calc(56.25vw - 65px),#12251e 56.25vw)}
+ .hero>div[aria-live]{margin-top:14px;width:100%}
+ .hero>div[aria-live] p{max-width:56ch;margin:12px 0 18px}
+ .hero h1,:lang(zh-CN) .hero h1{font-size:clamp(40px,6.6vw,68px);margin:12px 0}
+ .hero h1 br{display:none}.hero h1 i:before{content:' '}
+ .hero .walk-launch{position:static}
+ .hero .primary,.hero .walk-launch{font-size:14px;padding:13px 14px;gap:10px}
+ .hero .walk-launch{min-height:49px}
+ .heroNote{bottom:24px}
+}
+@media(max-width:700px){
+ .home .site{background:var(--pine)}
+ .hero{padding-top:72px}
+ .hero:before{background:linear-gradient(transparent 56.25vw,#12251e calc(56.25vw + 72px))}
+ .hero .primary,.hero .walk-launch{font-size:13px;padding:12px 11px;gap:7px;min-height:47px;margin:4px 5px 0 0}
+ .hero h1 br{display:block}.hero h1 i:before{content:''}
+ .hero h1{font-size:clamp(42px,12vw,66px)}
+ .walk-pin svg{width:38px;height:38px}
+ .hero .walk-spots{z-index:3}
+}
+</style><style>.home{--ink:#122a21;--ochre:#885934;--line:#18392c38;--edge:clamp(24px,5.45vw,130px)}
+.home .site{height:82px}
+.home .site .book{padding:9px 20px;border-color:#fff9}
+.home .hero{background:#10261e}
+.home .hero:before{background:linear-gradient(90deg,#071811cb 0%,#0a1b1266 31%,transparent 63%),linear-gradient(#06150eb0,transparent 27%,transparent 67%,#06150ecb)}
+.hero .heroNote{border-top:1px solid #ffffff47;padding-top:18px;bottom:24px}
+.home .heroNote>a{display:flex;gap:14px;align-items:center;text-transform:none;font:normal 25px Georgia,serif;letter-spacing:-.02em;min-height:44px}
+.home .heroNote>a svg,.home .heroNote>a i{font-size:14px}
+.home .heroNote>a i{color:#f4dfbf;font:11px monospace;text-transform:uppercase;letter-spacing:.1em}
+.home .steps button{font:22px Georgia,serif;transition:background .2s,color .2s}
+.home .steps button:hover{background:var(--paper);color:var(--ink)}
+.home .counter{font-size:13px;margin-right:8px}
+.home .hero .walk-launch{position:absolute;top:auto;bottom:22px;left:50%;right:auto;transform:translateX(-50%);z-index:4;background:transparent;border:0;color:#fff5e6}
+.home .hero .walk-launch svg{width:28px;height:28px;transition:transform .5s}
+.home .walk-launch:hover svg{transform:rotate(40deg)}
+.home .hero .walk-launch:hover{color:#efc996}
+.home .hero p{line-height:1.55;font-size:clamp(16px,1.2vw,19px)}
+.home .hero h1{letter-spacing:-.045em;margin-block:22px;line-height:.99}
+.home .hero i{color:#f3c88e}
+.home .hero:lang(zh-CN) :is(h1,i){font-style:normal;line-height:1.22;letter-spacing:.01em}
+.home .hero .primary{background:#efcea0;padding:14px 21px}
+.home .hero .primary:hover{background:var(--paper)}
+.home .walk-pin circle{fill:#14281f94;stroke:#fffae9}
+.home .walk-pin:hover circle,.home .walk-pin:focus-visible circle{fill:#e9c08d}
+.home .walk-pin:focus-visible span,.home .walk-pin:hover span{border-radius:2px}
+.home .walk-pin svg{transition:transform .2s}
+.home .walk-pin:hover svg{transform:scale(1.12)}
+.home .hero .steps:before{content:'';width:84px;height:2px;background:linear-gradient(90deg,#efc68e var(--part,33%),#fff5 0)}
+.hero[data-garden=mosman]{--part:66.66%}.hero[data-garden=bondi]{--part:100%}
+.home .primary svg,.home .fine svg,.home .bench-grid svg{transition:transform .3s}
+.home .primary:hover svg,.home .fine:hover svg,.bench-grid a:hover svg{transform:translate(3px,-3px)}
+.home .primary{cursor:pointer;border:0;font-family:inherit;line-height:1.5}
+.collection,.workbench,.brief{padding:clamp(65px,7.8vw,148px) var(--edge)}
+.home main :is(.collection,.workbench,.brief) small{font:12px/1.5 'Courier New',monospace;letter-spacing:.13em;text-transform:uppercase}
+.collection small,.brief small{color:#785030}
+.home main :is(.collection,.workbench,.brief) h2{font-size:clamp(44px,5.4vw,100px);line-height:1.02;letter-spacing:-.047em;margin:22px 0 0}
+.home main :is(.collection,.workbench,.brief) :lang(zh-CN):is(h2,h3){line-height:1.22;letter-spacing:.01em}
+.home main :lang(zh-CN) i{font-style:normal}
+.collection i,.brief i{color:var(--ochre)}
+.spread,.brief,.folio{display:grid;grid-template-columns:1.48fr 1fr;align-items:center;gap:7vw}
+.spread{align-items:end;padding-bottom:clamp(40px,5vw,90px)}
+.home :is(.collection,.workbench,.brief) p{font:clamp(16px,1.18vw,21px)/1.68 Arial,sans-serif;max-width:44ch;margin:14px 0 18px;text-wrap:pretty}
+.home .fine{display:inline-flex;align-items:center;gap:14px;min-height:44px;border-bottom:1px solid;font-size:15px}
+.folios{border-top:1px solid var(--line)}
+.folio{padding-top:clamp(38px,4vw,78px)}
+.folio+.folio{margin-top:clamp(38px,4vw,78px);border-top:1px solid var(--line)}
+.folio:nth-child(even){grid-template-columns:1fr 1.48fr}
+.folio:nth-child(even) .plate{grid-column:2;grid-row:1}
+.folio:nth-child(even) .folio-copy{padding-left:3vw}
+.plate{position:relative;overflow:hidden;display:block}
+.plate img,.bench-grid img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .85s cubic-bezier(.19,.65,.24,1)}
+.plate{aspect-ratio:1.58;background:#e0ded1}
+.plate span{position:absolute;right:20px;bottom:20px;border-radius:100%;display:grid;place-items:center;width:50px;height:50px;background:#f8f4e8;color:var(--ink);font-size:20px}
+.plate:hover img,.bench-grid a:hover img{transform:scale(1.04)}
+.plate:hover span{background:#edc694}
+.folio h3,.bench-grid h3{font-size:clamp(38px,4.5vw,88px);letter-spacing:-.05em;margin:15px 0}
+.palette{display:flex;align-items:center;gap:12px;font-size:13px;line-height:1.5;color:#47534b;margin:23px 0}
+.palette span{display:flex;padding-left:4px}
+.palette b{width:24px;height:24px;border-radius:50%;margin-left:-4px;border:1px solid var(--paper)}
+.workbench{background:var(--ink);color:var(--paper)}
+.workbench small,.workbench i{color:#efc68e}
+.bench-grid{margin-top:clamp(35px,4vw,72px);display:grid;grid-template-columns:1.5fr 1fr;gap:4vw}
+.bench-grid a>div{height:clamp(290px,30vw,645px);overflow:hidden}
+.bench-grid .drawing{background-color:#203f34;background-image:radial-gradient(#ffffff24 .7px,transparent .7px);background-size:14px 14px}
+.bench-grid .drawing img{object-fit:contain;padding:4%}
+.bench-grid h3{font-size:clamp(30px,3vw,55px);margin-top:26px;letter-spacing:-.025em}
+.bench-grid p{color:#cedad2}
+.brief form{display:grid;gap:24px}
+.brief label{display:grid;gap:4px;font-size:14px}
+.brief select{border:0;border-bottom:1px solid var(--line);border-radius:0;width:100%;min-height:52px;background:transparent;font:24px Georgia,serif;color:var(--ink);cursor:pointer}
+.brief .primary{background:var(--ink);color:var(--paper);justify-content:space-between}
+.brief .primary:hover{background:#2d5242}
+@media(max-width:1059px),(min-aspect-ratio:21/10),(max-aspect-ratio:7/5){
+ .home .hero .walk-launch{position:static;transform:none;border:1px solid #fffa}
+ .home .hero .walk-launch svg{width:20px;height:20px}
+ .home .hero .primary,.home .hero .walk-launch{padding:12px 14px;min-height:49px}
+ .home .hero{padding-bottom:120px}
+ .home .hero:before{background:linear-gradient(#081811bf,transparent 17%,transparent calc(56.25vw - 65px),#10261e 56.25vw)}
+}
+@media(max-width:900px){
+ .spread,.brief,.folio,.folio:nth-child(even){gap:4vw;grid-template-columns:1.1fr 1fr}
+ .folio:nth-child(even) .folio-copy{padding-left:0}
+ .plate{aspect-ratio:1/1.03}
+ .palette{margin:12px 0}
+ .bench-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:700px){
+ .home{--edge:5.2vw}
+ .home .site{height:72px;background:#10261e}
+ .home .hero:before{background:linear-gradient(transparent calc(56.25vw + 4px),#10261e calc(56.25vw + 72px))}
+ .home .hero .steps:before,.home .heroNote>a i{display:none}
+ .home .hero .primary,.home .hero .walk-launch{font-size:13px;gap:7px;min-height:46px;padding:11px 12px;margin:0}
+ .hero-actions{display:flex;gap:8px;flex-wrap:wrap}
+ .home .hero h1{margin:14px 0;font-size:clamp(42px,12vw,65px)}
+ .home .hero p{margin-bottom:19px;font-size:15px;max-width:38ch}
+ .home .heroNote{bottom:18px;padding-top:13px}
+ .home .heroNote>a{font-size:21px;gap:8px}
+ .home .counter{font-size:11px;margin:0}
+ .home .hero{padding-bottom:100px}
+ .home .hero .eyebrow{font-size:10px;letter-spacing:.12em}
+ .spread,.brief,.folio,.folio:nth-child(even),.bench-grid{grid-template-columns:1fr;gap:22px}
+ .folio:nth-child(even) .plate{grid-column:1}
+ .plate{aspect-ratio:1.4}
+ .plate span{width:42px;height:42px;right:12px;bottom:12px}
+ .home main :is(.collection,.workbench,.brief) h2{font-size:clamp(39px,10vw,60px);margin-top:14px}
+ .home :is(.collection,.workbench,.brief) p{margin:9px 0 12px}
+ .folio h3{margin:8px 0;font-size:38px}
+ .bench-grid a>div{height:auto;aspect-ratio:1.42}
+ .bench-grid h3{margin-top:18px}
+ .brief select{font-size:21px}
+}
+@media(max-width:370px){
+ .home .hero .primary,.home .hero .walk-launch{font-size:12px;padding:10px 8px}
+}
+</style><main id="main" tabindex="-1"><section class="hero" aria-label="精选概念方案">
+    <picture><source type="image/avif" media="(max-width: 700px)" srcset="../assets/red-hill-864.avif">
+    <source type="image/avif" srcset="../assets/red-hill-1672.avif">
+    <img width="1672" height="941" src="../assets/red-hill.webp" alt="林间庭院" fetchpriority="high"></picture>
+    <div aria-live="polite"><span class="eyebrow">澳洲庭院设计</span>
+    <h1>暮色渐深，<br><i>庭院正好。</i></h1><p>木亭下，火塘边，水面还留着最后一缕天光。</p></div>
+    <div class="hero-actions"><a class="primary" href="consultation.html?project=red-hill">咨询庭院项目 <span><svg aria-hidden="true" style="width:.9em;height:.9em;vertical-align:-.07em;display:inline-block" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45"><path d="M2 14 14 2M3 2h11v11"/></svg></span></a></div>
+    <div class="heroNote"><a href="project.html?project=red-hill"><span>Red Hill</span> <i>了解方案</i> <svg aria-hidden="true" style="width:.9em;height:.9em;vertical-align:-.07em;display:inline-block" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45"><path d="M2 14 14 2M3 2h11v11"/></svg></a>
+    <div class="steps" hidden><span class="counter">01 / 03</span><button aria-label="上一座庭院">←</button><button aria-label="下一座庭院">→</button></div></div></section>
+    
+    <section class="collection" id="gardens" aria-labelledby="collection-title">
+      <div class="spread"><div><small>精选庭院 &nbsp; / &nbsp; 01—03</small>
+      <h2 id="collection-title">三座庭院，<br><i>三种风景。</i></h2></div>
+      <div><p>黄昏时，您想在哪里坐一会儿？是桉树林中的火塘边，能望见海港的坡地露台，还是海风吹过的池畔？</p>
+      <a class="fine" href="visualiser.html">并排对比三座庭院 <svg aria-hidden="true" style="width:.9em;height:.9em;vertical-align:-.07em;display:inline-block" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45"><path d="M2 14 14 2M3 2h11v11"/></svg></a></div></div>
+      <div class="folios"><article class="folio">
+        <a class="plate" href="project.html?project=red-hill" aria-label="探索 Red Hill">
+          <template data-photo><img src="../assets/red-hill-small.webp" width="680" height="383" alt="林间庭院" decoding="async"></template><noscript><img src="../assets/red-hill-small.webp" width="680" height="383" alt="林间庭院" decoding="async"></noscript>
+          <span aria-hidden="true"><svg aria-hidden="true" style="width:.9em;height:.9em;vertical-align:-.07em;display:inline-block" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45"><path d="M2 14 14 2M3 2h11v11"/></svg></span></a>
+        <div class="folio-copy"><small>01 &nbsp; / &nbsp; 林间庭院</small>
+          <h3><a href="project.html?project=red-hill">Red Hill</a></h3><p>沿着水边走下几级台阶，便能围着火塘坐下。隔着池水，木亭里亮起了灯。</p>
+          <div class="palette"><span aria-hidden="true"><b style="background:#8a5939"></b><b style="background:#514b44"></b><b style="background:#63684e"></b></span>斑桉木 · 玄武岩 · 桉树</div>
+          <a class="fine" href="gallery.html?project=red-hill">查看景观细节 <svg aria-hidden="true" style="width:.9em;height:.9em;vertical-align:-.07em;display:inline-block" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45"><path d="M2 14 14 2M3 2h11v11"/></svg></a>
+        </div></article><article class="folio">
+        <a class="plate" href="project.html?project=mosman" aria-label="探索 Mosman">
+          <template data-photo><img src="../assets/mosman-small.webp" width="680" height="383" alt="海湾坡地" decoding="async"></template><noscript><img src="../assets/mosman-small.webp" width="680" height="383" alt="海湾坡地" decoding="async"></noscript>
+          <span aria-hidden="true"><svg aria-hidden="true" style="width:.9em;height:.9em;vertical-align:-.07em;display:inline-block" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45"><path d="M2 14 14 2M3 2h11v11"/></svg></span></a>
+        <div class="folio-copy"><small>02 &nbsp; / &nbsp; 海湾坡地</small>
+          <h3><a href="project.html?project=mosman">Mosman</a></h3><p>长坡分成几段短阶。在桉树下的平台停一停，正好望见海港。</p>
+          <div class="palette"><span aria-hidden="true"><b style="background:#a4502b"></b><b style="background:#cbb08c"></b><b style="background:#768151"></b></span>耐候钢 · 砂岩 · 本土观赏草</div>
+          <a class="fine" href="gallery.html?project=mosman">查看景观细节 <svg aria-hidden="true" style="width:.9em;height:.9em;vertical-align:-.07em;display:inline-block" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45"><path d="M2 14 14 2M3 2h11v11"/></svg></a>
+        </div></article><article class="folio">
+        <a class="plate" href="project.html?project=bondi" aria-label="探索 Bondi">
+          <template data-photo><img src="../assets/bondi-small.webp" width="680" height="383" alt="滨海小院" decoding="async"></template><noscript><img src="../assets/bondi-small.webp" width="680" height="383" alt="滨海小院" decoding="async"></noscript>
+          <span aria-hidden="true"><svg aria-hidden="true" style="width:.9em;height:.9em;vertical-align:-.07em;display:inline-block" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45"><path d="M2 14 14 2M3 2h11v11"/></svg></span></a>
+        <div class="folio-copy"><small>03 &nbsp; / &nbsp; 滨海小院</small>
+          <h3><a href="project.html?project=bondi">Bondi</a></h3><p>泳池顺着露台转弯，池边的草丛低低铺开，留出一整片海景。</p>
+          <div class="palette"><span aria-hidden="true"><b style="background:#e4d4b4"></b><b style="background:#997754"></b><b style="background:#9a9d69"></b></span>石灰岩 · 木材 · 滨海草本</div>
+          <a class="fine" href="gallery.html?project=bondi">查看景观细节 <svg aria-hidden="true" style="width:.9em;height:.9em;vertical-align:-.07em;display:inline-block" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45"><path d="M2 14 14 2M3 2h11v11"/></svg></a>
+        </div></article></div>
+    </section>
+    <section class="workbench" aria-labelledby="bench-title">
+      <small>交互研究 &nbsp; / &nbsp; Red Hill</small>
+      <h2 id="bench-title">从光影到<i>构造。</i></h2>
+      <div class="bench-grid">
+       <a href="showroom.html?project=red-hill"><div class="model-photo"><template data-photo><img src="../assets/rh-poolside.webp" width="1152" height="648" alt="" decoding="async"></template><noscript><img src="../assets/rh-poolside.webp" width="1152" height="648" alt="" decoding="async"></noscript></div>
+       <h3>走进三维庭院 <svg aria-hidden="true" style="width:.9em;height:.9em;vertical-align:-.07em;display:inline-block" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45"><path d="M2 14 14 2M3 2h11v11"/></svg></h3><p>走入木亭，试换铺装，观察一天中的光线变化。</p></a>
+       <a href="engineering.html"><div class="drawing"><template data-photo><img src="../assets/layers.svg" width="490" height="660" alt="" decoding="async"></template><noscript><img src="../assets/layers.svg" width="490" height="660" alt="" decoding="async"></noscript></div>
+       <h3>拆解九层构造 <svg aria-hidden="true" style="width:.9em;height:.9em;vertical-align:-.07em;display:inline-block" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45"><path d="M2 14 14 2M3 2h11v11"/></svg></h3><p>逐层查看铺装下的基层、管线和头顶的树冠。</p></a>
+      </div>
+    </section>
+    <section class="brief" id="brief" aria-labelledby="brief-title">
+      <div><small>您的庭院</small><h2 id="brief-title">您想为庭院<br><i>添些什么？</i></h2>
+      <p>选一座参考庭院和一项主要需求，下一页还可以修改。这里只生成示例摘要，不会提交资料。</p></div>
+      <form action="consultation.html" method="get">
+      <label>参考庭院<select name="project"><option value="">暂未决定</option><option value="red-hill">Red Hill</option><option value="mosman">Mosman</option><option value="bondi">Bondi</option></select></label>
+      <label>最想改善的地方<select name="priority"><option value="">暂未决定</option><option value="gather">户外聚餐</option><option value="level">改善通行</option><option value="shade">遮阳与私密性</option><option value="pool">泳池休憩</option><option value="plant">低维护种植</option></select></label>
+      <button type="submit" class="primary">整理庭院需求 <svg aria-hidden="true" style="width:.9em;height:.9em;vertical-align:-.07em;display:inline-block" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45"><path d="M2 14 14 2M3 2h11v11"/></svg></button></form>
+    </section>
+    <script>
+    (()=>{
+    const items=[["red-hill", "Red Hill", "暮色渐深，<br><i>庭院正好。</i>", "木亭下，火塘边，水面还留着最后一缕天光。", "林间庭院"], ["mosman", "Mosman", "拾级而上，<br><i>望见海湾。</i>", "石阶穿过草丛，层层展开悉尼港的风景。", "海湾坡地"], ["bondi", "Bondi", "沿着水岸，<br><i>慢下来。</i>", "水池的弧线为露台与海岸之间的植物留出空间。", "滨海小院"]],q=s=>document.querySelector('.hero '+s);
+    let i=0;
+    function change(d){
+      i=(i+3+d)%3;
+      const [slug,name,title,copy,alt]=items[i];
+      q('source').srcset='../assets/hero/'+slug+'-864.avif';
+      q('source:last-of-type').srcset='../assets/hero/'+slug+'-1672.avif';
+      q('img').src='../assets/'+slug+'.webp';q('img').alt=alt;
+      q('h1').innerHTML=title;q('p').textContent=copy;q('.heroNote a span').textContent=name;
+      if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+        q('[aria-live]').animate([{opacity:.35,transform:'translateY(9px)'},{opacity:1,transform:'none'}],{duration:400});
+      }
+      q('.counter').textContent='0'+(i+1)+' / 03';
+      for(const a of document.querySelectorAll('.hero a, .site a[hreflang]'))a.search='?project='+slug;
+    }
+    q('.steps').hidden=false;
+    q('.steps button').onclick=()=>change(-1);q('.steps button:last-child').onclick=()=>change(1);
+    i=items.findIndex(p=>p[0]===new URLSearchParams(location.search).get('project'));if(i>0)change(0);else i=0;
+    })();</script></main>
+<footer class="end"><a class="wordmark" href="index.html"><svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 6H28M10 6V42M5 42H25M10 24H23M41 15C41 -4 12 8 25 20C39 30 44 25 41 35C39 44 24 45 21 34"/></svg> Eucalyptus &amp; Stone</a><nav><a href="gallery.html">画廊</a><a href="visualiser.html">设计灵感</a><a href="consultation.html">咨询庭院项目</a></nav><small>虚构工作室 · AI 生成的概念图 · 不接受预约或付款</small></footer><script>// One coordinate system for the hero and the tour. Positions are percentages
+// in the original uncropped 16:9 frame, never in the page viewport.
+(()=>{
+ const cn=document.documentElement.lang==='zh-CN',t=(a,b)=>cn?b:a;
+ const root=document.querySelector('.hero'),gallery=document.querySelector('.wk-frame');
+ if(!root&&!gallery)return;
+ const names={
+  'red-hill':['Red Hill',...t(['Pool edge','Fire bowl','Inside the pavilion','By the gum'],['池畔','火塘旁','凉亭内','桉树下'])],
+  mosman:['Mosman',...t(['Steel terrace','Stone steps','Harbour view','Upper landing'],['耐候钢花台','石阶中段','海港观景点','坡顶平台'])],
+  bondi:['Bondi',...t(['Pool curve','Under the pergola','Far bank','Coastal grasses'],['弧形池岸','廊架下','泳池对岸','滨海草丛'])]
+ };
+ const points={
+  'red-hill':[[1,48,79,-24],[2,64,68,0],[3,84,55,32],[4,45,57,-30]],
+  mosman:[[1,29,74,-35],[2,49,69,0],[3,81,51,35],[4,46,46,-8]],
+  bondi:[[1,44,78,12],[2,39,46,-33],[3,58,48,0],[4,81,74,40]]
+ };
+ const arrow=(id,j,rot)=>{
+  const b=document.createElement('button');
+  b.type='button';b.className='walk-pin';b.dataset.stop=j;
+  b.setAttribute('aria-label',t('Go to ','前往')+names[id][j]);
+  b.innerHTML='<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20"/><path d="M13 28 24 18 35 28" transform="rotate('+rot+' 24 24)"/></svg><span>'+names[id][j]+'</span>';
+  return b;
+ };
+ const base=cn?'../assets/':'assets/';
+ let loader,active;
+ function open(id,j,btn){
+  if(!loader)loader=new Promise((resolve,reject)=>{
+   const js=document.createElement('script');
+   js.onload=resolve;js.onerror=reject;js.src=base+'walk-runtime.js';document.head.append(js);
+  });
+  btn.setAttribute('aria-busy','true');
+  loader.then(()=>window.startWalk({id,j,names,points,arrow,base,t,cn})).catch(()=>{
+   loader=null;btn.title=t('Tour unavailable. Please retry.','漫游加载失败，请重试。');
+   btn.textContent=btn.title;
+  }).finally(()=>btn.removeAttribute('aria-busy'));
+ }
+ const launch=document.createElement('button');
+ launch.className='walk-launch';launch.type='button';
+ launch.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16 7-2.4 6.6L7 17l3-7Z"/></svg>'+t('Walk the garden','进入庭院漫游');
+ launch.onclick=()=>open(active,0,launch);
+ if(root){
+  const img=root.querySelector('img'),pins=document.createElement('div');
+  pins.className='walk-spots';root.append(pins);root.querySelector('.primary').after(launch);
+  function place(){
+   const w=img.clientWidth,h=img.clientHeight;
+   if(!w||!h)return;
+   const W=Math.max(w,h*1672/941),H=Math.max(h,w*941/1672);
+   pins.style.width=w+'px';pins.style.height=h+'px';pins.style.top=img.offsetTop+'px';
+   const tx=(w-W)*.5,ty=(h-H)*.5;
+   for(const [j,x,y] of points[active]){
+    const b=pins.querySelector('[data-stop="'+j+'"]');
+    const X=W*x/100+tx,Y=H*y/100+ty;
+    b.style.left=X+'px';b.style.top=Y+'px';
+    b.hidden=X<24||X>w-24||Y<25||Y>h-25;
+   }
+  }
+  function show(){
+   active=img.getAttribute('src').split('/').pop().split('.')[0];
+   root.dataset.garden=active; pins.replaceChildren();
+   for(const [j,,,r] of points[active]){
+    const b=arrow(active,j,r);
+    b.onclick=()=>open(active,j,b);pins.append(b);
+   }
+   place();
+  }
+  show();
+  new MutationObserver(show).observe(img,{attributes:true,attributeFilter:['src']});
+  new ResizeObserver(place).observe(img);
+ }else{
+  const slug=new URLSearchParams(location.search).get('project');
+  active=Object.hasOwn(names,slug)?slug:'red-hill';
+  gallery.before(launch);
+ }
+})();
+</script><script>(()=>{
+ const menu=document.querySelector('.tools details'),hero=document.querySelector('.hero');
+ const field=document.querySelector('.brief [name=project]');
+ // Chromium may request every native lazy image under file://.
+ const photos=[...document.querySelectorAll('template[data-photo]')];
+ function loadPhoto(host){
+  const tpl=host.querySelector('template[data-photo]');
+  if(tpl)tpl.replaceWith(tpl.content);
+ }
+ if('IntersectionObserver' in window){
+  const images=new IntersectionObserver(entries=>{
+   for(const entry of entries)if(entry.isIntersecting){
+    images.unobserve(entry.target);
+    loadPhoto(entry.target);
+   }
+  },{rootMargin:'240px 0px'});
+  photos.forEach(t=>images.observe(t.parentElement));
+ }else photos.forEach(t=>loadPhoto(t.parentElement));
+ window.addEventListener('beforeprint',()=>photos.forEach(t=>{if(t.isConnected)loadPhoto(t.parentElement)}));
+ let chosen=false;
+ field.onchange=()=>{chosen=true};
+ function sync(){
+  const slug=hero.dataset.garden;
+  if(!chosen)field.value=slug;
+  document.querySelectorAll('.site a:not(.wordmark),.end a:not(.wordmark)').forEach(link=>{
+   const path=link.pathname.split('/').pop();
+   if(['consultation.html','project.html','gallery.html','showroom.html','visualiser.html'].includes(path))
+    link.search='?project='+slug;
+  });
+ }
+ if(hero.dataset.garden)sync();
+ new MutationObserver(sync).observe(hero,{attributes:true,attributeFilter:['data-garden']});
+ document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus()}
+ });
+ document.addEventListener('click',e=>{if(menu.open&&!menu.contains(e.target))menu.open=false});
+ // Never hide editorial content while waiting for JS or a scroll event.
+ if(matchMedia('(prefers-reduced-motion: no-preference)').matches&&'IntersectionObserver' in window){
+  const reveal=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>{
+   if(!isIntersecting)return;
+   reveal.unobserve(target);
+   target.animate([{transform:'translateY(18px)',opacity:.65},{transform:'none',opacity:1}],{duration:620,easing:'cubic-bezier(.25,.7,.35,1)'});
+  }),{threshold:.12});
+  document.querySelectorAll('.folio-copy,.bench-grid h3,.brief>div').forEach(el=>reveal.observe(el));
+ }
+})();
+</script></body></html>

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://my-viggo-pod.github.io/landscape-design/sitemap.xml

@@ -1,0 +1,735 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="在三座庭院的三维模型中切换铺装、植物、季节、天气和日照，对比模拟原场地与设计方案。"><meta name="theme-color" content="#10261e"><link rel="canonical" href="https://my-viggo-pod.github.io/landscape-design/zh/showroom.html">
+<link rel="alternate" hreflang="en-AU" href="https://my-viggo-pod.github.io/landscape-design/showroom.html">
+<link rel="alternate" hreflang="zh-CN" href="https://my-viggo-pod.github.io/landscape-design/zh/showroom.html">
+<link rel="alternate" hreflang="x-default" href="https://my-viggo-pod.github.io/landscape-design/showroom.html">
+<meta property="og:title" content="三维漫游 · Eucalyptus &amp; Stone"><meta property="og:description" content="在三座庭院的三维模型中切换铺装、植物、季节、天气和日照，对比模拟原场地与设计方案。">
+<meta property="og:type" content="website"><meta property="og:url" content="https://my-viggo-pod.github.io/landscape-design/zh/showroom.html">
+<meta property="og:image" content="https://my-viggo-pod.github.io/landscape-design/assets/red-hill.webp">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "三维漫游 · Eucalyptus & Stone", "inLanguage": "zh-CN", "url": "https://my-viggo-pod.github.io/landscape-design/zh/showroom.html", "description": "在三座庭院的三维模型中切换铺装、植物、季节、天气和日照，对比模拟原场地与设计方案。", "isPartOf": {"@type": "WebSite", "name": "Eucalyptus & Stone", "url": "https://my-viggo-pod.github.io/landscape-design/"}}</script><title>三维漫游 · Eucalyptus &amp; Stone</title>
+<link rel="icon" href="../assets/icon.svg">  <link rel="stylesheet" href="../assets/base.css">
+</head>
+<body class="inner">
+<a class="skip" href="#main">跳至正文</a>
+<header class="site"><a class="wordmark" href="index.html"><svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 6H28M10 6V42M5 42H25M10 24H23M41 15C41 -4 12 8 25 20C39 30 44 25 41 35C39 44 24 45 21 34"/></svg> Eucalyptus &amp; Stone</a><nav><a href="project.html">项目</a><a href="gallery.html">画廊</a><a aria-current="page" href="showroom.html">三维漫游</a><a href="engineering.html">工程拆解</a></nav>
+<div class="tools"><a href="../showroom.html" hreflang="en-AU">EN</a>
+<a class="book" href="consultation.html">咨询 <svg aria-hidden="true" style="width:.9em;height:.9em;vertical-align:-.07em;display:inline-block" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45"><path d="M2 14 14 2M3 2h11v11"/></svg></a><details><summary aria-label="菜单">☰</summary><nav><a href="index.html">庭院设计</a><a href="gallery.html">画廊</a><a href="project.html">项目</a><a aria-current="page" href="showroom.html">三维漫游</a><a href="engineering.html">工程拆解</a><a href="visualiser.html">设计灵感</a><a href="consultation.html">咨询庭院项目</a></nav></details></div></header>
+<script>(()=>{let s=new URLSearchParams(location.search).get('project');if(['red-hill','mosman','bondi'].includes(s))document.querySelectorAll('.site a:not(.wordmark)').forEach(a=>a.search='?project='+s)})()</script>
+<main id="main" tabindex="-1"><style>
+.gardenModel{background:var(--paper);color:var(--pine);padding:clamp(24px,4vw,70px) 6vw}
+.gmTop,.gmControls,.gmBottom,.gmTop nav,.gmTools,.gmControls label{display:flex;align-items:center;gap:16px;justify-content:space-between;flex-wrap:wrap}
+.gmTop{align-items:end;margin-bottom:24px}.gmTop h1{font:normal clamp(42px,5.5vw,90px)/1 Georgia,serif;letter-spacing:-.05em;margin:12px 0 0}
+.gmTop small,.gmBadge{font:12px monospace;letter-spacing:.1em}
+.gmTop a,.gmBottom a{font-size:15px;color:inherit;text-decoration:none;line-height:44px;border-bottom:1px solid transparent}
+.gmTop a[aria-current],.gmTop a:hover,.gmBottom a{border-color:currentColor}
+.rhViews{display:flex;gap:2px;margin:0 0 16px;flex-wrap:wrap}
+.rhViews button{border-bottom:1px solid #152e2740}
+.rhViews button[aria-pressed=true]{background:var(--pine);color:var(--paper)}
+@media(max-width:500px){.rhViews button{font-size:13px;padding-inline:7px;flex:1}}
+.gmScene{position:relative;height:clamp(360px,60vh,800px);background:var(--pine);overflow:hidden}
+.gmScene img,.gmScene canvas{height:100%;width:100%;object-fit:cover;display:block}
+.gmScene canvas{touch-action:none;cursor:grab}.gmScene canvas:active{cursor:grabbing}
+.gmScene canvas:focus-visible{outline:3px solid var(--brass);outline-offset:-4px}
+.gardenModel button{cursor:pointer;background:transparent;color:inherit;border:0;font:14px Arial,sans-serif;padding:0 14px;min-height:44px;min-width:44px}
+.gardenModel .gmSwitch,.gmBadge{position:absolute;background:#152e27e8;color:var(--paper);top:14px;right:14px}
+.gmBadge{top:auto;bottom:14px;right:auto;left:14px;padding:9px 12px;pointer-events:none}
+.gmControls{padding:16px 0;border-bottom:1px solid #152e2740}
+.gmTools{gap:0;border:1px solid var(--pine)}
+.gmTools button[aria-pressed=true],.gmTools button:hover{background:var(--pine);color:var(--paper)}
+.gmControls label{font:14px monospace;flex:1;max-width:380px;gap:10px}.gmControls input{flex:1;height:40px;accent-color:var(--pine);min-width:90px}
+.gmBottom p{font-size:14px;max-width:62ch}.gardenModel [hidden]{display:none!important}
+@media(max-width:660px){.gardenModel{padding-inline:4vw}.gmScene{height:50vh}.gmTools{width:100%}.gmTools button{padding:0 8px;flex:1}.gmControls label{flex-basis:100%;max-width:none}.gmBottom{gap:0}}
+</style><style>.gardenModel{padding:clamp(20px,3vw,48px) 5vw}
+.gmTop h1{font-size:clamp(38px,4.5vw,76px)}
+.gmWorkspace{display:grid;grid-template-columns:minmax(0,1fr) clamp(240px,20vw,340px);background:#10251e}
+.gmWorkspace:has(.designLab[hidden]){grid-template-columns:1fr}
+.gmScene{height:clamp(456px,61vh,850px)}
+.designLab{display:flex;flex-direction:column;padding:20px clamp(16px,1.9vw,36px);color:var(--paper);gap:10px;justify-content:space-between}
+.labLead{display:flex;justify-content:space-between;align-items:center;font:11px monospace;letter-spacing:.1em;color:#ebc38c}
+.designLab button.labReset{padding:0;color:#d4d7cc;font-size:12px;text-decoration:underline;text-underline-offset:4px}
+.designLab label{display:grid;gap:3px;color:#b6c6ba;font:13px Arial,sans-serif;min-width:0}
+.designLab select{border:0;border-bottom:1px solid #ffffff40;border-radius:0;background:#10251e;color:#fff8e8;width:100%;min-height:40px;font:18px Georgia,serif;cursor:pointer}
+.designLab .splitMode{border:1px solid #daba89;color:#efcb95;margin-top:8px}
+.designLab .splitMode[aria-pressed=true],.designLab .splitMode:hover{background:#efcb95;color:#10251e}
+.gmScene .splitBar{position:absolute;inset:0;pointer-events:none;display:flex;justify-content:space-between;align-items:flex-end;padding:12px;color:white;font:14px Arial,sans-serif;--split:45%}
+.splitBar span{background:#10251edf;padding:8px 12px}
+.splitBar i{position:absolute;top:0;bottom:0;width:2px;background:#fff5e1;left:var(--split);box-shadow:0 0 6px #0005}
+.splitBar input{appearance:none;pointer-events:auto;cursor:ew-resize;position:absolute;left:-22px;width:calc(100% + 44px);top:calc(50% - 22px);height:44px;margin:0;background:transparent;touch-action:pan-y}
+.splitBar input::-webkit-slider-thumb{appearance:none;border-radius:50%;width:44px;height:44px;background:#ffefd4 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cpath d='M17 16L11 22L17 28M27 16L33 22L27 28' fill='none' stroke='%2310251e' stroke-width='2'/%3E%3C/svg%3E") center;box-shadow:0 2px 14px #0004}
+.splitBar input::-moz-range-thumb{width:44px;height:44px;background:#ffefd4;border-radius:50%}
+.gmScene:has(.splitBar:not([hidden])) .gmBadge,.gmScene:has(.flyPad:not([hidden])) .gmBadge{display:none}
+.flyPad{display:grid;grid-template-columns:repeat(4,44px);gap:3px;position:absolute;left:14px;bottom:54px}
+.flyPad button{padding:0;background:#10251ee0;color:#fff;border:1px solid #ffffff54;font-size:20px;user-select:none;touch-action:none}
+.flyPad button:first-child{grid-column:2}.flyPad button:nth-child(2){grid-column:1}
+.flyPad button:nth-child(5){grid-column:4;grid-row:1}
+.flyPad button:hover,.flyPad button:active{background:#ead0a8;color:#10251e}
+.labNote{font:14px/1.45 Arial,sans-serif;margin:12px 0}
+@media(max-width:940px){
+ .gmWorkspace{grid-template-columns:1fr}
+ .designLab{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:12px 18px;column-gap:18px}
+ .labLead{grid-column:1/3}.designLab .splitMode{grid-row:1;grid-column:3/5;margin:0}
+ .gmScene{height:clamp(355px,50svh,570px)}
+ .gmTools{flex-wrap:wrap}.gmTools button{padding:0 10px}
+}
+@media(max-width:580px){
+ .designLab{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px;padding:10px 14px 15px}
+ .designLab .splitMode{grid-column:2}.labLead{grid-column:1}.labLead span{display:none}
+ .designLab select{font-size:16px}.gmTools button{font-size:13px;padding:0 5px}
+ .gmTop{gap:4px;margin-bottom:12px}.gmTop nav{width:100%}
+ .gmScene{height:clamp(350px,46svh,520px)}
+ .gmControls{gap:8px}.gmTools{flex-wrap:wrap}
+ .gmTools button{min-width:44px}
+}
+</style>
+    <section class="gardenModel">
+    <div class="gmTop"><div><small>空间研究 · 设计模型</small>
+    <h1>庭院空间研究</h1></div>
+    <nav aria-label="庭院">
+    <a href="?project=red-hill">Red Hill</a><a href="?project=mosman">Mosman</a><a href="?project=bondi">Bondi</a></nav></div>
+    <div class="rhViews" hidden aria-label="观察机位">
+    <button data-camera="0">总览</button><button data-camera="1">池畔</button><button data-camera="2">火塘</button><button data-camera="3">凉亭</button>
+    </div>
+    <div class="gmWorkspace"><div class="gmScene">
+    <img src="../assets/red-hill.webp" alt="庭院概念效果图">
+    <canvas hidden tabindex="0" aria-label="方向键环绕，按住 Shift 加方向键平移，加减键缩放。"></canvas>
+    <span class="gmBadge"></span>
+    <button class="gmSwitch" hidden>查看效果图</button>
+    <div class="splitBar" hidden>
+      <span>模拟原场地</span><span>设计方案</span>
+      <i></i><input aria-label="原场地显示比例" type="range" min="0" max="100" value="45">
+     </div>
+     <div class="flyPad" hidden aria-label="移动相机">
+     <button data-fly="0" aria-label="前进">↑</button><button data-fly="1" aria-label="左移">←</button><button data-fly="2" aria-label="后退">↓</button><button data-fly="3" aria-label="右移">→</button><button data-fly="4" aria-label="上升">＋</button><button data-fly="5" aria-label="下降">−</button>
+     </div></div><div class="designLab" hidden>
+      <div class="labLead"><span>方案推演</span>
+      <button class="labReset">还原方案</button></div>
+      <label>铺装<select name="finish"><option value="0">原方案</option><option value="1">浅色石灰岩</option><option value="2">蓝灰石</option><option value="3">陶土砖</option></select></label><label>种植<select name="plant"><option value="0">原方案</option><option value="1">丛生观赏草</option><option value="2">开花灌木</option></select></label><label>季节<select name="season"><option value="0">夏季</option><option value="1">秋季</option><option value="2">冬季</option><option value="3">春季</option></select></label><label>天气<select name="weather"><option value="0">晴朗</option><option value="1">阴天</option><option value="2">薄雾</option><option value="3">雨后</option></select></label>
+      <button class="splitMode" aria-pressed="false">改造前后对比</button>
+    </div></div>
+    <div class="labNote" hidden></div>
+    <div class="gmControls" hidden>
+    <div class="gmTools">
+    <button data-op="orbit" aria-pressed="true">环绕</button>
+    <button data-op="fly" aria-pressed="false">漫游</button>
+    <button data-op="pan" aria-pressed="false">平移</button>
+    <button data-op="in" aria-label="放大">+</button>
+    <button data-op="out" aria-label="缩小">−</button>
+    <button data-op="reset">复位</button>
+    </div>
+    <label>光照 <input type="range" min="360" max="1320" step="5" value="1020"><output>17:00</output></label>
+    </div>
+    <div class="gmBottom"><p>体块与光照概念示意。拖动模型探索空间，设备无法显示三维时将展示静态效果图。</p>
+    <a href="project.html?project=red-hill">了解设计 <svg aria-hidden="true" style="width:.9em;height:.9em;vertical-align:-.07em;display:inline-block" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45"><path d="M2 14 14 2M3 2h11v11"/></svg></a></div></section>
+    <script>
+(()=>{
+const root=document.querySelector('.gardenModel'), q=s=>root.querySelector(s),
+canvas=q('canvas'), pic=q('img'), toggle=q('.gmSwitch'), tools=q('.gmControls'),
+projects=['red-hill','mosman','bondi'], i=Math.max(0,projects.indexOf(new URLSearchParams(location.search).get('project'))),
+id=projects[i],name=['Red Hill','Mosman','Bondi'][i];
+pic.src='../assets/'+id+'.webp';
+root.querySelectorAll('nav a')[i].setAttribute('aria-current','page');
+q('.gmBottom a').href='project.html?project='+id;
+function display(on){
+  q('.rhViews').hidden=!on||i!==0;
+  canvas.hidden=!on;pic.hidden=on;tools.hidden=!on;
+  toggle.textContent=on?'查看效果图':'查看模型';
+  q('.gmBadge').textContent=name+'  /  '+(on?(i?'体块模型':'实时模型'):'概念效果图');
+}
+display(false);
+const gl=canvas.getContext('webgl2',{antialias:window.innerWidth>700,alpha:false});
+if(!gl){
+ const v=new URLSearchParams(location.search).get('view');
+ if(!i&&['poolside','hearth','pavilion'].includes(v)){
+  pic.src='../assets/rh-'+v+'.webp';
+  q('.gmBadge').textContent='Red Hill / Cycles';
+ }
+ return;
+}
+canvas.addEventListener('webglcontextlost',()=>{display(false);toggle.hidden=true});
+const prog=gl.createProgram();
+function shader(type,src){
+ const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);
+ if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));
+ gl.attachShader(prog,s);
+}
+shader(gl.VERTEX_SHADER,`#version 300 es
+layout(location=0) in vec3 point;
+layout(location=1) in vec3 colour;
+uniform vec3 rightV,upV,backV,target;
+uniform vec2 scale;
+uniform float distanceV;
+uniform int plant;
+uniform bool mirror;
+out vec3 world,albedo;
+flat out float tag;
+void main(){
+ world=point;tag=floor(colour.r/2.);albedo=colour-vec3(tag*2.,0.,0.);
+ if(tag==1.&&plant!=0){gl_Position=vec4(2.,2.,2.,1.);return;}
+ vec3 p=point-target; if(mirror)p.y=-.12-point.y-target.y;
+ float d=distanceV-dot(p,backV);
+ gl_Position=vec4(vec2(dot(p,rightV),dot(p,upV))*scale,1.002*d-.16,d);
+}`);
+shader(gl.FRAGMENT_SHADER,`#version 300 es
+precision highp float;
+in vec3 world,albedo;
+flat in float tag;
+uniform int finish,season,weather,garden;
+uniform vec3 sky;
+uniform vec3 sun,fire;
+uniform float lightV,lamps;
+uniform bool redHillView,mirror,reflections;
+uniform sampler2D reflection;
+uniform vec2 viewport;
+uniform vec3 camera;
+float hash(vec2 p){
+ vec3 p3=fract(p.xyx*.1031);
+ p3+=dot(p3,p3.yzx+33.33);
+ return fract((p3.x+p3.y)*p3.z);
+}
+out vec4 result;
+void main(){
+ vec3 n=normalize(cross(dFdx(world),dFdy(world)));
+ float direct=max(dot(n,sun),0.);
+ float glow=1.-smoothstep(.0,.4,sun.y);
+ float fall=distance(world,fire);
+ vec3 base=albedo*(vec3(.21,.28,.38)+lightV*.36+direct*lightV*vec3(.59,.49,.36));
+ base+=glow*vec3(.96,.49,.12)*2./(.85+fall*fall);
+ if(albedo.r>.99)base=albedo*(.9+.4*glow);
+ if(redHillView){
+  bool pool=distance(albedo,vec3(20.,62.,64.)/255.)<.003;
+  if(mirror&&(pool||world.y<-.06))discard;
+  float grain=hash(floor((world.xz+world.y*vec2(.15,1.))*205.));
+  float roof= smoothstep(1.35,2.,world.x)*(1.-smoothstep(.6,1.3,world.z))*(1.-step(2.92,world.y));
+  vec3 light=vec3(.16,.22,.32)+lightV*(.39+direct*vec3(.62,.54,.39))*(1.-.62*roof);
+  float hearth=lamps*1.02/(.38+fall*fall);
+  float ceiling=roof*lamps*(.29+.94/(.7+distance(world,vec3(3.8,2.4,-.8))));
+  float upLight=lamps*1.025/(.5+pow(distance(world,vec3(-2.7,.2,3.)),2.));
+  base=albedo*(light+vec3(1.,.58,.24)*(ceiling+hearth+upLight))*(.925+grain*.15);
+  if(albedo.r>.99)base=albedo*(.6+.65*lamps);
+  if(pool){
+   vec2 ripple=vec2(sin(world.z*84.+sin(world.x*21.)),sin(world.x*23.+world.z*52.))*.0026;
+   vec3 env=reflections?texture(reflection,gl_FragCoord.xy/viewport+ripple).rgb:vec3(.23,.38,.42);
+   float f=pow(1.-abs(normalize(camera-world).y),3.);
+   base=mix(albedo*(.25+.42*lightV),env,.32+.62*f);
+  }
+ }
+  // Paving is explicitly tagged in the geometry, including the risers.
+ if(tag>1.5&&finish!=0){
+  vec2 uv=world.xz+vec2(0.,world.y);
+  vec3 tone=finish==1?vec3(.88,.82,.69):finish==2?vec3(.32,.39,.42):vec3(.73,.35,.19);
+  if(finish==3){
+   uv*=vec2(2.,4.);
+   uv.x+=.5*mod(floor(uv.y),2.);
+   vec2 joint=abs(fract(uv)-.5);
+   tone=mix(tone,vec3(.7,.59,.47),smoothstep(.455,.49,max(joint.x,joint.y)));
+  }
+  float textureV=hash(floor(uv*127.));
+  base=tone*(.93+.12*textureV)*(.24+lightV*(.48+.45*direct));
+ }
+ // Project the pergola slats towards the paving along the sun vector.
+ if(garden==2&&tag>1.5&&sun.y>.04){
+  vec2 p=world.xz+sun.xz*(2.84-world.y)/sun.y;
+  float beam=1.-smoothstep(.33,.45,abs(fract((p.x+6.1)/.26)-.4));
+  if(p.x>-6.1&&p.x<.4&&p.y>-3.9&&p.y<.5)
+   base*=1.-beam*(weather==0?.36:.14)*lightV;
+ }
+ if(garden==2&&distance(albedo,vec3(81.,154.,153.)/255.)<.003){
+  vec2 uv=world.xz-vec2(2.,1.);
+  float edge=length(uv/vec2(3.,2.64));
+  float ridge=sin(uv.x*25.+sin(uv.y*29.))+sin(uv.y*34.+cos(uv.x*16.));
+  base=mix(base*.75,vec3(.28,.69,.65)*(.25+.75*lightV),edge);
+  base+=vec3(.09,.12,.11)*pow(max(0.,1.-abs(ridge)),6.)*lightV;
+ }
+ if(tag>1.5){
+  float edgeShade=garden==1?abs(world.x-.35):abs(world.x);
+  base*=1.-smoothstep(garden==1?1.:4.8,garden==1?2.2:6.6,edgeShade)*.28;
+ }
+ bool leaf=albedo.g>albedo.r*1.02&&albedo.g>albedo.b*1.09;
+ if(leaf){
+  if(season==1)base*=vec3(1.48,.86,.65);
+  if(season==2)base*=vec3(.83,.91,1.06);
+  if(season==3)base*=vec3(1.14,1.19,.96);
+ }
+ if(weather==1)base=mix(base,vec3(dot(base,vec3(.26,.62,.12))),.25)*vec3(.78,.85,.94);
+ if(weather==2)base=mix(base,sky,1.-exp(-.0022*pow(distance(camera,world),2.)));
+ if(weather==3){
+  vec3 eye=normalize(camera-world);
+  float sheen=pow(max(dot(normalize(sun+eye),n),0.),18.);
+  base=base*vec3(.68,.76,.84)+vec3(.46,.52,.59)*sheen*lightV;
+ }
+
+ result=vec4(base,1.);
+}`);
+gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))return;
+gl.useProgram(prog);gl.enable(gl.DEPTH_TEST);
+const verts=[], {sin,cos,PI}=Math;
+let seed=717;
+const rand=()=>((seed=seed*16807%2147483647)/2147483647);
+let surface=0;
+function tri(a,b,c,color){
+ const rgb=[color>>16,(color>>8)&255,color&255].map(v=>v/255);
+ rgb[0]+=2*(surface||Number(color===0xe2cfaa||color===0xf4e6ce)*2);
+ for(const p of [a,b,c])verts.push(...p,...rgb);
+}
+function quad(a,b,c,d,col){tri(a,b,c,col);tri(a,c,d,col)}
+function box(x,y,z,w,h,d,col){
+ let p=[];
+ for(let n=0;n<8;n++)p.push([x+((n&1)?w:0),y+((n&2)?h:0),z+((n&4)?d:0)]);
+ for(const f of ['0132','4576','0264','1375','0154','2376'])quad(...Array.from(f,k=>p[k]),col);
+}
+function crown(x,y,z,r,c){
+ const prior=surface;if(c===0x92a063||c===0x74905c)surface=1;
+ let last;
+ for(let j=0;j<=6;j++){
+   const a=PI*j/6,ring=[];
+   for(let k=0;k<10;k++){
+     const b=PI*k/5+(j%2)*.3,t=r*(.8+.35*rand());
+     ring.push([x+t*sin(a)*cos(b),y+r*.85*cos(a),z+t*sin(a)*sin(b)]);
+   }
+   if(j)for(let k=0;k<10;k++)quad(last[k],last[(k+1)%10],ring[(k+1)%10],ring[k],c);
+   last=ring;
+ }
+ surface=prior;
+}
+function tree(x,y,z,h){
+ box(x-.08,y,z-.08,.16,h,.16,0x8e7259);
+ for(let a=0;a<4;a++)crown(x+cos(a*2)*.62,y+h-.42*rand(),z+sin(a*2)*.62,.7+rand()*.65,[0x71845a,0x5b725b,0x90a275,0x46663f][a]);
+}
+// Shared, deterministic, metre-scale scene. Y is up, +Z faces the pool approach.
+function redHill(emit){
+ let seed=9512,group='Terrace';
+ const random=()=>((seed=seed*16807%2147483647)/2147483647);
+ const {PI,sin,cos}=Math, tau=2*PI;
+ const pick=arr=>arr[Math.floor(random()*arr.length)];
+ function tri(a,b,c,col){
+  // Keep canopy and shrub geometry outside the roof and dining room.
+  if((group==='Woodland'||group==='Shrub border')&&[a,b,c].some(
+    ([x,y,z])=>x>1.32&&x<6.24&&z>-5.06&&z<1.35&&y<3.28))return;
+  emit(group,a,b,c,col);
+ }
+ const quad=(a,b,c,d,col)=>{tri(a,b,c,col);tri(a,c,d,col)};
+ function block(x,y,z,w,h,d,col){
+  const p=Array.from({length:8},(_,n)=>[x+(n&1?w:0),y+(n&2?h:0),z+(n&4?d:0)]);
+  for(const f of ['0231','4576','0462','1375','0154','2673'])quad(...Array.from(f,k=>p[k]),col);
+ }
+ function rod(a,b,r,s,col,n=8){
+  const [x,y,z]=b.map((v,i)=>v-a[i]),l=Math.hypot(x,z)||1,L=Math.hypot(x,y,z);
+  const u=x||z?[z/l,0,-x/l]:[1,0,0],v=[y*u[2]/L,(z*u[0]-x*u[2])/L,-y*u[0]/L];
+  const pt=(o,k,t)=>o.map((q,j)=>q+k*(u[j]*cos(t)+v[j]*sin(t)));
+  for(let j=0;j<n;j++){
+   const t=j*tau/n,e=(j+1)*tau/n;
+   quad(pt(a,r,t),pt(a,r,e),pt(b,s,e),pt(b,s,t),col);
+   if(s>0)tri(b,pt(b,s,t),pt(b,s,e),col);
+  }
+ }
+ const basalt=0x403932,timber=0x80482a,ash=0x302720,linen=0xd6c6aa,brass=0xffb556;
+ block(-6,-.57,-5,12,.47,12,0x2c3022);
+ for(let j=0;j<15;j++)for(let k=0;k<10;k++){
+  const x=k*1.2-6,z=j*.8-5;
+  if(z>1.39&&z<6.2&&x>-.01&&x<4.79)continue;
+  if(x<-3.61||z>6.19)continue;
+  block(x,-.11,z,1.192,.11,.793,pick([0xb4a18c,0xa99884,0xc3b4a0,0xb6a994]));
+ }
+ group='Reflecting pool';
+ block(0,-.16,1.4,4.8,.1,4.8,0x143e40);
+ for(let j=0;j<6;j++){
+  for(let x of [-.2,4.8])block(x,0,1.4+.8*j,.2,.055,.794,basalt);
+  for(let z of [1.2,6.2])block(.8*j,0,z,.794,.055,.2,basalt);
+ }
+ group='Pavilion';
+ block(1.75,0,-4.75,4.05,.23,5.6,ash);
+ for(let j=0;j<33;j++)block(1.76+j*.122,.23,-4.74,.116,.035,5.58,timber);
+ for(let j=0;j<46;j++)block(5.6,.25,-4.75+j*.12,.1,2.6,.093,ash);
+ for(let j=0;j<32;j++)block(1.85+.12*j,.25,-4.67,.105,2.65,.1,timber);
+ for(let x of [1.85,5.48])for(let z of [-4.53,-2.05,.55])block(x,.24,z,.13,2.71,.13,ash);
+ block(1.35,2.96,-5,4.83,.25,6.3,ash);
+ for(let j=0;j<42;j++)block(1.38+.114*j,2.9,-4.99,.105,.06,6.28,timber);
+ for(let x of [1.58,5.85])block(x,2.88,-4.8,.023,.024,5.92,brass);
+ for(let z of [-4.26,-1.7,.87])block(1.66,2.86,z,4.2,.04,.027,brass);
+ for(let j=0;j<15;j++)block(1.67+j*.117,.08,.86,.11,.06,.26,timber);
+ group='Joinery';
+ block(2.7,1,-3.52,2.2,.08,1.1,timber);
+ for(let x of [2.8,4.68])for(let z of [-3.4,-2.62])block(x,.26,z,.09,.75,.09,ash);
+ for(let x of [3,3.79,4.58])for(let z of [-3.98,-2.35]){
+  block(x-.23,.67,z,.46,.08,.46,linen);block(x-.23,.68,z+(z<-3?0:.42),.46,.5,.045,ash);
+  for(let a of [-.2,.16])for(let b of [.02,.4])block(x+a,.26,z+b,.04,.42,.04,ash);
+ }
+ for(let j=0;j<3;j++){
+  let x=2.22+j*1.03;
+  block(x,.26,-1.24,1.025,.26,.91,ash);block(x,.52,-1.24,1.01,.18,.91,linen);block(x,.7,-1.24,1.01,.47,.2,linen);
+ }
+ block(3.05,.27,-.1,1.41,.39,.53,basalt);
+ group='Hearth';
+ for(let j=0;j<4;j++){
+  const x=-2.54+j*.97;
+  block(x,0,-2.18,.968,.29,.97,ash);block(x,.29,-2.18,.952,.18,.95,linen);
+  block(x,.47,-2.18,.952,.48,.19,linen);
+  if(j!==1)block(x+.2,.47,-1.99,.45,.36,.14,j?0x7e5943:0x606049);
+ }
+ for(let j=0;j<2;j++){
+  block(-2.54,0,-1.2+j*.93,.95,.29,.92,ash);block(-2.54,.29,-1.2+j*.93,.94,.18,.91,linen);
+  block(-2.54,.47,-1.2+j*.93,.18,.48,.91,linen);
+ }
+ rod([-.18,0,-.14],[-.18,.35,-.14],.42,.7,basalt,48);
+ rod([-.18,.35,-.14],[-.18,.36,-.14],.625,.625,0x1a1610,48);
+ for(let j=0;j<30;j++){
+  const a=j*2.4,r=.45*random(),x=-.18+r*cos(a),z=-.14+r*sin(a);
+  rod([x,.36,z],[x+.052*cos(a),.4+random()*(.42-r*.7),z],.045+.04*random(),0,pick([0xff741e,0xffc163,0xff9829]),5);
+ }
+ group='Woodland';
+ function gum(x,z,h){
+  const lean=(random()-.5)*2.1,base=[x,-.1,z],fork=[x+lean*.42,h*.43,z-.28];
+  rod(base,fork,h*.033,h*.022,0xa29078);
+  for(let k=0;k<4;k++){
+   const a=k*1.57+random(),end=[x+lean+cos(a)*h*.22,h*(.73+random()*.25),z+sin(a)*h*.24];
+   const elbow=[fork[0]+cos(a)*h*.11,h*.62,fork[2]+sin(a)*h*.09];
+   rod(fork,elbow,h*.014,h*.01,0xb4a48d,6);rod(elbow,end,h*.01,.03,0xac9982,6);
+   for(let j=0;j<155;j++){
+    const t=j*2.4,r=1.95*Math.sqrt(random()),X=end[0]+r*cos(t),Y=end[1]+random()*1.66-r*.47,Z=end[2]+r*sin(t);
+    const c=pick([0x304638,0x596440,0x647652,0x425933,0x243e2e]);
+    tri([X-.32,Y,Z],[X+.4,Y+.08,Z+.14],[X,Y+.42,Z-.34],c);
+    tri([X,Y-.18,Z-.23],[X+.15,Y+.24,Z+.36],[X-.22,Y+.14,Z+.05],c);
+   }
+  }
+ }
+ for(let j=0;j<10;j++)gum(-10+j*2.25,-5.7-random()*3,5+random()*5);
+ for(let z of [-4,-1.2,1.6,5])gum(-4.4-random(),z,6+random()*4);
+ gum(6.6,3,7.2);gum(-2.85,2.7,8.9);
+ group='Shrub border';
+ for(let j=0;j<82;j++){
+  const x=-10+random()*20,z=-4.5-random()*7,h=.95+random()*3;
+  if(x>1.6&&z>-5.4)continue;
+  const c=pick([0x233927,0x304631,0x475333,0x344935]);
+  rod([x,-.2,z],[x,h*.72,z],1.22,.7,c,8);
+  for(let k=0;k<100;k++){
+    const a=k*2.4,r=1.35*Math.sqrt(random()),X=x+cos(a)*r,Y=h*(1.16-r*.35)+.5*random(),Z=z+sin(a)*r;
+    const leaf=pick([c,0x50663c,0x324936]);
+    quad([X-.16,Y,Z],[X,Y-.16,Z+.12],[X+.14,Y+.12,Z+.09],[X,Y+.23,Z-.08],leaf);
+  }
+ }
+ group='Understorey';
+ for(let j=0;j<360;j++){
+  const x=j<140?-6+random()*12:j<306?-5.8+random()*2.5:5.25+random()*1.8;
+  const z=j<140?-5+random()*2.5:-4+random()*10.9;
+  if(j<140&&x>1.6)continue;
+  const h=.35+random()*.86;
+  for(let k=0;k<29;k++){
+   const a=k*2.4,r=h*(.26+random()*.55),dx=cos(a),dz=sin(a),w=.023;
+   const c=pick([0x556336,0x36482e,0x73804b,0xaaa05e,0x535a3d]);
+   const mid=[x+.39*r*dx,h*.54,z+.39*r*dz],tip=[x+r*dx,h*(.34+random()*.6),z+r*dz];
+   const l=[mid[0]+w*dz,mid[1],mid[2]-w*dx],m=[mid[0]-w*dz,mid[1],mid[2]+w*dx];
+   tri([x,-.1,z],m,l,c);tri(l,m,tip,c);
+  }
+ }
+}
+
+if(!i){
+ redHill((g,a,b,c,col)=>{
+  surface=g==='Understorey'?1:g==='Terrace'&&col!==0x2c3022?2:0;
+  tri(a,b,c,col);
+ });
+ surface=0;
+}else{
+const stone=0xe2cfaa,wood=0x84593c,water=0x519a99,steel=0xa35232;
+box(-7,-.65,-5,14,.65,10,0x84715a);
+for(let a=0;a<14;a++)for(let b=0;b<10;b++)box(a-7,0,b-5,.99,.08,.99,stone);
+if(i===1){
+ for(let j=0;j<4;j++){
+   const z=-5+j*2.5,h=3.35-.8*j;
+   box(-7,.08,z,14,h,2.49,steel);
+   box(-7,h+.08,z,14,.1,2.45,0x77805c);
+   for(let n=0;n<5;n++)box(-1.5+j*.4,.09,z+.5*n,2.55,h+.82-.16*n,.49,stone);
+   for(let n=0;n<22;n++)crown((n%2?1:-1)*(2.5+rand()*4),h+.25,z+.4+rand()*1.7,.2+rand()*.5,0x92a063);
+   tree(-5,h,z+1,2.6);tree(5.4,h,z+.65,1.4);
+   box(1.15+j*.4,h+.22,z+2.45,.25,.12,.1,0xffc064);
+ }
+}else{
+ const m=i===2?0xd7b794:0x46372b;
+ for(const x of [-5.7,-3,-.3])for(const z of [-3.4,-.1])box(x,.08,z,.16,2.75,.16,m);
+ for(let n=0;n<25;n++)box(-6.1+n*.26,2.84,-3.9,.21,.17,4.4,m);
+ for(const z of [-3.4,-.1])box(-6.1,2.62,z,6.6,.22,.2,m);
+ box(-5.5,.08,-3.1,4.8,.53,.6,wood);box(-5.5,.08,-3.1,4.8,1,.12,wood);
+ box(-4.4,.1,-1.98,3,.64,.9,stone);
+   for(let k=0;k<64;k++){
+     const edge=(a,r,y)=>[2+r*cos(a),y,1+r*.88*sin(a)],a=k*PI/32,b=a+PI/32;
+     tri([2,.13,1],edge(a,3,.13),edge(b,3,.13),water);
+     quad(edge(a,3,.15),edge(b,3,.15),edge(b,3.4,.15),edge(a,3.4,.15),0xf4e6ce);
+   }
+   for(let j=0;j<2;j++)box(-4.6+j*1.5,.08,1,1,.36,2.45,0xe0a868);
+ for(let k=0;k<6;k++)tree(k*2.4-6,.08,-4.4,2+rand()*(i===0?4:1));
+ for(let k=0;k<60;k++)crown((k%2?1:-1)*(6.24+rand()*.5),.32,rand()*9-4.5,.28+rand()*.38,0x74905c);
+}
+}
+gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
+const count=verts.length/6;
+// Alternative border geometry, with one draw range per planting scheme.
+const planted=[];
+function border(kind){
+ const first=verts.length/6;
+ seed=8721;
+ for(let k=0;k<116;k++){
+  const side=k%2?1:-1;
+  let x=side*(5.1+rand()*1.4),z=rand()*9-4.5,y=.1;
+  if(i===0){
+   x=side<0?-3.75-rand()*2:5.48+rand()*1.02;
+   z=side<0?rand()*10-4:rand()*5+1.5;
+  }
+  if(i===1){
+   const level=Math.min(3,Math.floor((z+5)/2.5));
+   y=3.53-.8*level;x=side*(2.6+rand()*3.6);
+  }
+  if(kind===1){
+   const h=.35+rand()*.75;
+   for(let n=0;n<21;n++){
+    const angle=n*2.4,dx=sin(angle),dz=cos(angle),r=rand()*.56;
+    const base=[x,y,z],mid=[x+r*dx*.4,y+h*.62,z+r*dz*.4];
+    const tip=[x+r*dx,y+h*(1.08-r*.68),z+r*dz];
+    const l=[mid[0]-.034*dz,mid[1],mid[2]+.034*dx],m=[mid[0]+.034*dz,mid[1],mid[2]-.034*dx];
+    const c=[0xabb572,0x879453,0x697941,0x748a55][n%4];
+    tri(base,l,m,c);tri(m,l,tip,c);
+   }
+  }else{
+   const r=.34+rand()*.34;
+   crown(x,y+r*.46,z,r,0x49663e);
+   for(let n=0;n<10;n++){
+    const a=n*2.4,w=x+sin(a)*r*.56,d=z+cos(a)*r*.56;
+    const h=y+r*(1.09+rand()*.36);
+    tri([w-.075,h,d],[w+.075,h,d],[w,h+.16,d+.04],n%2?0xdf986e:0xf5d5b3);
+   }
+  }
+ }
+ planted.push([first,verts.length/6-first]);
+}
+border(1);border(2);
+// A deliberately schematic starting site, aligned to the design coordinates.
+const siteFirst=verts.length/6;
+seed=345;
+if(i===1){
+ for(let n=0;n<40;n++)box(-7,-.6,-5+n*.25,14,4.34-n*.08,.252,0x8f9364);
+}else box(-7,-.55,-5,14,.55,i?10:12,0x949960);
+for(let n=0;n<16;n++){
+ const z=rand()*9-4.5;
+ tree((n%2?1:-1)*(5.6+rand()),i===1?3.74-(z+5)*.32:0,z,1.8+rand()*2);
+}
+const siteCount=verts.length/6-siteFirst;
+
+gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(verts),gl.STATIC_DRAW);
+verts.length=0;
+for(let k=0;k<2;k++){
+ gl.enableVertexAttribArray(k);gl.vertexAttribPointer(k,3,gl.FLOAT,false,24,k*12);
+}
+const u=s=>gl.getUniformLocation(prog,s);
+const mirrorTex=gl.createTexture(), fbo=gl.createFramebuffer();
+gl.bindTexture(gl.TEXTURE_2D,mirrorTex);
+gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+for(const wrap of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,wrap,gl.CLAMP_TO_EDGE);
+const resolution=i===0?(innerWidth>700?512:256):1;
+gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,resolution,resolution,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
+gl.bindFramebuffer(gl.FRAMEBUFFER,fbo);
+gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,mirrorTex,0);
+const depth=gl.createRenderbuffer();
+gl.bindRenderbuffer(gl.RENDERBUFFER,depth);
+gl.renderbufferStorage(gl.RENDERBUFFER,gl.DEPTH_COMPONENT16,resolution,resolution);
+gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,depth);
+const canReflect=!i&&gl.checkFramebufferStatus(gl.FRAMEBUFFER)===gl.FRAMEBUFFER_COMPLETE;
+gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+gl.uniform1i(u('redHillView'),!i);
+gl.uniform1i(u('reflections'),canReflect);
+let yaw,pitch,zoom,x,y,z,pan=false,cam=0;
+const cameras={
+  "Poolside": [-0.85, 1.49, 8.5, 0.84, 1.12, -0.7, 30],
+  "Hearth": [2, 1.24, 2.28, -0.48, 0.81, -0.53, 27],
+  "Pavilion": [-2.6, 1.58, 0.95, 3.48, 1.47, -1.43, 29]
+}
+, poses=[null,...Object.values(cameras)];
+const keys=['overview',...Object.keys(cameras).map(k=>k.toLowerCase())];
+const preset=keys.indexOf(new URLSearchParams(location.search).get('view'));
+const buttons=root.querySelectorAll('[data-camera]');
+function setCamera(j){
+ cam=j;
+ if(!i){
+  const lang=document.querySelector('a[hreflang]');
+  lang.search='?project=red-hill&view='+keys[j];
+  q('.gmBottom a').hash='views';
+ }
+ if(!cam){yaw=i ? .52 : .24;pitch=i ? .54 : .46;zoom=i ? 1 : 1.23;x=z=0;y=i===1?2.4:1.35}
+ else{
+  const [a,b,c,X,Y,Z]=poses[j],d=Math.hypot(a-X,b-Y,c-Z);
+  x=X;y=Y;z=Z;zoom=25/d;yaw=Math.atan2(a-X,c-Z);pitch=Math.asin((b-Y)/d);
+ }
+ buttons.forEach((b,k)=>b.setAttribute('aria-pressed',String(k===cam)));
+}
+buttons.forEach((b,j)=>b.onclick=()=>{
+ flying=pan=false;setCamera(j);sync();
+ root.querySelectorAll('[data-op][aria-pressed]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.op==='orbit'));draw();
+});
+const clamp=(n,a,b)=>Math.min(b,Math.max(a,n));
+function reset(){setCamera(i ? 0 : 1)}
+setCamera(i ? 0 : preset>=0 ? preset : 1);
+const range=q('.gmControls input');
+const panel=q('.designLab'),bar=q('.splitBar'),split=q('.splitBar input');
+const choose=k=>+q('[name='+k+']').value;
+const zh=document.documentElement.lang.startsWith('zh');
+let comparing=false,flying=false;
+function sync(){
+ panel.hidden=canvas.hidden;
+ bar.hidden=canvas.hidden||!comparing;
+ q('.flyPad').hidden=canvas.hidden||!flying;
+ q('.splitMode').setAttribute('aria-pressed',comparing);
+ q('.labNote').hidden=canvas.hidden||(!comparing&&!flying);
+ q('.labNote').textContent=[
+ comparing?(zh?'左侧为模拟原场地，右侧为设计模型。拖动圆形手柄对比。':'Illustrative site on the left, design on the right. Drag the divider to compare.'):'',
+ flying?(zh?'拖动转向，使用方向按钮或 WASD 移动，Q/E 降低或升高。自由相机可穿过模型。':'Drag to look around. Use the arrows or WASD to move, Q/E to lower or raise the camera. The camera can pass through geometry.'):''
+ ].join(' ');
+}
+function updateSplit(){
+ bar.style.setProperty('--split',split.value+'%');draw();
+}
+split.oninput=updateSplit;
+q('.splitMode').onclick=()=>{comparing=!comparing;sync();updateSplit()};
+panel.querySelectorAll('select').forEach(el=>el.onchange=()=>draw());
+q('.labReset').onclick=()=>{
+ panel.querySelectorAll('select').forEach(el=>el.selectedIndex=0);
+ range.value=i?1020:1110;split.value=45;comparing=false;
+ sync();updateSplit();
+};
+function pilot(n){
+ if(!flying)return;
+ const f=[1,0,-1,0,0,0][n]*.56,r=[0,-1,0,1,0,0][n]*.56;
+ x=clamp(x-f*sin(yaw)+r*cos(yaw),-10,10);
+ z=clamp(z-f*cos(yaw)-r*sin(yaw),-10,11);
+ y=clamp(y+(n===4 ? .36 : n===5 ? -.36 : 0),.38,10);
+ schedule();
+}
+function fly(on){
+ if(on&&!flying){
+  x=[-.85,1.1,3.8][i];y=[1.55,2.95,1.65][i];z=[8.5,5.9,5.6][i];
+  yaw=[-.17,.13,.68][i];pitch=[.05,-.11,.18][i];
+  flying=true;cam=0;zoom=1;
+  buttons.forEach(b=>b.setAttribute('aria-pressed','false'));
+ }else if(!on&&flying){flying=false;reset()}
+ sync();
+}
+root.querySelectorAll('[data-fly]').forEach(b=>{
+ let timer;
+ b.onpointerdown=e=>{
+  if(e.button!==0)return;
+  b.setPointerCapture(e.pointerId);
+  timer=setTimeout(()=>{timer=setInterval(()=>pilot(+b.dataset.fly),135)},280);
+ };
+ b.onlostpointercapture=()=>clearInterval(timer);
+ b.onclick=()=>pilot(+b.dataset.fly);
+});
+canvas.addEventListener('keydown',e=>{
+ if(!flying)return;
+ const n='wasdeq'.indexOf(e.key.toLowerCase());
+ if(n>=0&&e.key.length===1){e.preventDefault();pilot(n)}
+});
+
+if(!i)range.value=1110;
+function draw(moving=false){
+ if(canvas.hidden)return;
+ const ratio=Math.min(window.devicePixelRatio||1,1.6,(moving?940:1600)/Math.max(1,canvas.clientWidth)),W=Math.round(canvas.clientWidth*ratio),H=Math.round(canvas.clientHeight*ratio);
+ if(!W||!H)return;
+ if(canvas.width!==W||canvas.height!==H){canvas.width=W;canvas.height=H}
+ gl.viewport(0,0,W,H);
+ const time=+range.value,angle=(time/60-6)*PI/13,light=clamp(sin(angle)*1.8+.2,0,1);
+ q('output').value=String(Math.floor(time/60)).padStart(2,'0')+':'+String(time%60).padStart(2,'0');
+ const weather=choose('weather'),season=choose('season'),plant=choose('plant');
+ const sky=[[.76,.79,.78],[.58,.65,.7],[.82,.85,.81],[.45,.59,.67]][weather].map((v,j)=>v*light+[.04,.065,.12][j]*(1-light));
+ gl.uniform3fv(u('sky'),sky);
+ gl.uniform1i(u('garden'),i);gl.uniform1i(u('weather'),weather);gl.uniform1i(u('season'),season);
+ gl.uniform1i(u('plant'),plant);gl.uniform1i(u('finish'),choose('finish'));
+ gl.clearColor(...sky,1);
+ gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+ gl.uniform3f(u('target'),x,y,z);
+ gl.uniform1f(u('lamps'),clamp((time-1020)/60,0,1));
+ gl.uniform2f(u('viewport'),W,H);
+ const distance=flying?0:25/zoom;
+ gl.uniform3f(u('camera'),x+distance*sin(yaw)*cos(pitch),y+distance*sin(pitch),z+distance*cos(yaw)*cos(pitch));
+ gl.uniform3f(u('sun'),.88*cos(angle),.88*sin(angle),.475);
+ gl.uniform1f(u('lightV'),light);
+ gl.uniform3f(u('fire'),...(i===0?[-.18,.7,-.14]:i===1?[1.7,2,0]:[-3,1,-2]));
+ gl.uniform3f(u('rightV'),cos(yaw),0,-sin(yaw));
+ gl.uniform3f(u('upV'),-sin(yaw)*sin(pitch),cos(pitch),-cos(yaw)*sin(pitch));
+ gl.uniform3f(u('backV'),sin(yaw)*cos(pitch),sin(pitch),cos(yaw)*cos(pitch));
+ gl.uniform1f(u('distanceV'),distance);
+ const lens=flying?zoom*Math.min(1.8,1.48*W/H):cam?poses[cam][6]/18*Math.min(W/H,1.95):Math.min(2.87,2.56*W/H);
+ gl.uniform2f(u('scale'),lens*H/W,lens);
+ const reflect=canReflect&&!moving;
+ gl.uniform1i(u('reflections'),reflect);
+ if(reflect){
+   gl.bindTexture(gl.TEXTURE_2D,null);
+   gl.bindFramebuffer(gl.FRAMEBUFFER,fbo);
+   gl.viewport(0,0,resolution,resolution);
+   gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+   gl.uniform1i(u('mirror'),1);
+   drawGarden();
+   gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+   gl.bindTexture(gl.TEXTURE_2D,mirrorTex);
+   gl.viewport(0,0,W,H);
+   gl.uniform1i(u('mirror'),0);
+ }
+ drawGarden();
+ if(comparing){
+  gl.enable(gl.SCISSOR_TEST);
+  gl.scissor(0,0,Math.round(W*split.value/100),H);
+  gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  gl.uniform1i(u('redHillView'),false);
+  gl.uniform1i(u('garden'),-1);
+  gl.drawArrays(gl.TRIANGLES,siteFirst,siteCount);
+  gl.uniform1i(u('redHillView'),!i);
+  gl.uniform1i(u('garden'),i);
+  gl.disable(gl.SCISSOR_TEST);
+ }
+ function drawGarden(){
+  gl.drawArrays(gl.TRIANGLES,0,count);
+  if(plant)gl.drawArrays(gl.TRIANGLES,...planted[plant-1]);
+ }
+}
+let pending=false,rest;
+function schedule(){
+ if(pending)return;
+ pending=true;
+ requestAnimationFrame(()=>{
+  pending=false;draw(true);
+  clearTimeout(rest);rest=setTimeout(()=>draw(),140);
+ });
+}
+function move(dx,dy,shift){
+ if(shift&&!flying){
+   x=clamp(x-dx*cos(yaw)*.024,-7,7);z=clamp(z+dx*sin(yaw)*.024,-6,6);y=clamp(y+dy*.02,-4,7);
+ }else{yaw-=dx*.009;pitch=clamp(pitch+dy*.006,flying ? -1.45 : cam ? .015 : .09,1.52)}
+ schedule();
+}
+function magnify(v){zoom=clamp(zoom*v,cam?1.25:.72,cam?10:2.1);draw()}
+let drag=null;
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,e.pointerId]};
+canvas.onpointermove=e=>{
+ if(!drag||drag[2]!==e.pointerId)return;
+ move(e.clientX-drag[0],e.clientY-drag[1],pan||e.shiftKey);drag=[e.clientX,e.clientY,e.pointerId];
+};
+canvas.onlostpointercapture=()=>{drag=null};
+canvas.onkeydown=e=>{
+ const step={ArrowLeft:[-14,0],ArrowRight:[14,0],ArrowDown:[0,14],ArrowUp:[0,-14]}[e.key];
+ if(step){e.preventDefault();move(...step,e.shiftKey)}
+ if(e.key==='+'||e.key==='=')magnify(1.15);
+ if(e.key==='-')magnify(1/1.15);
+};
+root.querySelectorAll('[data-op]').forEach(b=>b.onclick=()=>{
+ const op=b.dataset.op;
+ if(op==='in'||op==='out')return magnify(op==='in'?1.15:1/1.15);
+ fly(op==='fly');
+ if(op==='reset')reset();
+ if(flying)canvas.focus({preventScroll:true});
+ q('[data-op=fly]').setAttribute('aria-pressed',String(flying));
+ pan=op==='pan';
+ q('[data-op=orbit]').setAttribute('aria-pressed',String(!pan&&!flying));
+ q('[data-op=pan]').setAttribute('aria-pressed',String(pan));draw();
+});
+range.oninput=()=>{q('output').value=String(Math.floor(range.value/60)).padStart(2,'0')+':'+String(range.value%60).padStart(2,'0');schedule()};
+toggle.hidden=false;toggle.onclick=()=>{display(canvas.hidden);sync();draw()};
+display(true);sync();draw();
+window.addEventListener('resize',schedule);
+})();
+</script></main>
+<footer class="end"><a class="wordmark" href="index.html"><svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 6H28M10 6V42M5 42H25M10 24H23M41 15C41 -4 12 8 25 20C39 30 44 25 41 35C39 44 24 45 21 34"/></svg> Eucalyptus &amp; Stone</a><nav><a href="gallery.html">画廊</a><a href="visualiser.html">设计灵感</a><a href="consultation.html">咨询庭院项目</a></nav><small>虚构工作室 · AI 生成的概念图 · 不接受预约或付款</small></footer></body></html>
