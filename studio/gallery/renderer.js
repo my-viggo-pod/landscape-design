@@ -18,7 +18,7 @@ function makeRenderer(gl,picture,map,{plate,canvas,frame,pins,coords,selection})
  in vec2 uv;
  uniform sampler2D photo,field;
  uniform vec2 shift,flame;
- uniform float clock,strength,focus;
+ uniform float clock,strength,focus,radius;
  out vec4 frag;
  void main(){
    vec2 p=(uv-.5)*.946+.5;
@@ -29,18 +29,33 @@ function makeRenderer(gl,picture,map,{plate,canvas,frame,pins,coords,selection})
      s=p+shift*(.24+.76*z);
    }
    vec3 mask=texture(field,s).rgb;
-   float water=smoothstep(.64,.96,mask.g);
-   float reeds=smoothstep(.62,.98,mask.b);
-   float wave=sin(s.y*360.+clock*1.3+2.*sin(s.x*34.+clock));
-   s.y+=strength*water*wave*.00085;
-   s.x+=strength*reeds*.00155*sin(clock*1.4+s.x*19.+s.y*5.);
-   // Keep the selected depth sharp. Bias the mip level only for distant planes.
-   float defocus=strength*smoothstep(.22,.72,abs(mask.r-focus));
-   vec3 rgb=texture(photo,s,defocus*1.25).rgb;
-   rgb+=water*strength*.016*wave*vec3(.64,.84,1.);
-   vec2 d=(s-flame)*vec2(42.,25.);
-   float glow=exp(-dot(d,d)*1.55);
-   rgb+=glow*strength*(.13+.085*sin(clock*5.2)+.035*sin(clock*12.1))*vec3(1.,.44,.08);
+   float water=smoothstep(.55,.96,mask.g);
+   float reeds=smoothstep(.45,.95,mask.b)*(1.-water);
+   float t=clock;
+   // Two crossing wave trains distort the reflection within the bank.
+   float chop=sin(48.*s.x-33.*s.y+t*.88);
+   float crest=sin(s.y*377.+t*1.7+chop*2.2+sin(s.x*64.+t));
+   float swell=sin(s.y*179.-t*1.26+s.x*41.+1.8*chop);
+   float ripple=.6*crest+.4*swell;
+   float gain=water*strength*(.24+.76*mask.r);
+   s+=gain*vec2(.0012*swell,.0027*ripple);
+   // Stagger the motion of individual clumps within each wind front.
+   float gust=sin(t*1.45-s.x*11.+s.y*3.)+.32*sin(t*2.91+s.x*42.);
+   float leaf=sin(t*3.2+s.x*95.+s.y*15.);
+   s+=strength*reeds*vec2(.0026*gust+.00048*leaf,.00065*leaf);
+   vec2 d=(s-flame)*vec2(560.,315.)/radius;
+   float heat=exp(-dot(d,d)*1.6);
+   float pulse=.52*sin(t*6.1)+.31*sin(t*9.73)+.17*sin(t*15.7);
+   s.x+=heat*.0028*strength*sin(t*6.7+d.y*5.);
+   s.y+=heat*.005*strength*pulse;
+   float defocus=strength*smoothstep(.28,.79,abs(mask.r-focus));
+   vec3 rgb=texture(photo,s,defocus*.9).rgb;
+   float glint=pow(max(0.,ripple),8.);
+   float clearWater=smoothstep(.015,.22,rgb.g-rgb.r);
+   float caustic=pow(max(0.,1.-abs(crest+swell*.7+chop*.65)),5.);
+   rgb+=gain*(.022*ripple+.052*glint+.062*caustic*clearWater)*vec3(.79,.97,1.);
+   rgb*=1.+reeds*strength*(.022*gust+.012*leaf);
+   rgb+=strength*vec3(1.,.46,.12)*(heat*(.11+.095*pulse)+exp(-dot(d,d)*.13)*(.038+.028*pulse));
    frag=vec4(rgb,1.);
  }`);
  gl.linkProgram(program);
@@ -57,10 +72,11 @@ function makeRenderer(gl,picture,map,{plate,canvas,frame,pins,coords,selection})
   gl.uniform1i(u(n?'field':'photo'),n);
  });
  const light=plate.flame||[-560,-315];
+ gl.uniform1f(u('radius'),light[2]||11);
  gl.uniform2f(u('flame'),light[0]/560,light[1]/315);
  const depths=coords.map(([a,b])=>.24+.76*map.data[(Math.floor(b*315)*560+Math.floor(a*560))*4]/255);
  const focus=u('focus'),shift=u('shift'),power=u('strength'),clock=u('clock');
- let w,h;
+ let w,h,lastX,lastY;
  function resize(){
   const ratio=Math.min(devicePixelRatio||1,2,1440/Math.max(1,frame.clientWidth));
   w=Math.max(1,Math.round(frame.clientWidth*ratio));h=Math.max(1,Math.round(frame.clientHeight*ratio));
@@ -72,6 +88,8 @@ function makeRenderer(gl,picture,map,{plate,canvas,frame,pins,coords,selection})
   gl.uniform1f(focus,(depths[selection()]-.24)/.76);
   gl.uniform2f(shift,dx,dy);gl.uniform1f(clock,t);gl.uniform1f(power,g);
   gl.drawArrays(gl.TRIANGLES,0,3);
+  if(dx===lastX&&dy===lastY)return;
+  lastX=dx;lastY=dy;
   pins.forEach((pin,k)=>{
    pin.style.left=(.5+(coords[k][0]-.5-dx*depths[k])/.946)*100+'%';
    pin.style.top=(.5+(coords[k][1]-.5-dy*depths[k])/.946)*100+'%';

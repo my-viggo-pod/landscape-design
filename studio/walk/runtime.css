@@ -79,3 +79,10 @@ dialog.walk-tour{box-sizing:border-box;margin:0;padding:0;inset:0;width:100%;hei
 .trail-layer{overflow:hidden}
 .guide .guide-note{border-top:1px solid #ffffff26;padding:14px 0;margin:0;font:16px/1.6 Georgia,serif;color:#f8f3e8}
 @media(max-height:540px) and (orientation:landscape){.guide .guide-note{display:none}}
+.walk-actions{display:flex;align-items:center}
+.trail .weather[aria-pressed=true]{color:#edcb91}
+@media(max-width:480px),(max-height:540px) and (orientation:landscape){
+ .trail .trail-head{padding:4px}
+ .trail-head span{font-size:18px}
+ .trail .trail-head button:not(.walk-pin){padding:4px;font-size:12px}
+}

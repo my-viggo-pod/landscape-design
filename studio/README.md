@@ -33,3 +33,5 @@ redhill/scene.js 和 redhill/cameras.json 作为几何与镜头数据源，离�
 详见 [漫游路线和使用说明](walk/REPORT.md)。首页的机位坐标在 walk/entry.js，分镜之间的有向连接和景深分层在 walk/routes.js。gallery/renderer.js 供画廊和漫游共用。首页只内联入口和样式，首次点按后才加载 walk-runtime.js，再按需加载各机位的离线图像包。12 张 WebP 源图位于 assets/walk，每张 1672 × 941。修改后执行 npm run build，在配置 Playwright 的环境中用 CHROMIUM 指向 Chromium 可执行文件运行 python walk/test.py。
 
 V6 的路线顺序、示意图、机位朝向和双语引导在 walk/guide.js。修改路线后运行 python walk/guide_test.py，核对每个推荐目的地都有对应的照片箭头。
+
+V7 在 walk/atmosphere.js 中记录 12 个近景的轮廓、火源和局部运动区域。gallery/planes.js 生成深度和材质通道，gallery/renderer.js 负责画廊和漫游的 WebGL 2 着色。漫游静止时的环境动画目标上限约 30 fps，移动镜头时按帧间隔平滑跟随。设置 CHROMIUM 后执行 python walk/motion_test.py 验证静止视角的像素变化、暂停与系统偏好。

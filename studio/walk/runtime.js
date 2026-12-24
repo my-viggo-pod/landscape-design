@@ -21,7 +21,7 @@ window.startWalk=({id,j,names,points,arrow,base,t})=>{
  <div class="trail">
   <div class="trail-head"><button class="reverse">← ${t('Back','上一步')}</button>
     <span>${names[id][0]}</span>
-    <button class="leave">${t('Close','退出')} ×</button></div>
+    <div class="walk-actions"><button class="weather" hidden></button><button class="leave">${t('Close','退出')} ×</button></div></div>
   <div class="trail-view"><div class="trail-layer"><img alt=""><canvas aria-hidden="true"></canvas></div><div class="trail-links"></div>
    <span role="status"></span></div>
   <div class="trail-meta"><strong aria-live="polite"></strong><button class="map-switch" aria-controls="walk-plan"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 5L9 2L15 5L22 2V19L15 22L9 19L2 22ZM9 2V19M15 5V22"/></svg>${t('Map','路线图')}</button><button class="depth"></button></div>
@@ -34,20 +34,31 @@ window.startWalk=({id,j,names,points,arrow,base,t})=>{
  const html=document.documentElement,overflow=html.style.overflow;
  html.style.overflow='hidden';dialog.showModal();
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
- let enabled=!reduced.matches,gl,draw,raf,token=0,current=-1,x=0,y=0,a=0,b=0,start;
+ let enabled=!reduced.matches,gl,draw,raf,token=0,current=-1,x=0,y=0,a=0,b=0;
+ const weather=$('.weather');
+ let running=!reduced.matches,elapsed=0,last=0,visible=true;
  const history=j?[0]:[];
  const updateGuide=guideFor(id,t,labels,visit,dialog);
  const order=plans[id].order;
  let outgoing;
  function fade(pin,reverse){
   if(current<0||reduced.matches)return;
-  const old=image.cloneNode();old.alt='';old.className='departing';
+  // Capture the active projection before reusing the GPU surface. Falling
+  // back to the source photo here would snap the view back to its centre.
+  let old;
+  if(draw){
+   old=document.createElement('canvas');
+   old.width=canvas.width;old.height=canvas.height;
+   draw(a,b,1,elapsed);
+   old.getContext('2d').drawImage(canvas,0,0);
+  }else{old=image.cloneNode();old.alt=''}
+  old.className='departing';old.setAttribute('aria-hidden','true');
   old.style.transformOrigin=pin?pin.style.left+' '+pin.style.top:'center';
   $('.trail-layer').append(old);
   outgoing=old;
-  const scale=draw?1/.946:1;
+  const scale=1;
   const effect=old.animate([{opacity:1,transform:'scale('+scale+')'},
-   {opacity:0,transform:'scale('+(reverse?1:scale*1.14)+')'}],
+   {opacity:0,transform:'scale('+(reverse ? .96 : scale*1.14)+')'}],
    {duration:460,easing:'cubic-bezier(.22,.65,.28,1)',fill:'both'});
   effect.onfinish=()=>old.remove();
  }
@@ -57,19 +68,46 @@ window.startWalk=({id,j,names,points,arrow,base,t})=>{
   btn.onclick=()=>visit(i);$('nav').append(btn);return btn;
  });
  function dispose(){
-  cancelAnimationFrame(raf);if(draw)draw.dispose();draw=null;
+  cancelAnimationFrame(raf);raf=0;if(draw)draw.dispose();draw=null;
   canvas.hidden=true;
  }
  function tick(now){
-  if(!draw||document.hidden)return;
-  a+=(x-a)*.12;b+=(y-b)*.12;
-  draw(a,b,1,(now-start)/1000);
-  if(Math.abs(a-x)+Math.abs(b-y)>.001||now-start<700)raf=requestAnimationFrame(tick);
+  raf=0;
+  if(!draw||document.hidden||!visible)return;
+  const delta=Math.min(90,Math.max(0,now-last));
+  const moving=Math.abs(a-x)+Math.abs(b-y)>.001;
+  if(!last||delta>=32||moving){
+   const damping=1-Math.exp(-delta/115);
+   a+=(x-a)*damping;b+=(y-b)*damping;
+   if(running)elapsed+=delta*.001;
+   last=now;
+   draw(a,b,1,elapsed);
+  }
+  if(running||moving)animate();
  }
  function animate(){
-  if(!draw)return;
-  cancelAnimationFrame(raf);raf=requestAnimationFrame(tick);
+  if(draw&&!raf&&visible&&!document.hidden)raf=requestAnimationFrame(tick);
  }
+ function syncWeather(){
+  weather.hidden=!draw;
+  weather.setAttribute('aria-pressed',running);
+  weather.textContent=running?t('Ⅱ Pause','Ⅱ 暂停'):t('▷ Play','▷ 播放');
+  weather.title=t('Water, foliage and fire','水面、草木与火光');
+ }
+ weather.onclick=()=>{running=!running;syncWeather();animate()};
+ function visibility(){
+  if(document.hidden||!visible){cancelAnimationFrame(raf);raf=0}
+  else{last=0;animate()}
+ }
+ const observer=new IntersectionObserver(entries=>{
+  visible=entries[0].isIntersecting;visibility();
+ });
+ observer.observe(frame);
+ document.addEventListener('visibilitychange',visibility);
+ function preference(){
+  if(reduced.matches){running=false;enabled=false;if(current>=0)render()}
+ }
+ reduced.addEventListener('change',preference);
  function render(){
   dispose();
   const plate=plates[current?id+'-'+current:id],pins=[...links.children];
@@ -82,15 +120,16 @@ window.startWalk=({id,j,names,points,arrow,base,t})=>{
     if(!gl||gl.isContextLost())throw Error('WebGL');
     canvas.hidden=false;
     draw=makeRenderer(gl,image,surfaces(plate),{plate,frame,canvas,pins,coords,selection:()=>0});
-    start=performance.now();tick(start);
+    last=0;tick(performance.now());
    }catch{enabled=false;toggle.disabled=true;dispose()}
   }
+  syncWeather();
   toggle.setAttribute('aria-pressed',enabled);
   toggle.textContent=toggle.disabled?t('Still view','静态视图'):t('Depth','景深')+(enabled?' ●':' ○');
  }
  canvas.onwebglcontextlost=e=>{e.preventDefault();enabled=false;render()};
  toggle.onclick=()=>{if(current>=0){enabled=!enabled;render()}};
- const resize=new ResizeObserver(animate);resize.observe(frame);
+ const resize=new ResizeObserver(()=>{last=0;animate()});resize.observe(frame);
  frame.onpointermove=e=>{
   const r=frame.getBoundingClientRect();
   x=2*(e.clientX-r.left)/r.width-1;y=2*(e.clientY-r.top)/r.height-1;animate();
@@ -135,6 +174,9 @@ window.startWalk=({id,j,names,points,arrow,base,t})=>{
   }
  };
  dialog.onclose=()=>{
+  reduced.removeEventListener('change',preference);
+  document.removeEventListener('visibilitychange',visibility);
+  observer.disconnect();
   token++;resize.disconnect();dispose();canvas.onwebglcontextlost=null;
   gl?.getExtension('WEBGL_lose_context')?.loseContext();
   dialog.remove();html.style.overflow=overflow;document.dispatchEvent(new Event('walkend'));

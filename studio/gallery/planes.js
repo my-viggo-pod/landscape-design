@@ -43,6 +43,13 @@ function surfaces(plate){
  const bitmap=()=>Object.assign(document.createElement('canvas'),{width:560,height:315});
  const raw=bitmap(),out=bitmap(),a=raw.getContext('2d'),b=out.getContext('2d');
  a.fillStyle='rgb(24,0,0)';a.fillRect(0,0,560,315);
+ if(plate.ground){
+  const grade=a.createLinearGradient(0,88,0,315);
+  for(const [position,value] of [[0,34],[.34,83],[.65,158],[1,246]]){
+   grade.addColorStop(position,'rgb('+value+',0,0)');
+  }
+  a.fillStyle=grade;a.fillRect(0,0,560,315);
+ }
  for(const [value,path] of plate.depth){
   a.fillStyle='rgb('+value+',0,0)';a.fill(new Path2D(path));
  }
