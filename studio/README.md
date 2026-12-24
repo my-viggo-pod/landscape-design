@@ -39,3 +39,7 @@ V7 在 walk/atmosphere.js 中记录 12 个近景的轮廓、火源和局部运�
 ## V8 三维方案推演
 
 操作方式见 [lab/REPORT.md](lab/REPORT.md)。showroom.py 在构建时内联 lab 目录中的面板、WebGL 着色和植物几何代码，仅供独立三维页面使用。运行 npm run build 后，把 CHROMIUM 环境变量设为浏览器路径并执行 python lab/test.py 及 SITE=release python verify.py。
+
+## V9 首页
+
+首页图文、构造预览、响应式样式、图片按需加载和摘要入口在 front 目录。图示复用 engineering.py 生成的构造层。详见 [首页说明](front/REPORT.md)。构建后配置 CHROMIUM 并运行 python front/test.py，覆盖双语、九种视口、首屏请求、图片解码、节点可点击性及咨询摘要选项传递。

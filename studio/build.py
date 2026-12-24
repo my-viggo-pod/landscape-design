@@ -4,6 +4,7 @@ from base64 import b64encode
 from shutil import copytree
 from json import dumps
 from engineering import engineering
+from front.editorial import sections, diagram
 from showroom import showroom
 from enquiry import consultation, visualiser
 from works import gallery,project
@@ -17,23 +18,14 @@ def home(zh,base):
     headlines=t(['Gardens for<br><i>slow evenings.</i>','A hillside<br><i>in layers.</i>','A softer<br><i>shoreline.</i>'],['暮色渐深，<br><i>庭院正好。</i>','拾级而上，<br><i>望见海湾。</i>','沿着水岸，<br><i>慢下来。</i>'])
     desc=t(['A timber pavilion, a sunken hearth and the last of the light on the water.','Stone steps thread through native grasses, opening a view across Sydney Harbour.','A curved pool edge makes room for planting between the terrace and the sea.'],['木亭下，火塘边，水面还留着最后一缕天光。','石阶穿过草丛，层层展开悉尼港的风景。','水池的弧线为露台与海岸之间的植物留出空间。'])
     styles=t(['Woodland retreat','Harbour terraces','Coastal courtyard'],['林间庭院','海湾坡地','滨海小院'])
-    cards=''.join(f'<a href="project.html?project={s}"><img loading="lazy" src="{base}assets/{s}-small.webp" alt="{styles[i]}"><span class="eyebrow">0{i+1} / {styles[i]}</span><h3>{names[i]} ↗</h3></a>' for i,s in enumerate(slugs))
     return f'''<section class="hero" aria-label="{t('Featured concepts','精选概念方案')}">
     <img src="{base}assets/red-hill.webp" alt="{styles[0]}" fetchpriority="high">
     <div aria-live="polite"><span class="eyebrow">{t('Australian landscape design','澳洲庭院设计')}</span>
     <h1>{headlines[0]}</h1><p>{desc[0]}</p></div>
-    <div><a class="primary" href="consultation.html?project=red-hill">{t('Discuss Your Project','咨询庭院项目')} <span>↗</span></a></div>
-    <div class="heroNote"><a href="project.html?project=red-hill"><span>Red Hill</span> · {t('Concept design','概念方案')} ↗</a>
+    <div class="hero-actions"><a class="primary" href="consultation.html?project=red-hill">{t('Discuss Your Project','咨询庭院项目')} <span>↗</span></a></div>
+    <div class="heroNote"><a href="project.html?project=red-hill"><span>Red Hill</span> <i>{t('View concept','了解方案')}</i> ↗</a>
     <div class="steps" hidden><span class="counter">01 / 03</span><button aria-label="{t('Previous garden','上一座庭院')}">←</button><button aria-label="{t('Next garden','下一座庭院')}">→</button></div></div></section>
-    <section class="intro"><span class="eyebrow">{t('Selected gardens','精选庭院')} &nbsp; / &nbsp; 01—03</span>
-    <div><h2>{t('Three gardens shaped by <i>the land.</i>','三座庭院，<i>因地而生。</i>')}</h2>
-    <p>{t('A clearing in the gums, a steep harbour slope, a pocket of coast. Explore how shade, water and stone give each garden a different rhythm.','从桉树林间的空地到海港旁的陡坡，再到海边的一方小院。看看光影、流水和石材怎样改变庭院的节奏。')}</p></div></section>
-    <section class="studies">{cards}</section>
-    <section class="portal"><a href="showroom.html"><img src="{base}assets/red-hill-small.webp" alt="" loading="lazy"><span class="eyebrow">{t('01 / Interactive model','01 / 交互模型')}</span><h2>{t('Walk the garden','漫游庭院')} ↗</h2></a>
-    <a href="engineering.html"><img src="{base}assets/mosman-small.webp" alt="" loading="lazy"><span class="eyebrow">{t('02 / Construction study','02 / 构造研究')}</span><h2>{t('Beneath the surface','探索地面之下')} ↗</h2></a></section>
-    <section class="last"><div class="eyebrow">{t('Your garden','你的庭院')}</div><div><h2>{t('Where would you begin?','想从哪里开始？')}</h2>
-    <p>{t('Compare planting and material palettes, then sketch out a project brief. This concept studio keeps your selections on this page.','对比植物与材质组合，试着整理一份庭院需求。这里是概念演示，选择仅在当前页面使用。')}</p>
-    <a class="browse" href="visualiser.html">{t('Compare designs','对比方案')} ↗</a><a class="primary" href="consultation.html">{t('Discuss Your Project','咨询庭院项目')} ↗</a></div></section>
+    {sections(t,base,slugs,names,styles)}
     <script>
     (()=>{{
     const items={dumps(list(zip(slugs,names,headlines,desc,styles)),ensure_ascii=False)},q=s=>document.querySelector('.hero '+s);
@@ -43,6 +35,9 @@ def home(zh,base):
       const [slug,name,title,copy,alt]=items[i];
       q('img').src='{base}assets/'+slug+'.webp';q('img').alt=alt;
       q('h1').innerHTML=title;q('p').textContent=copy;q('.heroNote a span').textContent=name;
+      if(!matchMedia('(prefers-reduced-motion: reduce)').matches){{
+        q('[aria-live]').animate([{{opacity:.35,transform:'translateY(9px)'}},{{opacity:1,transform:'none'}}],{{duration:400}});
+      }}
       q('.counter').textContent='0'+(i+1)+' / 03';
       for(const a of document.querySelectorAll('.hero a, .site a[hreflang]'))a.search='?project='+slug;
     }}
@@ -57,6 +52,9 @@ def render(page,zh):
     tour=page in ('index','gallery')
     css='<style>'+(root/'walk/entry.css').read_text()+'</style>' if tour else ''
     js='<script>'+(root/'walk/entry.js').read_text()+'</script>' if tour else ''
+    if page=='index':
+        css+='<style>'+(root/'front/home.css').read_text()+'</style>'
+        js+='<script>'+(root/'front/home.js').read_text()+'</script>'
     titles=dict(zip(pages,t(['Landscape design','Gallery','Projects','3D tour','Construction','Design ideas','Discuss Your Project'],['庭院设计','画廊','项目','三维漫游','工程拆解','设计灵感','咨询庭院项目'])))
     def links(keys):
         return ''.join('<a '+('aria-current="page" ' if k==page else '')+f'href="{k}.html">{titles[k]}</a>' for k in keys)
@@ -76,6 +74,7 @@ arrow='<svg aria-hidden="true" style="width:.9em;height:.9em;vertical-align:-.07
 if __name__=='__main__':
     copytree(root/'assets',out/'assets',dirs_exist_ok=True)
     (out/'assets/base.css').write_text((root/'base.css').read_text()+'\n.steps[hidden]{display:none}')
+    (out/'assets/layers.svg').write_text(diagram())
     (out/'assets/icon.svg').write_text(mark.replace('aria-hidden="true"','xmlns="http://www.w3.org/2000/svg"').replace('currentColor','#aa753a'))
     # file:// browsers require an origin-clean image for WebGL texture upload.
     for slug in slugs:

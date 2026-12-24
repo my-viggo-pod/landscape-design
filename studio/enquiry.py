@@ -127,7 +127,15 @@ def consultation(zh, base):
       result.hidden = true;
       values.forEach(item => item.textContent = '');
       sync(fields[0].value);
+      const lang = document.querySelector('a[hreflang]');
+      if (fields[1].value) {
+        const other=new URL(lang.href);
+        other.searchParams.set('priority',fields[1].value);
+        lang.href=other.href;
+      }
     }
+    const priority = new URLSearchParams(location.search).get('priority');
+    if ([...fields[1].options].some(o=>o.value===priority)) fields[1].value=priority;
     fields[0].value = initial;
     form.hidden = false;
     invalidate();
