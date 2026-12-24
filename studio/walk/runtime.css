@@ -86,3 +86,15 @@ dialog.walk-tour{box-sizing:border-box;margin:0;padding:0;inset:0;width:100%;hei
  .trail-head span{font-size:18px}
  .trail .trail-head button:not(.walk-pin){padding:4px;font-size:12px}
 }
+.trail .bearings{position:absolute;top:14px;left:50%;transform:translateX(-50%);display:flex;padding:3px;background:#0c211de6;border:1px solid #fff3;border-radius:32px;box-shadow:0 3px 14px #0003}
+.trail .bearings button:not(.walk-pin){display:flex;align-items:center;justify-content:center;gap:6px;border-radius:26px;padding:0 15px;white-space:nowrap}
+.trail .bearings button:hover{background:#ffffff1a}
+.trail .bearings button[aria-pressed=true]{background:#f3d19f;color:#10241e}
+.trail .bearings button:focus-visible{outline:2px solid white}
+.trail-view [role=status]:not(:empty){top:auto;bottom:5%;width:max-content;max-width:92%}
+@media(max-width:720px),(max-height:540px){
+ .trail .bearings{top:4px;padding:1px}
+ .trail .bearings button:not(.walk-pin){min-height:40px;padding:0 8px;gap:3px;font-size:12px}
+ .bearings svg{width:14px}
+}
+@media(max-height:540px) and (orientation:landscape){.trail .bearings{top:42px}}

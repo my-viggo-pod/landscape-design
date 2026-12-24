@@ -88,12 +88,11 @@ if __name__=='__main__':
         (out/'assets'/(slug+'.texture.js')).write_text('window.gardenTexture="data:image/webp;base64,'+packed+'";')
     files=['gallery/planes.js','gallery/renderer.js','walk/routes.js','walk/atmosphere.js','walk/guide.js','walk/runtime.js']
     runtime='\n'.join((root/f).read_text() for f in files)
-    sheet=dumps((root/'walk/runtime.css').read_text())
+    sheet=dumps((root/'walk/runtime.css').read_text()+(root/'walk/guide.css').read_text())
     (out/'assets/walk-runtime.js').write_text('(()=>{const sheet='+sheet+';\n'+runtime+'\n})();')
     for slug in slugs:
-        for i in range(5):
-            key=f'{slug}-{i}'
-            photo=root/'assets'/(f'walk/{key}.webp' if i else f'{slug}.webp')
+        for photo in [root/'assets'/f'{slug}.webp',*sorted((root/'assets/walk').glob(f'{slug}-*.webp'))]:
+            key=photo.stem if photo.stem!=slug else f'{slug}-0'
             packed=b64encode(photo.read_bytes()).decode('ascii')
             (out/'assets/walk'/(key+'.js')).write_text(f'window.walkImages["{key}"]="data:image/webp;base64,{packed}";')
     (out/'zh').mkdir(exist_ok=True)

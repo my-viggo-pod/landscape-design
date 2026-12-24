@@ -85,7 +85,7 @@ function makeRenderer(gl,picture,map,{plate,canvas,frame,pins,coords,selection})
  resize();const observer=new ResizeObserver(resize);observer.observe(frame);
  const draw=(a,b,g,t)=>{
   const dx=.018*a*g,dy=.014*b*g;
-  gl.uniform1f(focus,(depths[selection()]-.24)/.76);
+  gl.uniform1f(focus,((depths[selection()]??.62)-.24)/.76);
   gl.uniform2f(shift,dx,dy);gl.uniform1f(clock,t);gl.uniform1f(power,g);
   gl.drawArrays(gl.TRIANGLES,0,3);
   if(dx===lastX&&dy===lastY)return;

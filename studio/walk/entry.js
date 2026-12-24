@@ -23,13 +23,13 @@
  };
  const base=cn?'../assets/':'assets/';
  let loader,active;
- function open(id,j,btn){
+ function open(id,j,btn,initialDir=0){
   if(!loader)loader=new Promise((resolve,reject)=>{
    const js=document.createElement('script');
-   js.onload=resolve;js.onerror=reject;js.src=base+'walk-runtime.js';document.head.append(js);
+   js.onload=resolve;js.onerror=reject;js.src=base+'walk-runtime.js?v=11';document.head.append(js);
   });
   btn.setAttribute('aria-busy','true');
-  loader.then(()=>window.startWalk({id,j,names,points,arrow,base,t,cn})).catch(()=>{
+  loader.then(()=>window.startWalk({id,j,names,points,arrow,base,t,cn,initialDir})).catch(()=>{
    loader=null;btn.title=t('Tour unavailable. Please retry.','漫游加载失败，请重试。');
    btn.textContent=btn.title;
   }).finally(()=>btn.removeAttribute('aria-busy'));
@@ -39,6 +39,17 @@
  launch.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16 7-2.4 6.6L7 17l3-7Z"/></svg>'+t('Walk the garden','进入庭院漫游');
  launch.onclick=()=>open(active,0,launch);
  if(root){
+  const quick=document.createElement('div');
+  quick.className='hero-directions';quick.setAttribute('role','group');
+  quick.setAttribute('aria-label',t('Look around','切换朝向'));
+  for(const d of [3,0,2,1]){
+   const btn=document.createElement('button');
+   btn.title=t(['Front','Right','Rear','Left'],['前方','右侧','后方','左侧'])[d];
+   btn.setAttribute('aria-label',btn.title);
+   btn.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path transform="rotate('+90*d+' 12 12)" d="M12 21V3M4 11L12 3L20 11" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
+   btn.onclick=()=>open(active,0,btn,d);quick.append(btn);
+  }
+  root.append(quick);
   const img=root.querySelector('img'),pins=document.createElement('div');
   pins.className='walk-spots';root.append(pins);root.querySelector('.primary').after(launch);
   function place(){

@@ -13,8 +13,8 @@ export default defineConfig({
         mkdirSync('release/assets/hero',{recursive:true})
         copyFileSync(resolve('dist',name),resolve('release',name))
       }
-      for(let i=0;i<=4;i++){
-        const pack='assets/walk/'+slug+'-'+i+'.js'
+      for(let i=0;i<=4;i++)for(const suffix of ['','-left','-right','-rear']){
+        const pack='assets/walk/'+slug+'-'+i+suffix+'.js'
         copyFileSync(resolve('dist',pack),resolve('release',pack))
       }
       const file='assets/'+slug+'.texture.js'

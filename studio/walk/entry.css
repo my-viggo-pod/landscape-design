@@ -44,3 +44,7 @@
  .walk-pin svg{width:38px;height:38px}
  .hero .walk-spots{z-index:3}
 }
+.hero-directions{position:absolute;top:104px;right:var(--edge);display:flex;padding:2px;background:#0c211dcc;border:1px solid #ffffff47;border-radius:30px;z-index:4}
+.hero-directions button{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;color:#fff6e6;background:none;cursor:pointer}
+.hero-directions button:nth-child(2),.hero-directions button:hover,.hero-directions button:focus-visible{background:#f3d19f;color:#10241e}
+@media(max-width:700px){.hero-directions{top:79px;right:10px}.hero-directions button{width:40px;height:40px}}
