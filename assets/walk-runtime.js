@@ -1,4 +1,4 @@
-(()=>{const sheet="dialog.walk-tour{box-sizing:border-box;margin:0;padding:0;inset:0;width:100%;height:100dvh;max-width:none;max-height:none;border:0;background:#0d1d18;color:#faf5e8;overscroll-behavior:contain}\n.walk-tour::backdrop{background:#0d1d18}\n.trail{width:min(100%,max(570px,(100dvh - 186px)*1.77778));margin:auto;min-height:100%;display:flex;flex-direction:column;justify-content:center}\n.trail-head,.trail-meta{display:flex;align-items:center;justify-content:space-between;padding:6px 14px;min-height:54px}\n.trail-head span,.trail-meta strong{font:normal 26px/1.15 Georgia,serif}\n.trail-head span{font-style:italic}\n.trail-meta strong{font-size:24px}\n.trail button:not(.walk-pin){border:0;background:none;color:inherit;cursor:pointer;padding:8px;min-height:44px;font:14px/1.35 Arial,sans-serif}\n.trail button:disabled{opacity:.45;cursor:default}\n.trail-view{isolation:isolate;position:relative;overflow:hidden;width:100%;aspect-ratio:16/9;flex:none;touch-action:pan-y pinch-zoom;background:#152c24}\n.trail-layer,.trail-layer img,.trail-layer canvas,.trail-links{position:absolute;inset:0;width:100%;height:100%}\n.trail-layer img{object-fit:cover}\n.trail-layer canvas[hidden]{display:none}\n.trail-view [role=status]:not(:empty){position:absolute;top:10px;left:50%;transform:translateX(-50%);padding:8px 15px;background:#0d1d18e0;font-size:14px;pointer-events:none}\n.trail nav{display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:12px}\n.trail nav button:not(.walk-pin){border-top:1px solid #eeefdf47;min-height:58px}\n.trail button small{color:#d4b786;margin-right:10px;font:12px monospace}\n.trail nav button[aria-current=step]:not(.walk-pin),.trail nav button:hover:not(.walk-pin){background:#20382f;border-color:#deb77b;color:#f6d6a3}\n.trail .depth[aria-pressed=true]{color:#edcb91}\n@media(max-width:720px){\n .trail{width:100%;justify-content:flex-start}\n .trail-head{padding:12px}\n .trail-meta{margin:9px 0}\n .trail nav{grid-template-columns:1fr;margin:0 16px}\n .trail nav button:not(.walk-pin){text-align:left;min-height:49px;padding-left:18px}\n .trail button small{margin-right:22px}\n .trail .walk-pin span{display:none}\n}\n@media(max-height:540px) and (orientation:landscape){\n .trail{width:100%;position:relative;align-items:center}\n .trail-view{width:min(100%,177.77dvh)}\n .trail-head,.trail-meta{position:absolute;left:0;right:0;z-index:1;background:linear-gradient(#000a,transparent);pointer-events:none;padding:0 10px;min-height:44px}\n .trail-head{top:0}.trail-meta{bottom:0;background:linear-gradient(transparent,#000a)}\n .trail-head button,.trail-meta button{pointer-events:auto}\n .trail-head span,.trail-meta strong{font-size:18px}\n .trail nav{display:none}\n}\n.departing{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}\n.trail .map-switch{margin-left:auto;display:flex;align-items:center;gap:7px}\n.trail .map-switch[aria-expanded=true]{color:#edcb91}\n.trail .trail-meta strong{font-size:clamp(17px,2vw,24px)}\n.guide{width:min(100%,410px);padding:16px 20px 19px;background:#152b24;margin:0 auto 16px;box-sizing:border-box}\n.guide-top,.plan-key,.guide .onward small{font:12px/1.6 Arial,sans-serif;letter-spacing:.05em;color:#ccd4c5}\n.guide-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px;font-size:15px}\n.guide-top small{color:#eaca97;letter-spacing:.025em;font-size:13px}\n.site-plan{width:100%;aspect-ratio:320/250;position:relative;background:#10241e;overflow:hidden}\n.site-plan svg{display:block;width:100%;height:100%}\n.site-plan button:not(.walk-pin){position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;display:grid;place-items:center;padding:0}\n.site-plan button span{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:1px solid #e1dfc9;background:#11271f;color:#fff;font:13px monospace}\n.site-plan .visited span{background:#4e6956}\n.site-plan button:hover span,.site-plan [aria-current=location] span{background:#efd3aa;color:#11271f;box-shadow:0 0 0 4px #e6ce9a38}\n.plan-key{padding:9px 0 14px;margin:0;color:#b0c2b5}\n.guide button.onward{width:100%;display:flex;align-items:center;justify-content:space-between;background:#ecd0a4;color:#10231c;padding:11px 14px;font-size:15px}\n.guide .onward small{color:#374d41;margin-right:5px}\n.guide .onward:hover{background:#ffe3b8}\n@media(min-width:1100px) and (min-height:601px){\n .has-plan .trail{width:min(96vw,calc((100dvh - 196px)*1.77778 + 352px));display:grid;grid-template-columns:minmax(0,1fr) 316px;grid-template-rows:auto auto auto auto;column-gap:24px;align-content:center}\n .has-plan .trail-head{grid-column:1/3;border-bottom:1px solid #ffffff29;margin-bottom:12px}\n .has-plan .trail-view,.has-plan .trail-meta,.has-plan .trail nav{grid-column:1}\n .has-plan .guide{grid-column:2;grid-row:2/5;align-self:start;margin:0}\n}\n@media(max-width:480px){\n .trail .trail-meta{padding:2px 8px 2px 13px;margin:4px 0}\n .trail .trail-meta button:not(.walk-pin){padding:5px;font-size:13px;flex:none}\n .trail .trail-meta strong{font-size:16px}\n .guide{padding:12px 16px}\n .has-plan .trail nav{display:none}\n}\n@media(max-height:540px) and (orientation:landscape){\n .has-plan .trail{flex-direction:row;align-items:center}\n .has-plan .trail-view{width:calc(100% - 250px)}\n .has-plan .guide{width:250px;margin:0;padding:6px 12px}\n .has-plan .plan-key{display:none}\n .has-plan .guide-top{margin:0 0 4px}\n .has-plan .trail-head,.has-plan .trail-meta{right:250px}\n .has-plan .onward{margin-top:5px;font-size:13px}\n .has-plan .site-plan{width:min(100%,calc((100dvh - 96px)*1.28));margin:auto}\n}\n.trail-layer{overflow:hidden}\n.guide .guide-note{border-top:1px solid #ffffff26;padding:14px 0;margin:0;font:16px/1.6 Georgia,serif;color:#f8f3e8}\n@media(max-height:540px) and (orientation:landscape){.guide .guide-note{display:none}}\n.walk-actions{display:flex;align-items:center}\n.trail .weather[aria-pressed=true]{color:#edcb91}\n@media(max-width:480px),(max-height:540px) and (orientation:landscape){\n .trail .trail-head{padding:4px}\n .trail-head span{font-size:18px}\n .trail .trail-head button:not(.walk-pin){padding:4px;font-size:12px}\n}\n";
+(()=>{const sheet="dialog.walk-tour{box-sizing:border-box;margin:0;padding:0;inset:0;width:100%;height:100dvh;max-width:none;max-height:none;border:0;background:#0d1d18;color:#faf5e8;overscroll-behavior:contain}\n.walk-tour::backdrop{background:#0d1d18}\n.trail{width:min(100%,max(570px,(100dvh - 186px)*1.77778));margin:auto;min-height:100%;display:flex;flex-direction:column;justify-content:center}\n.trail-head,.trail-meta{display:flex;align-items:center;justify-content:space-between;padding:6px 14px;min-height:54px}\n.trail-head span,.trail-meta strong{font:normal 26px/1.15 Georgia,serif}\n.trail-head span{font-style:italic}\n.trail-meta strong{font-size:24px}\n.trail button:not(.walk-pin){border:0;background:none;color:inherit;cursor:pointer;padding:8px;min-height:44px;font:14px/1.35 Arial,sans-serif}\n.trail button:disabled{opacity:.45;cursor:default}\n.trail-view{isolation:isolate;position:relative;overflow:hidden;width:100%;aspect-ratio:16/9;flex:none;touch-action:pan-y pinch-zoom;background:#152c24}\n.trail-layer,.trail-layer img,.trail-layer canvas,.trail-links{position:absolute;inset:0;width:100%;height:100%}\n.trail-layer img{object-fit:cover}\n.trail-layer canvas[hidden]{display:none}\n.trail-view [role=status]:not(:empty){position:absolute;top:10px;left:50%;transform:translateX(-50%);padding:8px 15px;background:#0d1d18e0;font-size:14px;pointer-events:none}\n.trail nav{display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:12px}\n.trail nav button:not(.walk-pin){border-top:1px solid #eeefdf47;min-height:58px}\n.trail button small{color:#d4b786;margin-right:10px;font:12px monospace}\n.trail nav button[aria-current=step]:not(.walk-pin),.trail nav button:hover:not(.walk-pin){background:#20382f;border-color:#deb77b;color:#f6d6a3}\n.trail .depth[aria-pressed=true]{color:#edcb91}\n@media(max-width:720px){\n .trail{width:100%;justify-content:flex-start}\n .trail-head{padding:12px}\n .trail-meta{margin:9px 0}\n .trail nav{grid-template-columns:1fr;margin:0 16px}\n .trail nav button:not(.walk-pin){text-align:left;min-height:49px;padding-left:18px}\n .trail button small{margin-right:22px}\n .trail .walk-pin span{display:none}\n}\n@media(max-height:540px) and (orientation:landscape){\n .trail{width:100%;position:relative;align-items:center}\n .trail-view{width:min(100%,177.77dvh)}\n .trail-head,.trail-meta{position:absolute;left:0;right:0;z-index:1;background:linear-gradient(#000a,transparent);pointer-events:none;padding:0 10px;min-height:44px}\n .trail-head{top:0}.trail-meta{bottom:0;background:linear-gradient(transparent,#000a)}\n .trail-head button,.trail-meta button{pointer-events:auto}\n .trail-head span,.trail-meta strong{font-size:18px}\n .trail nav{display:none}\n}\n.departing{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}\n.trail .map-switch{margin-left:auto;display:flex;align-items:center;gap:7px}\n.trail .map-switch[aria-expanded=true]{color:#edcb91}\n.trail .trail-meta strong{font-size:clamp(17px,2vw,24px)}\n.guide{width:min(100%,410px);padding:16px 20px 19px;background:#152b24;margin:0 auto 16px;box-sizing:border-box}\n.guide-top,.plan-key,.guide .onward small{font:12px/1.6 Arial,sans-serif;letter-spacing:.05em;color:#ccd4c5}\n.guide-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px;font-size:15px}\n.guide-top small{color:#eaca97;letter-spacing:.025em;font-size:13px}\n.site-plan{width:100%;aspect-ratio:320/250;position:relative;background:#10241e;overflow:hidden}\n.site-plan svg{display:block;width:100%;height:100%}\n.site-plan button:not(.walk-pin){position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;display:grid;place-items:center;padding:0}\n.site-plan button span{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:1px solid #e1dfc9;background:#11271f;color:#fff;font:13px monospace}\n.site-plan .visited span{background:#4e6956}\n.site-plan button:hover span,.site-plan [aria-current=location] span{background:#efd3aa;color:#11271f;box-shadow:0 0 0 4px #e6ce9a38}\n.plan-key{padding:9px 0 14px;margin:0;color:#b0c2b5}\n.guide button.onward{width:100%;display:flex;align-items:center;justify-content:space-between;background:#ecd0a4;color:#10231c;padding:11px 14px;font-size:15px}\n.guide .onward small{color:#374d41;margin-right:5px}\n.guide .onward:hover{background:#ffe3b8}\n@media(min-width:1100px) and (min-height:601px){\n .has-plan .trail{width:min(96vw,calc((100dvh - 196px)*1.77778 + 352px));display:grid;grid-template-columns:minmax(0,1fr) 316px;grid-template-rows:auto auto auto auto;column-gap:24px;align-content:center}\n .has-plan .trail-head{grid-column:1/3;border-bottom:1px solid #ffffff29;margin-bottom:12px}\n .has-plan .trail-view,.has-plan .trail-meta,.has-plan .trail nav{grid-column:1}\n .has-plan .guide{grid-column:2;grid-row:2/5;align-self:start;margin:0}\n}\n@media(max-width:480px){\n .trail .trail-meta{padding:2px 8px 2px 13px;margin:4px 0}\n .trail .trail-meta button:not(.walk-pin){padding:5px;font-size:13px;flex:none}\n .trail .trail-meta strong{font-size:16px}\n .guide{padding:12px 16px}\n .has-plan .trail nav{display:none}\n}\n@media(max-height:540px) and (orientation:landscape){\n .has-plan .trail{flex-direction:row;align-items:center}\n .has-plan .trail-view{width:calc(100% - 250px)}\n .has-plan .guide{width:250px;margin:0;padding:6px 12px}\n .has-plan .plan-key{display:none}\n .has-plan .guide-top{margin:0 0 4px}\n .has-plan .trail-head,.has-plan .trail-meta{right:250px}\n .has-plan .onward{margin-top:5px;font-size:13px}\n .has-plan .site-plan{width:min(100%,calc((100dvh - 96px)*1.28));margin:auto}\n}\n.trail-layer{overflow:hidden}\n.guide .guide-note{border-top:1px solid #ffffff26;padding:14px 0;margin:0;font:16px/1.6 Georgia,serif;color:#f8f3e8}\n@media(max-height:540px) and (orientation:landscape){.guide .guide-note{display:none}}\n.walk-actions{display:flex;align-items:center}\n.trail .weather[aria-pressed=true]{color:#edcb91}\n@media(max-width:480px),(max-height:540px) and (orientation:landscape){\n .trail .trail-head{padding:4px}\n .trail-head span{font-size:18px}\n .trail .trail-head button:not(.walk-pin){padding:4px;font-size:12px}\n}\n.trail .bearings{position:absolute;top:14px;left:50%;transform:translateX(-50%);display:flex;padding:3px;background:#0c211de6;border:1px solid #fff3;border-radius:32px;box-shadow:0 3px 14px #0003}\n.trail .bearings button:not(.walk-pin){display:flex;align-items:center;justify-content:center;gap:6px;border-radius:26px;padding:0 15px;white-space:nowrap}\n.trail .bearings button:hover{background:#ffffff1a}\n.trail .bearings button[aria-pressed=true]{background:#f3d19f;color:#10241e}\n.trail .bearings button:focus-visible{outline:2px solid white}\n.trail-view [role=status]:not(:empty){top:auto;bottom:5%;width:max-content;max-width:92%}\n@media(max-width:720px),(max-height:540px){\n .trail .bearings{top:4px;padding:1px}\n .trail .bearings button:not(.walk-pin){min-height:40px;padding:0 8px;gap:3px;font-size:12px}\n .bearings svg{width:14px}\n}\n@media(max-height:540px) and (orientation:landscape){.trail .bearings{top:42px}}\n/* Wedges and their central number scale with the same 320 \u00d7 250 plan. */\n.trail .site-plan button:not(.walk-pin){\n width:7.5%;height:auto;aspect-ratio:1;min-height:0;padding:0;\n}\n.site-plan button span{\n width:100%;height:100%;box-sizing:border-box;font:600 11px/1 monospace;\n}\n.site-plan button:hover span,.site-plan [aria-current=location] span{box-shadow:none}\n.site-plan .plan-sector{\n color:#e2eadb;cursor:pointer;touch-action:manipulation;outline:none;\n}\n.plan-sector .fan{\n fill:#24473e;fill-opacity:.89;stroke:#9ab4a4;stroke-width:1;\n}\n.plan-sector .fan-arrow{\n fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round;pointer-events:none;\n}\n.plan-sector[data-dir=\"0\"] .fan-arrow{fill:currentColor}\n.site-plan .plan-sector[aria-pressed=true]{color:#10241e}\n.plan-sector[aria-pressed=true] .fan{fill:#f3c785;fill-opacity:1;stroke:#ffe5b9;stroke-width:2}\n@media(hover:hover){\n .plan-sector:hover .fan{fill:#f6e7ca;fill-opacity:1;stroke:white}\n .site-plan .plan-sector:hover{color:#10241e}\n}\n.site-plan .plan-sector:focus-visible{color:#0d1d18}\n.plan-sector:focus-visible .fan{stroke:#fff;stroke-width:3;fill:#88ebd9;fill-opacity:1}\n@media(max-height:540px) and (orientation:landscape){\n .site-plan button span{font-size:9px}\n}\n";
 // All paths use 560 x 315 image coordinates. Keep the roof and coping on
 // continuous depth fields. Local effects use separate, inset silhouettes.
 const plates={
@@ -149,7 +149,7 @@ function makeRenderer(gl,picture,map,{plate,canvas,frame,pins,coords,selection})
  resize();const observer=new ResizeObserver(resize);observer.observe(frame);
  const draw=(a,b,g,t)=>{
   const dx=.018*a*g,dy=.014*b*g;
-  gl.uniform1f(focus,(depths[selection()]-.24)/.76);
+  gl.uniform1f(focus,((depths[selection()]??.62)-.24)/.76);
   gl.uniform2f(shift,dx,dy);gl.uniform1f(clock,t);gl.uniform1f(power,g);
   gl.drawArrays(gl.TRIANGLES,0,3);
   if(dx===lastX&&dy===lastY)return;
@@ -250,7 +250,7 @@ for(const [id,cameras] of Object.entries(details)){
 // Schematic plans. Bearings are clockwise from the top of each drawing.
 const plans={
  'red-hill':{
-  stops:[[58,214,36],[115,160,54],[162,66,278],[254,108,238],[73,53,126]],
+  stops:[[53,209,36],[117,155,54],[162,66,278],[254,108,238],[73,53,126]],
   order:[0,1,3,2,4],
   trees:[[28,27,43],[51,75,31],[91,18,27],[138,15,19],[45,131,40],[214,238,31],[297,206,40]],
   line:`<path d="M103 219V95H226V39H99 M286 25H212V186H286Z M214 65H286 M214 149H286 M241 25V65"/>
@@ -258,7 +258,7 @@ const plans={
     <circle cx="156" cy="69" r="10"/><path d="M115 113H131V231H115ZM227 177H273V157H227Z"/>`
  },
  mosman:{
-  stops:[[166,213,-14],[76,162,55],[144,121,18],[241,94,58],[166,42,189]],
+  stops:[[166,209,-14],[74,162,55],[144,121,18],[241,94,58],[166,42,189]],
   order:[0,1,2,4,3],
   trees:[[28,92,37],[101,41,34],[222,157,37],[75,219,37],[224,20,31],[238,217,25]],
   line:`<path fill="#406d68" d="M246 0Q225 64 266 108T270 250H320V0Z"/>
@@ -268,7 +268,7 @@ const plans={
    ${Array.from({length:6},(_,i)=>`<path d="M${121+i*4} ${98-i*7}l43 6 M${121+i*4} ${135+i*9}l44 -6"/>`).join('')}`
  },
  bondi:{
-  stops:[[105,212,26],[155,162,-38],[64,100,93],[163,49,225],[255,151,70]],
+  stops:[[99,209,26],[160,155,-38],[64,100,93],[163,49,225],[255,151,70]],
   order:[0,1,2,3,4],
   trees:[[14,219,47],[94,29,31],[190,26,31],[234,68,27],[236,221,41],[206,189,18]],
   line:`<path d="M0 65H91V174H0 M24 65V174 M0 123H24 M0 88H24 M40 65V174 M77 65V174"/>
@@ -303,22 +303,41 @@ function guideFor(id,t,labels,visit,dialog){
   ],['沿泳池边的弧形步道出发。','向左转，走入廊架下的阴影。','沿池岸走向对面的桉树。','经过水边，走向海岸旁的草丛。','望向海面，再回到庭院入口。'])
  }[id];
  const seen=new Set(),panel=dialog.querySelector('.guide'),mapButton=dialog.querySelector('.map-switch');
+ const directions=t(['Front','Right','Rear','Left'],['前方','右侧','后方','左侧']);
+ // The rotation is local to each stop. Keep the number upright on top.
+ const fans=stops.map(([x,y,bearing],i)=>`<g transform="translate(${x} ${y})">
+   ${directions.map((label,dir)=>`<g class="plan-sector" role="button" tabindex="0"
+      transform="rotate(${bearing+90*dir})" data-stop="${i}" data-dir="${dir}"
+      aria-label="${labels[i]} · ${label}" aria-pressed="false">
+      <title>${labels[i]} · ${label}</title>
+      <path class="fan" d="M-7 -7L-26.87 -26.87A38 38 0 0 1 26.87 -26.87L7 -7A10 10 0 0 0 -7 -7Z"/>
+      <path class="fan-arrow" d="${dir===0?'M-6 -22L0 -30L6 -22Z':'M-5 -23L0 -28L5 -23'}"/>
+     </g>`).join('')}
+  </g>`).join('');
  panel.innerHTML=`<div class="guide-top"><span>${t('Garden plan','路线示意')}</span><small></small></div>
   <div class="site-plan">
-   <svg aria-hidden="true" viewBox="0 0 320 250">
+   <svg role="group" aria-label="${t('Camera directions','机位朝向')}" viewBox="0 0 320 250">
     <g opacity=".75" stroke="#80988b" fill="none" stroke-width="1">${line}</g>
     <g fill="#254036" stroke="#53705d">${trees.map(([x,y,r])=>`<g transform="translate(${x} ${y})"><circle r="${r}"/><circle r="${r*.73}" fill="none"/><path d="M-4 0H4M0-4V4"/></g>`).join('')}</g>
     <polyline fill="none" stroke="#efe2be" stroke-width="1.6" stroke-dasharray="4 5" points="${order.map(k=>stops[k].slice(0,2).join(',')).join(' ')}"/>
-    <path class="bearing" d="M0 0L-35 -48A60 60 0 0 1 35 -48Z" fill="#f1c58a" opacity=".55"/>
+    ${fans}
    </svg></div>
-  <div class="plan-key">${t('Field of view · indicative only','扇形表示朝向 · 非实测比例')}</div>
+  <div class="plan-key">${t('Tap a sector to look around. ▲ marks the front.','点按扇形切换视角，实心箭头指向正前方。')}</div>
   <p class="guide-note"></p><button class="onward"></button>`;
  const map=panel.querySelector('.site-plan'),go=panel.querySelector('.onward');
+ const sectors=map.querySelectorAll('.plan-sector');
+ sectors.forEach(sector=>{
+  const select=()=>visit(+sector.dataset.stop,false,null,+sector.dataset.dir);
+  sector.onclick=select;
+  sector.onkeydown=e=>{
+   if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!e.repeat)select()}
+  };
+ });
  const nodes=stops.map(([x,y],i)=>{
   const node=document.createElement('button');
   node.style.left=x/3.2+'%';node.style.top=y/2.5+'%';
   node.innerHTML='<span>0'+i+'</span>';node.title=labels[i];
-  node.setAttribute('aria-label',labels[i]);node.onclick=()=>visit(i);map.append(node);
+  node.setAttribute('aria-label',labels[i]+' · '+directions[0]);node.onclick=()=>visit(i);map.append(node);
   return node;
  });
  function show(open){
@@ -328,18 +347,18 @@ function guideFor(id,t,labels,visit,dialog){
  const compact=matchMedia('(max-width:1099px), (max-height:600px)');
  show(!compact.matches);
  mapButton.onclick=()=>show(panel.hidden);
- return (current,edges)=>{
+ return (current,dir=0)=>{
   seen.add(current);
-  panel.querySelector('.guide-note').textContent=notes[current];
+  panel.querySelector('.guide-note').textContent=dir===0?notes[current]:
+   labels[current]+' · '+directions[dir]+t('. Select the numbered centre to face forward.','。点击中心编号回到正前方。');
   panel.querySelector('small').textContent=[1,2,3,4].filter(k=>seen.has(k)).length+' / 4 '+t('visited','已到访');
   nodes.forEach((node,i)=>{
    node.setAttribute('aria-current',current===i?'location':'false');
    node.classList.toggle('visited',seen.has(i));
   });
-  const [x,y,r]=stops[current];
-  map.querySelector('.bearing').setAttribute('transform',`translate(${x} ${y}) rotate(${r})`);
-  const next=order[order.indexOf(current)+1]??0;
-  const dest=next===0?0:edges.find(([k])=>k===next)?.[0]??edges[0][0];
+  sectors.forEach(sector=>sector.setAttribute('aria-pressed',
+   +sector.dataset.stop===current&&+sector.dataset.dir===dir));
+  const dest=order[order.indexOf(current)+1]??0;
   go.innerHTML='<small>'+ (dest?t('Next stop','下一站'):t('Return','返回'))+'</small>'+labels[dest]+' →';
   go.onclick=()=>visit(dest,false,dialog.querySelector('.trail-links [data-stop="'+dest+'"]'));
  };
@@ -352,9 +371,11 @@ function photo(base,key){
  return base+(key.endsWith('-0')?key.slice(0,-2):'walk/'+key)+'.webp';
 }
 // offline packs end
-window.startWalk=({id,j,names,points,arrow,base,t})=>{
+window.startWalk=({id,j,names,points,arrow,base,t,initialDir=0})=>{
  if(document.querySelector('.walk-tour'))return;
  const labels=[t('Overview','庭院总览'),...names[id].slice(1)];
+ const directions=t(['Front','Right','Rear','Left'],['前方','右侧','后方','左侧']);
+ const keys=['ArrowUp','ArrowRight','ArrowDown','ArrowLeft'];
  const dialog=document.createElement('dialog');
  dialog.className='walk-tour';dialog.setAttribute('aria-label',names[id][0]);
  dialog.innerHTML=`
@@ -363,6 +384,9 @@ window.startWalk=({id,j,names,points,arrow,base,t})=>{
     <span>${names[id][0]}</span>
     <div class="walk-actions"><button class="weather" hidden></button><button class="leave">${t('Close','退出')} ×</button></div></div>
   <div class="trail-view"><div class="trail-layer"><img alt=""><canvas aria-hidden="true"></canvas></div><div class="trail-links"></div>
+   <div class="bearings" role="group" aria-label="${t('Look around','切换朝向')}">
+    ${[3,0,2,1].map(d=>`<button data-dir="${d}" aria-keyshortcuts="${keys[d]}"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path transform="rotate(${90*d} 12 12)" d="M12 21V3M4 11L12 3L20 11" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>${directions[d]}</button>`).join('')}
+   </div>
    <span role="status"></span></div>
   <div class="trail-meta"><strong aria-live="polite"></strong><button class="map-switch" aria-controls="walk-plan"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 5L9 2L15 5L22 2V19L15 22L9 19L2 22ZM9 2V19M15 5V22"/></svg>${t('Map','路线图')}</button><button class="depth"></button></div>
   <aside class="guide" id="walk-plan" hidden></aside>
@@ -377,11 +401,14 @@ window.startWalk=({id,j,names,points,arrow,base,t})=>{
  let enabled=!reduced.matches,gl,draw,raf,token=0,current=-1,x=0,y=0,a=0,b=0;
  const weather=$('.weather');
  let running=!reduced.matches,elapsed=0,last=0,visible=true;
- const history=j?[0]:[];
+ let direction=0;
+ const history=j||initialDir?[[0,0]]:[];
+ const bearings=[...dialog.querySelectorAll('.bearings button')];
+ bearings.forEach(btn=>btn.onclick=()=>{if(current>=0)visit(current,false,null,+btn.dataset.dir)});
  const updateGuide=guideFor(id,t,labels,visit,dialog);
- const order=plans[id].order;
+
  let outgoing;
- function fade(pin,reverse){
+ function fade(pin,reverse,turn){
   if(current<0||reduced.matches)return;
   // Capture the active projection before reusing the GPU surface. Falling
   // back to the source photo here would snap the view back to its centre.
@@ -398,8 +425,8 @@ window.startWalk=({id,j,names,points,arrow,base,t})=>{
   outgoing=old;
   const scale=1;
   const effect=old.animate([{opacity:1,transform:'scale('+scale+')'},
-   {opacity:0,transform:'scale('+(reverse ? .96 : scale*1.14)+')'}],
-   {duration:460,easing:'cubic-bezier(.22,.65,.28,1)',fill:'both'});
+   {opacity:0,transform:'scale('+(turn ? 1 : reverse ? .96 : scale*1.14)+')'}],
+   {duration:turn?240:460,easing:'cubic-bezier(.22,.65,.28,1)',fill:'both'});
   effect.onfinish=()=>old.remove();
  }
  const stops=labels.map((name,i)=>{
@@ -423,13 +450,13 @@ window.startWalk=({id,j,names,points,arrow,base,t})=>{
    last=now;
    draw(a,b,1,elapsed);
   }
-  if(running||moving)animate();
+  if((running&&!direction)||moving)animate();
  }
  function animate(){
   if(draw&&!raf&&visible&&!document.hidden)raf=requestAnimationFrame(tick);
  }
  function syncWeather(){
-  weather.hidden=!draw;
+  weather.hidden=!draw||direction!==0;
   weather.setAttribute('aria-pressed',running);
   weather.textContent=running?t('Ⅱ Pause','Ⅱ 暂停'):t('▷ Play','▷ 播放');
   weather.title=t('Water, foliage and fire','水面、草木与火光');
@@ -450,7 +477,7 @@ window.startWalk=({id,j,names,points,arrow,base,t})=>{
  reduced.addEventListener('change',preference);
  function render(){
   dispose();
-  const plate=plates[current?id+'-'+current:id],pins=[...links.children];
+  const plate=direction?{ground:true,depth:[],links:[]}:plates[current?id+'-'+current:id],pins=[...links.children];
   const coords=(plate.links||points[id]).map(([,x,y])=>[x/100,y/100]);
   pins.forEach((p,k)=>{p.style.left=coords[k][0]*100+'%';p.style.top=coords[k][1]*100+'%'});
   x=y=a=b=0;
@@ -475,42 +502,43 @@ window.startWalk=({id,j,names,points,arrow,base,t})=>{
   x=2*(e.clientX-r.left)/r.width-1;y=2*(e.clientY-r.top)/r.height-1;animate();
  };
  frame.onpointerleave=()=>{x=y=0;animate()};
- async function visit(next,reverse=false,pin=null){
+ async function visit(next,reverse=false,pin=null,dir=0){
   const request=++token;
   status.textContent='';back.disabled=!history.length;
-  if(next===current){if(image.complete&&!draw&&enabled)render();return;}
-  status.textContent=t('Opening ','正在前往')+labels[next]+'…';
+  if(next===current&&direction===dir){if(image.complete&&!draw&&enabled)render();return;}
+  status.textContent=t('Opening ','正在前往')+labels[next]+' · '+directions[dir]+'…';
   const shot=new Image();
   try{
-   shot.src=await photo(base,id+'-'+next);await shot.decode();
+   shot.src=await photo(base,id+'-'+next+['','-right','-rear','-left'][dir]);await shot.decode();
   }catch{
    if(request===token)status.textContent=t('View unavailable. Select a stop to retry.','加载失败，请重选机位。');
    return;
   }
   if(request!==token)return;
   outgoing?.remove();
-  fade(pin,reverse);
+  fade(pin,reverse,next===current);
   dispose();
-  if(reverse)history.pop();else if(current>=0)history.push(current);
-  current=next;image.src=shot.src;image.alt=names[id][0]+' · '+labels[current];
-  status.textContent='';$('strong').textContent=labels[current];back.disabled=!history.length;
+  if(reverse)history.pop();else if(current>=0)history.push([current,direction]);
+  current=next;direction=dir;image.src=shot.src;image.alt=names[id][0]+' · '+labels[current]+' · '+directions[dir];
+  status.textContent='';$('strong').textContent=labels[current]+(dir?' · '+directions[dir]:'');back.disabled=!history.length;
   stops.forEach((el,i)=>el.setAttribute('aria-current',i===current?'step':'false'));
   links.replaceChildren();
-  const edges=current?routes[id][current-1][0]:points[id];
+  bearings.forEach(btn=>btn.setAttribute('aria-pressed',+btn.dataset.dir===dir));
+  const edges=dir?[]:current?routes[id][current-1][0]:points[id];
   for(const [k,,,rotation] of edges){
    const button=arrow(id,k,rotation);
    button.onclick=()=>visit(k,false,button);links.append(button);
   }
-  updateGuide(current,edges);
+  updateGuide(current,dir);
   if(!reduced.matches)links.animate([{opacity:0},{opacity:1}],{duration:380});
   await image.decode().catch(()=>{});
   if(request===token){render();if(pin&&dialog.matches(':focus-within')===false)stops[current].focus()}
  }
- back.onclick=()=>visit(history.at(-1),true);
+ back.onclick=()=>{const [stop,dir]=history.at(-1);visit(stop,true,null,dir)};
  $('.leave').onclick=()=>dialog.close();
  dialog.onkeydown=e=>{
-  if(['ArrowRight','ArrowLeft'].includes(e.key)){
-   e.preventDefault();visit(order[(order.indexOf(Math.max(current,0))+(e.key==='ArrowRight'?1:4))%5]);
+  if(keys.includes(e.key)&&current>=0&&!e.altKey&&!e.metaKey&&!e.ctrlKey){
+   e.preventDefault();if(!e.repeat)visit(current,false,null,keys.indexOf(e.key));
   }
  };
  dialog.onclose=()=>{
@@ -521,7 +549,7 @@ window.startWalk=({id,j,names,points,arrow,base,t})=>{
   gl?.getExtension('WEBGL_lose_context')?.loseContext();
   dialog.remove();html.style.overflow=overflow;document.dispatchEvent(new Event('walkend'));
  };
- visit(j);
+ visit(j,false,null,initialDir);
 };
 
 })();

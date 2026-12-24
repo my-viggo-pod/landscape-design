@@ -60,6 +60,10 @@
  .walk-pin svg{width:38px;height:38px}
  .hero .walk-spots{z-index:3}
 }
+.hero-directions{position:absolute;top:104px;right:var(--edge);display:flex;padding:2px;background:#0c211dcc;border:1px solid #ffffff47;border-radius:30px;z-index:4}
+.hero-directions button{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;color:#fff6e6;background:none;cursor:pointer}
+.hero-directions button:nth-child(2),.hero-directions button:hover,.hero-directions button:focus-visible{background:#f3d19f;color:#10241e}
+@media(max-width:700px){.hero-directions{top:79px;right:10px}.hero-directions button{width:40px;height:40px}}
 </style><main id="main" tabindex="-1"><style>
 .esw{--line:color-mix(in srgb,currentColor 23%,transparent);background:var(--paper);color:var(--pine);padding:clamp(28px,4vw,80px) 6vw clamp(46px,6vw,106px)}
 .esw [hidden]{display:none!important}.esw :is(h1,h2,p,figure){margin:0}
@@ -378,7 +382,7 @@ function makeRenderer(gl,picture,map,{plate,canvas,frame,pins,coords,selection})
  resize();const observer=new ResizeObserver(resize);observer.observe(frame);
  const draw=(a,b,g,t)=>{
   const dx=.018*a*g,dy=.014*b*g;
-  gl.uniform1f(focus,(depths[selection()]-.24)/.76);
+  gl.uniform1f(focus,((depths[selection()]??.62)-.24)/.76);
   gl.uniform2f(shift,dx,dy);gl.uniform1f(clock,t);gl.uniform1f(power,g);
   gl.drawArrays(gl.TRIANGLES,0,3);
   if(dx===lastX&&dy===lastY)return;
@@ -564,13 +568,13 @@ document.addEventListener('walkend',schedule);
  };
  const base=cn?'../assets/':'assets/';
  let loader,active;
- function open(id,j,btn){
+ function open(id,j,btn,initialDir=0){
   if(!loader)loader=new Promise((resolve,reject)=>{
    const js=document.createElement('script');
-   js.onload=resolve;js.onerror=reject;js.src=base+'walk-runtime.js';document.head.append(js);
+   js.onload=resolve;js.onerror=reject;js.src=base+'walk-runtime.js?v=11';document.head.append(js);
   });
   btn.setAttribute('aria-busy','true');
-  loader.then(()=>window.startWalk({id,j,names,points,arrow,base,t,cn})).catch(()=>{
+  loader.then(()=>window.startWalk({id,j,names,points,arrow,base,t,cn,initialDir})).catch(()=>{
    loader=null;btn.title=t('Tour unavailable. Please retry.','漫游加载失败，请重试。');
    btn.textContent=btn.title;
   }).finally(()=>btn.removeAttribute('aria-busy'));
@@ -580,6 +584,17 @@ document.addEventListener('walkend',schedule);
  launch.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16 7-2.4 6.6L7 17l3-7Z"/></svg>'+t('Walk the garden','进入庭院漫游');
  launch.onclick=()=>open(active,0,launch);
  if(root){
+  const quick=document.createElement('div');
+  quick.className='hero-directions';quick.setAttribute('role','group');
+  quick.setAttribute('aria-label',t('Look around','切换朝向'));
+  for(const d of [3,0,2,1]){
+   const btn=document.createElement('button');
+   btn.title=t(['Front','Right','Rear','Left'],['前方','右侧','后方','左侧'])[d];
+   btn.setAttribute('aria-label',btn.title);
+   btn.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path transform="rotate('+90*d+' 12 12)" d="M12 21V3M4 11L12 3L20 11" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
+   btn.onclick=()=>open(active,0,btn,d);quick.append(btn);
+  }
+  root.append(quick);
   const img=root.querySelector('img'),pins=document.createElement('div');
   pins.className='walk-spots';root.append(pins);root.querySelector('.primary').after(launch);
   function place(){
