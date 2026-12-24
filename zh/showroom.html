@@ -1,11 +1,11 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="在三座庭院的三维模型中切换铺装、植物、季节、天气和日照，对比模拟原场地与设计方案。"><meta name="theme-color" content="#10261e"><link rel="canonical" href="https://my-viggo-pod.github.io/landscape-design/zh/showroom.html">
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="在 Red Hill 庭院的三维模型中切换铺装、植物、季节、天气和日照，对比模拟原场地与设计方案。"><meta name="theme-color" content="#10261e"><link rel="canonical" href="https://my-viggo-pod.github.io/landscape-design/zh/showroom.html">
 <link rel="alternate" hreflang="en-AU" href="https://my-viggo-pod.github.io/landscape-design/showroom.html">
 <link rel="alternate" hreflang="zh-CN" href="https://my-viggo-pod.github.io/landscape-design/zh/showroom.html">
 <link rel="alternate" hreflang="x-default" href="https://my-viggo-pod.github.io/landscape-design/showroom.html">
-<meta property="og:title" content="三维漫游 · Eucalyptus &amp; Stone"><meta property="og:description" content="在三座庭院的三维模型中切换铺装、植物、季节、天气和日照，对比模拟原场地与设计方案。">
+<meta property="og:title" content="三维漫游 · Eucalyptus &amp; Stone"><meta property="og:description" content="在 Red Hill 庭院的三维模型中切换铺装、植物、季节、天气和日照，对比模拟原场地与设计方案。">
 <meta property="og:type" content="website"><meta property="og:url" content="https://my-viggo-pod.github.io/landscape-design/zh/showroom.html">
-<meta property="og:image" content="https://my-viggo-pod.github.io/landscape-design/assets/red-hill.webp">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "三维漫游 · Eucalyptus & Stone", "inLanguage": "zh-CN", "url": "https://my-viggo-pod.github.io/landscape-design/zh/showroom.html", "description": "在三座庭院的三维模型中切换铺装、植物、季节、天气和日照，对比模拟原场地与设计方案。", "isPartOf": {"@type": "WebSite", "name": "Eucalyptus & Stone", "url": "https://my-viggo-pod.github.io/landscape-design/"}}</script><title>三维漫游 · Eucalyptus &amp; Stone</title>
+<meta property="og:image" content="https://my-viggo-pod.github.io/landscape-design/assets/gardens/red-hill/red-hill.webp">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "三维漫游 · Eucalyptus & Stone", "inLanguage": "zh-CN", "url": "https://my-viggo-pod.github.io/landscape-design/zh/showroom.html", "description": "在 Red Hill 庭院的三维模型中切换铺装、植物、季节、天气和日照，对比模拟原场地与设计方案。", "isPartOf": {"@type": "WebSite", "name": "Eucalyptus & Stone", "url": "https://my-viggo-pod.github.io/landscape-design/"}}</script><title>三维漫游 · Eucalyptus &amp; Stone</title>
 <link rel="icon" href="../assets/icon.svg">  <link rel="stylesheet" href="../assets/base.css">
 </head>
 <body class="inner">
@@ -84,12 +84,12 @@
     <div class="gmTop"><div><small>空间研究 · 设计模型</small>
     <h1>庭院空间研究</h1></div>
     <nav aria-label="庭院">
-    <a href="?project=red-hill">Red Hill</a><a href="?project=mosman">Mosman</a><a href="?project=bondi">Bondi</a></nav></div>
+    <a href="?project=red-hill">Red Hill</a><span>Mosman · 暂未开放</span><span>Bondi · 暂未开放</span></nav></div>
     <div class="rhViews" hidden aria-label="观察机位">
     <button data-camera="0">总览</button><button data-camera="1">池畔</button><button data-camera="2">火塘</button><button data-camera="3">凉亭</button>
     </div>
     <div class="gmWorkspace"><div class="gmScene">
-    <img src="../assets/red-hill.webp" alt="庭院概念效果图">
+    <img src="../assets/gardens/red-hill/red-hill.webp" alt="庭院概念效果图">
     <canvas hidden tabindex="0" aria-label="方向键环绕，按住 Shift 加方向键平移，加减键缩放。"></canvas>
     <span class="gmBadge"></span>
     <button class="gmSwitch" hidden>查看效果图</button>
@@ -125,7 +125,14 @@ const root=document.querySelector('.gardenModel'), q=s=>root.querySelector(s),
 canvas=q('canvas'), pic=q('img'), toggle=q('.gmSwitch'), tools=q('.gmControls'),
 projects=['red-hill','mosman','bondi'], i=Math.max(0,projects.indexOf(new URLSearchParams(location.search).get('project'))),
 id=projects[i],name=['Red Hill','Mosman','Bondi'][i];
-pic.src='../assets/'+id+'.webp';
+pic.src='../assets/gardens/'+id+'/'+id+'.webp';
+if(i){
+ const notice=document.createElement('h2');
+ notice.textContent=name+' · '+(document.documentElement.lang==='zh-CN'?'暂未开放':'Coming soon');
+ root.replaceChildren(q('.gmTop'),notice,pic);
+ pic.style.width='100%';pic.alt=name;
+ return;
+}
 root.querySelectorAll('nav a')[i].setAttribute('aria-current','page');
 q('.gmBottom a').href='project.html?project='+id;
 function display(on){
@@ -139,7 +146,7 @@ const gl=canvas.getContext('webgl2',{antialias:window.innerWidth>700,alpha:false
 if(!gl){
  const v=new URLSearchParams(location.search).get('view');
  if(!i&&['poolside','hearth','pavilion'].includes(v)){
-  pic.src='../assets/rh-'+v+'.webp';
+  pic.src='../assets/gardens/red-hill/rh-'+v+'.webp';
   q('.gmBadge').textContent='Red Hill / Cycles';
  }
  return;

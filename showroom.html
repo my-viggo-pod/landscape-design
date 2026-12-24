@@ -1,11 +1,11 @@
-<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Experiment with paving, planting, weather and daylight in three interactive garden models. Compare each design with an illustrative starting site."><meta name="theme-color" content="#10261e"><link rel="canonical" href="https://my-viggo-pod.github.io/landscape-design/showroom.html">
+<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Experiment with paving, planting, weather and daylight in the Red Hill garden model. Compare each design with an illustrative starting site."><meta name="theme-color" content="#10261e"><link rel="canonical" href="https://my-viggo-pod.github.io/landscape-design/showroom.html">
 <link rel="alternate" hreflang="en-AU" href="https://my-viggo-pod.github.io/landscape-design/showroom.html">
 <link rel="alternate" hreflang="zh-CN" href="https://my-viggo-pod.github.io/landscape-design/zh/showroom.html">
 <link rel="alternate" hreflang="x-default" href="https://my-viggo-pod.github.io/landscape-design/showroom.html">
-<meta property="og:title" content="3D tour · Eucalyptus &amp; Stone"><meta property="og:description" content="Experiment with paving, planting, weather and daylight in three interactive garden models. Compare each design with an illustrative starting site.">
+<meta property="og:title" content="3D tour · Eucalyptus &amp; Stone"><meta property="og:description" content="Experiment with paving, planting, weather and daylight in the Red Hill garden model. Compare each design with an illustrative starting site.">
 <meta property="og:type" content="website"><meta property="og:url" content="https://my-viggo-pod.github.io/landscape-design/showroom.html">
-<meta property="og:image" content="https://my-viggo-pod.github.io/landscape-design/assets/red-hill.webp">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "3D tour · Eucalyptus & Stone", "inLanguage": "en-AU", "url": "https://my-viggo-pod.github.io/landscape-design/showroom.html", "description": "Experiment with paving, planting, weather and daylight in three interactive garden models. Compare each design with an illustrative starting site.", "isPartOf": {"@type": "WebSite", "name": "Eucalyptus & Stone", "url": "https://my-viggo-pod.github.io/landscape-design/"}}</script><title>3D tour · Eucalyptus &amp; Stone</title>
+<meta property="og:image" content="https://my-viggo-pod.github.io/landscape-design/assets/gardens/red-hill/red-hill.webp">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "3D tour · Eucalyptus & Stone", "inLanguage": "en-AU", "url": "https://my-viggo-pod.github.io/landscape-design/showroom.html", "description": "Experiment with paving, planting, weather and daylight in the Red Hill garden model. Compare each design with an illustrative starting site.", "isPartOf": {"@type": "WebSite", "name": "Eucalyptus & Stone", "url": "https://my-viggo-pod.github.io/landscape-design/"}}</script><title>3D tour · Eucalyptus &amp; Stone</title>
 <link rel="icon" href="./assets/icon.svg">  <link rel="stylesheet" href="./assets/base.css">
 </head>
 <body class="inner">
@@ -84,12 +84,12 @@
     <div class="gmTop"><div><small>SPATIAL STUDIES · CONCEPT MODEL</small>
     <h1>Garden studies</h1></div>
     <nav aria-label="Gardens">
-    <a href="?project=red-hill">Red Hill</a><a href="?project=mosman">Mosman</a><a href="?project=bondi">Bondi</a></nav></div>
+    <a href="?project=red-hill">Red Hill</a><span>Mosman · Coming soon</span><span>Bondi · Coming soon</span></nav></div>
     <div class="rhViews" hidden aria-label="Camera views">
     <button data-camera="0">Overview</button><button data-camera="1">Poolside</button><button data-camera="2">Hearth</button><button data-camera="3">Pavilion</button>
     </div>
     <div class="gmWorkspace"><div class="gmScene">
-    <img src="./assets/red-hill.webp" alt="Garden concept illustration">
+    <img src="./assets/gardens/red-hill/red-hill.webp" alt="Garden concept illustration">
     <canvas hidden tabindex="0" aria-label="Use the arrow keys to orbit, Shift and arrows to pan, plus or minus to zoom."></canvas>
     <span class="gmBadge"></span>
     <button class="gmSwitch" hidden>View illustration</button>
@@ -125,7 +125,14 @@ const root=document.querySelector('.gardenModel'), q=s=>root.querySelector(s),
 canvas=q('canvas'), pic=q('img'), toggle=q('.gmSwitch'), tools=q('.gmControls'),
 projects=['red-hill','mosman','bondi'], i=Math.max(0,projects.indexOf(new URLSearchParams(location.search).get('project'))),
 id=projects[i],name=['Red Hill','Mosman','Bondi'][i];
-pic.src='assets/'+id+'.webp';
+pic.src='assets/gardens/'+id+'/'+id+'.webp';
+if(i){
+ const notice=document.createElement('h2');
+ notice.textContent=name+' · '+(document.documentElement.lang==='zh-CN'?'暂未开放':'Coming soon');
+ root.replaceChildren(q('.gmTop'),notice,pic);
+ pic.style.width='100%';pic.alt=name;
+ return;
+}
 root.querySelectorAll('nav a')[i].setAttribute('aria-current','page');
 q('.gmBottom a').href='project.html?project='+id;
 function display(on){
@@ -139,7 +146,7 @@ const gl=canvas.getContext('webgl2',{antialias:window.innerWidth>700,alpha:false
 if(!gl){
  const v=new URLSearchParams(location.search).get('view');
  if(!i&&['poolside','hearth','pavilion'].includes(v)){
-  pic.src='assets/rh-'+v+'.webp';
+  pic.src='assets/gardens/red-hill/rh-'+v+'.webp';
   q('.gmBadge').textContent='Red Hill / Cycles';
  }
  return;
