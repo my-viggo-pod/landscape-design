@@ -1,5 +1,6 @@
 """Generate self-contained static entries; serve or open dist/index.html."""
 from pathlib import Path
+from publish import descriptions
 from base64 import b64encode
 from shutil import copytree
 from json import dumps
@@ -19,7 +20,9 @@ def home(zh,base):
     desc=t(['A timber pavilion, a sunken hearth and the last of the light on the water.','Stone steps thread through native grasses, opening a view across Sydney Harbour.','A curved pool edge makes room for planting between the terrace and the sea.'],['木亭下，火塘边，水面还留着最后一缕天光。','石阶穿过草丛，层层展开悉尼港的风景。','水池的弧线为露台与海岸之间的植物留出空间。'])
     styles=t(['Woodland retreat','Harbour terraces','Coastal courtyard'],['林间庭院','海湾坡地','滨海小院'])
     return f'''<section class="hero" aria-label="{t('Featured concepts','精选概念方案')}">
-    <img src="{base}assets/red-hill.webp" alt="{styles[0]}" fetchpriority="high">
+    <picture><source type="image/avif" media="(max-width: 700px)" srcset="{base}assets/hero/red-hill-864.avif">
+    <source type="image/avif" srcset="{base}assets/hero/red-hill-1672.avif">
+    <img width="1672" height="941" src="{base}assets/red-hill.webp" alt="{styles[0]}" fetchpriority="high"></picture>
     <div aria-live="polite"><span class="eyebrow">{t('Australian landscape design','澳洲庭院设计')}</span>
     <h1>{headlines[0]}</h1><p>{desc[0]}</p></div>
     <div class="hero-actions"><a class="primary" href="consultation.html?project=red-hill">{t('Discuss Your Project','咨询庭院项目')} <span>↗</span></a></div>
@@ -33,6 +36,8 @@ def home(zh,base):
     function change(d){{
       i=(i+3+d)%3;
       const [slug,name,title,copy,alt]=items[i];
+      q('source').srcset='{base}assets/hero/'+slug+'-864.avif';
+      q('source:last-of-type').srcset='{base}assets/hero/'+slug+'-1672.avif';
       q('img').src='{base}assets/'+slug+'.webp';q('img').alt=alt;
       q('h1').innerHTML=title;q('p').textContent=copy;q('.heroNote a span').textContent=name;
       if(!matchMedia('(prefers-reduced-motion: reduce)').matches){{
@@ -61,14 +66,15 @@ def render(page,zh):
     lang=t('en-AU','zh-CN')
     other=t('zh-CN','en-AU')
     brand=f'<a class="wordmark" href="index.html">{mark} Eucalyptus &amp; Stone</a>'
-    return f'''<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>{titles[page]} · Eucalyptus &amp; Stone</title>
+    return f'''<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{descriptions[page][int(zh)]}"><meta name="theme-color" content="#10261e"><meta name="robots" content="noindex"><title>{titles[page]} · Eucalyptus &amp; Stone</title>
 <link rel="icon" href="{base}assets/icon.svg"><link rel="stylesheet" href="{base}assets/base.css"></head>
 <body class="{'home' if page=='index' else 'inner'}">
+<a class="skip" href="#main">{t('Skip to content','跳至正文')}</a>
 <header class="site">{brand}<nav>{links(['project','gallery','showroom','engineering'])}</nav>
 <div class="tools"><a href="{t('zh/','../')}{page}.html" hreflang="{other}">{t('中文','EN')}</a>
 <a class="book" href="consultation.html">{t('Enquire','咨询')} ↗</a><details><summary aria-label="{t('Menu','菜单')}">☰</summary><nav>{links(pages)}</nav></details></div></header>
 <script>(()=>{{let s=new URLSearchParams(location.search).get('project');if(['red-hill','mosman','bondi'].includes(s))document.querySelectorAll('.site a:not(.wordmark)').forEach(a=>a.search='?project='+s)}})()</script>
-{css}<main>{pages[page](zh,base)}</main>
+{css}<main id="main" tabindex="-1">{pages[page](zh,base)}</main>
 <footer class="end">{brand}<nav>{links(['gallery','visualiser','consultation'])}</nav><small>{t("Fictional studio · AI-generated concept imagery · No bookings or payments","虚构工作室 · AI 生成的概念图 · 不接受预约或付款")}</small></footer>{js}</body></html>'''
 arrow='<svg aria-hidden="true" style="width:.9em;height:.9em;vertical-align:-.07em;display:inline-block" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45"><path d="M2 14 14 2M3 2h11v11"/></svg>'
 if __name__=='__main__':

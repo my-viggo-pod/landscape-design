@@ -1,6 +1,7 @@
 const style=document.createElement('style');
 style.textContent=sheet;document.head.append(style);
 window.walkImages={};
+// offline packs start
 const pending=new Map();
 function photo(base,key){
  if(!pending.has(key))pending.set(key,new Promise((resolve,reject)=>{
@@ -12,6 +13,7 @@ function photo(base,key){
  }));
  return pending.get(key);
 }
+// offline packs end
 window.startWalk=({id,j,names,points,arrow,base,t})=>{
  if(document.querySelector('.walk-tour'))return;
  const labels=[t('Overview','庭院总览'),...names[id].slice(1)];

@@ -43,3 +43,7 @@ V7 在 walk/atmosphere.js 中记录 12 个近景的轮廓、火源和局部运�
 ## V9 首页
 
 首页图文、构造预览、响应式样式、图片按需加载和摘要入口在 front 目录。图示复用 engineering.py 生成的构造层。详见 [首页说明](front/REPORT.md)。构建后配置 CHROMIUM 并运行 python front/test.py，覆盖双语、九种视口、首屏请求、图片解码、节点可点击性及咨询摘要选项传递。
+
+## V10 发布与验收
+
+在 studio 下执行 npm run build:deploy 分别生成 release（离线预览）和 deploy（HTTP 部署），再执行 python3 audit/check_release.py。站点地址、重新构建和测试方法见 [部署说明](audit/DEPLOY.md)。构建命令仅写入本地目录，不发布网站。

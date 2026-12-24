@@ -8,6 +8,11 @@ export default defineConfig({
     mkdirSync('release/assets/walk',{recursive:true})
     copyFileSync('dist/assets/walk-runtime.js','release/assets/walk-runtime.js')
     for(const slug of ['red-hill','mosman','bondi']){
+      for(const w of [864,1672]){
+        const name='assets/hero/'+slug+'-'+w+'.avif'
+        mkdirSync('release/assets/hero',{recursive:true})
+        copyFileSync(resolve('dist',name),resolve('release',name))
+      }
       for(let i=0;i<=4;i++){
         const pack='assets/walk/'+slug+'-'+i+'.js'
         copyFileSync(resolve('dist',pack),resolve('release',pack))
