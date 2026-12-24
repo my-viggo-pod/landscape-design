@@ -15,7 +15,7 @@ function photo(base,key){
 }
 // offline packs end
 window.startWalk=({id,j,names,points,arrow,base,t,initialDir=0})=>{
- if(document.querySelector('.walk-tour'))return;
+ if(id!=='red-hill'||document.querySelector('.walk-tour'))return;
  const labels=[t('Overview','庭院总览'),...names[id].slice(1)];
  const directions=t(['Front','Right','Rear','Left'],['前方','右侧','后方','左侧']);
  const keys=['ArrowUp','ArrowRight','ArrowDown','ArrowLeft'];

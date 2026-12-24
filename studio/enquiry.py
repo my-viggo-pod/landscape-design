@@ -79,7 +79,7 @@ def consultation(zh, base):
             ('gather', t('Outdoor dining and entertaining', '户外聚餐与会客')),
             ('level', t('Easier access across levels', '改善高差地块的通行')),
             ('shade', t('Shade and privacy', '遮阳与私密性')),
-            ('pool', t('A pool and somewhere to sit', '泳池与休憩空间')),
+            ('pool', t('A pool and somewhere to sit', '泳池休息区')),
             ('plant', t('Low-maintenance planting', '低维护种植')),
         ]),
         (t('Indicative budget (AUD)', '意向预算（澳元）'), [
@@ -172,13 +172,14 @@ def visualiser(zh, base):
     buttons = ''
     for i, ((key, name), (style, desc)) in enumerate(zip(_PROJECTS, studies), 1):
         buttons += f'<button type="button" data-key="{key}" aria-pressed="false">{style}</button>'
+        tour = f'<a href="showroom.html?project=red-hill">{t("Try materials in 3D","在三维模型里换材料")} ↗</a>' if key=='red-hill' else t('3D tour · Coming soon','三维漫游 · 暂未开放')
         figures += f"""
         <figure data-study="{key}">
-          <img src="{base}assets/{key}.webp" width="1440" height="900" alt="{name} · {style}">
+          <img src="{base}assets/gardens/{key}/{key}.webp" width="1440" height="900" alt="{name} · {style}">
           <figcaption><small>0{i} &nbsp; / &nbsp; {t('Sample concept', '概念设计示例')}</small>
           <h2>{name}</h2><p>{desc}</p>
           <a href="project.html?project={key}">{t('Explore', '探索')} {name} ↗</a><br>
-          <a href="showroom.html?project={key}">{t('Try materials in 3D','在三维模型中试选材料')} ↗</a></figcaption>
+          {tour}</figcaption>
         </figure>"""
     faq = ''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in questions)
     return _STYLES + f"""

@@ -6,6 +6,8 @@ import json,xml.etree.ElementTree as ET
 class Tags(HTMLParser):
     def handle_starttag(self,tag,attrs):
         attrs=dict(attrs)
+        if page.name=='index.html' and tag in ('a','form'):
+            assert attrs.get('target')=='_blank' and 'noopener' in attrs['rel']
         for attr in ('src','srcset','href','action'):
             if attr not in attrs:continue
             u=urlsplit(attrs[attr])
@@ -30,7 +32,7 @@ for folder in ('release','deploy'):
             assert html.count('rel="alternate" hreflang=')==3
     if folder=='deploy':
         assert len(canon)==14 and canon=={el.text for el in ET.parse(root/'sitemap.xml').iter() if el.tag.endswith('}loc')}
-        assert len(list((root/'assets/walk').glob('*.webp')))==57
+        assert len(list((root/'assets/gardens').rglob('*.webp')))==66
     else:
         assert len(list((root/'assets/walk').glob('*.js')))==60
     print(folder,'passed',len(pages),'pages')
@@ -42,7 +44,7 @@ for garden in ['red-hill','mosman','bondi']:
     for stop in range(5):
         for suffix in ['','-left','-rear','-right']:
             key=f'{garden}-{stop}{suffix}'
-            path=garden if key.endswith('-0') else 'walk/'+key
+            path='gardens/'+garden+'/'+(garden if key.endswith('-0') else key)
             data=Path('deploy/assets/'+path+'.webp').read_bytes()
             pack=Path('release/assets/walk/'+key+'.js').read_text()
             assert data[8:12]==b'WEBP' and data==b64decode(pack.split('base64,')[1].split('"')[0]),key

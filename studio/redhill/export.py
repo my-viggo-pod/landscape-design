@@ -25,6 +25,6 @@ for name in cameras:
         raise ValueError(f'Check {name}: unexpected frame exposure ({mean:.3f})')
 for name in cameras:
     src = folder / (name + '.jpg')
-    dst = root.parent / 'assets' / ('rh-' + name.lower() + '.webp')
+    dst = root.parent / 'assets' / 'gardens' / 'red-hill' / ('rh-' + name.lower() + '.webp')
     subprocess.run(['convert', str(src), '-quality', '82', str(dst)], check=True)
     print(name, dst.stat().st_size)

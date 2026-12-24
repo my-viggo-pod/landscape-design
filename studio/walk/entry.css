@@ -48,3 +48,5 @@
 .hero-directions button{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;color:#fff6e6;background:none;cursor:pointer}
 .hero-directions button:nth-child(2),.hero-directions button:hover,.hero-directions button:focus-visible{background:#f3d19f;color:#10241e}
 @media(max-width:700px){.hero-directions{top:79px;right:10px}.hero-directions button{width:40px;height:40px}}
+
+.hero-directions[hidden]{display:none!important}.home .hero .walk-launch:disabled,.esw .walk-launch:disabled{cursor:default;background:#14281fba;color:#fff5e6}

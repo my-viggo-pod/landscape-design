@@ -24,9 +24,10 @@
  const base=cn?'../assets/':'assets/';
  let loader,active;
  function open(id,j,btn,initialDir=0){
+  if(id!=='red-hill')return;
   if(!loader)loader=new Promise((resolve,reject)=>{
    const js=document.createElement('script');
-   js.onload=resolve;js.onerror=reject;js.src=base+'walk-runtime.js?v=11';document.head.append(js);
+   js.onload=resolve;js.onerror=reject;js.src=base+'walk-runtime.js?v=12';document.head.append(js);
   });
   btn.setAttribute('aria-busy','true');
   loader.then(()=>window.startWalk({id,j,names,points,arrow,base,t,cn,initialDir})).catch(()=>{
@@ -37,6 +38,11 @@
  const launch=document.createElement('button');
  launch.className='walk-launch';launch.type='button';
  launch.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16 7-2.4 6.6L7 17l3-7Z"/></svg>'+t('Walk the garden','进入庭院漫游');
+ const original=launch.innerHTML;
+ function availability(){
+  launch.disabled=active!=='red-hill';
+  launch.innerHTML=launch.disabled?t('Tour · Coming soon','庭院漫游 · 暂未开放'):original;
+ }
  launch.onclick=()=>open(active,0,launch);
  if(root){
   const quick=document.createElement('div');
@@ -53,6 +59,7 @@
   const img=root.querySelector('img'),pins=document.createElement('div');
   pins.className='walk-spots';root.append(pins);root.querySelector('.primary').after(launch);
   function place(){
+   if(launch.disabled)return;
    const w=img.clientWidth,h=img.clientHeight;
    if(!w||!h)return;
    const W=Math.max(w,h*1672/941),H=Math.max(h,w*941/1672);
@@ -68,6 +75,8 @@
   function show(){
    active=img.getAttribute('src').split('/').pop().split('.')[0];
    root.dataset.garden=active; pins.replaceChildren();
+   availability();quick.hidden=launch.disabled;
+   if(launch.disabled)return;
    for(const [j,,,r] of points[active]){
     const b=arrow(active,j,r);
     b.onclick=()=>open(active,j,b);pins.append(b);
@@ -80,6 +89,6 @@
  }else{
   const slug=new URLSearchParams(location.search).get('project');
   active=Object.hasOwn(names,slug)?slug:'red-hill';
-  gallery.before(launch);
+  availability();gallery.before(launch);
  }
 })();

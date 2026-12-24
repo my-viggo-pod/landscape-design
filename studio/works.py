@@ -145,7 +145,7 @@ def _render(zh,base,is_gallery):
     cards=[]
     templates=[]
     for i,(slug,name,region,title,alt,pins,notes) in enumerate(studies,1):
-        src=f'{base}assets/{slug}.webp'
+        src=f'{base}assets/gardens/{slug}/{slug}.webp'
         image=f'<img src="{src}" alt="{escape(alt)}" width="1600" height="900">'
         thumb=image.replace(slug+".webp",slug+"-small.webp")
         cards.append(f'<a href="{page}.html?project={slug}">{thumb}<small>0{i} / {region}</small><h2>{name} ↗</h2></a>')
@@ -155,6 +155,8 @@ def _render(zh,base,is_gallery):
         <h1>{name}</h1></div><div class="wk-links">{links}</div></div>'''
         contact=f'<a class="wk-primary" href="consultation.html?project={slug}">{t("Discuss Your Project","咨询庭院项目")} ↗</a>'
         tour=f'<a class="wk-text" href="showroom.html?project={slug}">{t("Explore showroom","进入展厅")} ↗</a>'
+        if slug!='red-hill':
+            tour=f'<span class="wk-text">{t("3D tour · Coming soon","三维漫游 · 暂未开放")}</span>'
         if is_gallery:
             palette={
                 'red-hill': [('Charred timber','炭化木','#75452c'),('Basalt','玄武岩','#706459'),('Dark coping','深色压顶石','#425455')],
@@ -183,7 +185,7 @@ def _render(zh,base,is_gallery):
             <div class="wk-actions wk-contact">{contact}{tour}<a class="wk-text" href="gallery.html?project={slug}">{t('Open gallery','进入画廊')} ↗</a></div>'''
         if not is_gallery and slug=='red-hill':
             names=t(['Poolside','Hearth','Pavilion'],['池畔','火塘','凉亭'])
-            frames=''.join(f"""<a href="showroom.html?project=red-hill&amp;view={key}"><img loading="lazy" width="1152" height="648" src="{base}assets/rh-{key}.webp" alt="{name}"><span>0{n} / {name} ↗</span></a>""" for n,(key,name) in enumerate(zip(['poolside','hearth','pavilion'],names),1))
+            frames=''.join(f"""<a href="showroom.html?project=red-hill&amp;view={key}"><img loading="lazy" width="1152" height="648" src="{base}assets/gardens/red-hill/rh-{key}.webp" alt="{name}"><span>0{n} / {name} ↗</span></a>""" for n,(key,name) in enumerate(zip(['poolside','hearth','pavilion'],names),1))
             body+=f"""<section id="views"><small>{t('From the model · Cycles renders','模型实渲 · Cycles')}</small><h2>{t('Three views at dusk','暮色下的三个视角')}</h2>
             <p>{t('Select a view to open the live model at the same camera position.','选择一张渲染图，从同一机位进入实时模型。')}</p><div class="rh-frames">{frames}</div></section>"""
         templates.append(f'<template data-work="{slug}">{head}{body}</template>')

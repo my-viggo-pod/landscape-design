@@ -9,12 +9,12 @@ def showroom(zh,base):
     <div class="gmTop"><div><small>{t('SPATIAL STUDIES · CONCEPT MODEL','空间研究 · 设计模型')}</small>
     <h1>{t('Garden studies','庭院空间研究')}</h1></div>
     <nav aria-label="{t('Gardens','庭院')}">
-    <a href="?project=red-hill">Red Hill</a><a href="?project=mosman">Mosman</a><a href="?project=bondi">Bondi</a></nav></div>
+    <a href="?project=red-hill">Red Hill</a><span>Mosman · {t('Coming soon','暂未开放')}</span><span>Bondi · {t('Coming soon','暂未开放')}</span></nav></div>
     <div class="rhViews" hidden aria-label="{t('Camera views','观察机位')}">
     {''.join(f'<button data-camera="{k}">{label}</button>' for k,label in enumerate(t(['Overview','Poolside','Hearth','Pavilion'],['总览','池畔','火塘','凉亭'])))}
     </div>
     <div class="gmWorkspace"><div class="gmScene">
-    <img src="{base}assets/red-hill.webp" alt="{t('Garden concept illustration','庭院概念效果图')}">
+    <img src="{base}assets/gardens/red-hill/red-hill.webp" alt="{t('Garden concept illustration','庭院概念效果图')}">
     <canvas hidden tabindex="0" aria-label="{t('Use the arrow keys to orbit, Shift and arrows to pan, plus or minus to zoom.','方向键环绕，按住 Shift 加方向键平移，加减键缩放。')}"></canvas>
     <span class="gmBadge"></span>
     <button class="gmSwitch" hidden>{t('View illustration','查看效果图')}</button>
@@ -68,7 +68,14 @@ const root=document.querySelector('.gardenModel'), q=s=>root.querySelector(s),
 canvas=q('canvas'), pic=q('img'), toggle=q('.gmSwitch'), tools=q('.gmControls'),
 projects=['red-hill','mosman','bondi'], i=Math.max(0,projects.indexOf(new URLSearchParams(location.search).get('project'))),
 id=projects[i],name=['Red Hill','Mosman','Bondi'][i];
-pic.src='ASSETROOTassets/'+id+'.webp';
+pic.src='ASSETROOTassets/gardens/'+id+'/'+id+'.webp';
+if(i){
+ const notice=document.createElement('h2');
+ notice.textContent=name+' · '+(document.documentElement.lang==='zh-CN'?'暂未开放':'Coming soon');
+ root.replaceChildren(q('.gmTop'),notice,pic);
+ pic.style.width='100%';pic.alt=name;
+ return;
+}
 root.querySelectorAll('nav a')[i].setAttribute('aria-current','page');
 q('.gmBottom a').href='project.html?project='+id;
 function display(on){
@@ -82,7 +89,7 @@ const gl=canvas.getContext('webgl2',{antialias:window.innerWidth>700,alpha:false
 if(!gl){
  const v=new URLSearchParams(location.search).get('view');
  if(!i&&['poolside','hearth','pavilion'].includes(v)){
-  pic.src='ASSETROOTassets/rh-'+v+'.webp';
+  pic.src='ASSETROOTassets/gardens/red-hill/rh-'+v+'.webp';
   q('.gmBadge').textContent='Red Hill / Cycles';
  }
  return;
