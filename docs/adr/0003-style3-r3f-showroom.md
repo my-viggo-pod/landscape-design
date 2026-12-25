@@ -2,7 +2,7 @@
 
 - **状态**：Accepted（已拍板路线 A：纯代码高精程序化 + Shader）
 - **日期**：2026-12-22
-- **关联项目**：`my-viggo-pod/landscape-design`
+- **关联项目**：`cycliclab/landscape-design`
 - **关联源码**：`r3f-app/src/components/GardenShowroom3D.tsx`（已合入 PR #6）
 - **单文件预览归档**：`archive/style3-r3f-preview.html`
 
